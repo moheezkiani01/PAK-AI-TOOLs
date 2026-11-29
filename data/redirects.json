@@ -298,5 +298,20 @@
     "source": "/blog/news",
     "destination": "/blog/",
     "permanent": true
+  },
+  {
+    "source": "/ai-news/openai-o3-mini-reasoning-model-pakistan-pricing/",
+    "destination": "/ai-news/",
+    "permanent": true
+  },
+  {
+    "source": "/ai-news/deepseek-v3-api-pricing-pakistan/",
+    "destination": "/ai-news/",
+    "permanent": true
+  },
+  {
+    "source": "/sitemap.xml",
+    "destination": "/sitemap_index.xml",
+    "permanent": true
   }
 ]

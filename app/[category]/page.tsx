@@ -9,6 +9,7 @@ import {
   getBrandsByCategory,
   getProductsByCategory,
   getCategoryCounts,
+  getRelatedComparisons,
 } from '@/lib/data';
 import { BrandCard } from '@/components/BrandCard';
 import { BrandGrid } from '@/components/BrandGrid';
@@ -36,6 +37,24 @@ export async function generateStaticParams() {
   }));
 }
 
+const CATEGORY_SHORT_TITLES: Record<string, string> = {
+  'productivity-software': 'Business Software',
+  'antivirus': 'Antivirus',
+  'antidetect-proxies': 'Antidetect & Proxy',
+  'ai-video-image': 'AI Video & Image Tools',
+  'education': 'Online Learning',
+  'ai-chatbots': 'AI Chatbot',
+  'ai-voice-audio': 'AI Voice & Audio',
+  'design-creative': 'Design & Creative',
+  'video-editing': 'Video Editing',
+  'developer-tools': 'Developer Tools',
+  'cloud-storage': 'Cloud Storage',
+  'streaming': 'Streaming',
+  'ai-apis': 'AI APIs',
+  'vpn-privacy': 'VPN & Privacy',
+  'esim': 'Travel eSIM',
+};
+
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { category: catSlug } = await params;
   const hub = getCategoryHub(catSlug);
@@ -43,21 +62,25 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
 
   if (!cat) return {};
 
-  const rawTitle = hub?.seoTitle || `${cat.name} Price in Pakistan – Plans in PKR`;
+  const shortName = CATEGORY_SHORT_TITLES[cat.slug] || cat.name;
+  const rawTitle = `${shortName} Price in Pakistan`;
   const cleanTitle = optimizeSeoTitle(rawTitle);
+  const titleStr = typeof cleanTitle === 'string' ? cleanTitle : cleanTitle.absolute;
   const description = hub?.metaDesc || `Compare ${cat.name} plans in Pakistan. Local PKR payment, warranty per plan, WhatsApp support.`;
+  const canonicalUrl = `https://pakaitools.store/${cat.slug}/`;
 
   return {
     title: cleanTitle,
     description,
     alternates: {
-      canonical: `https://pakaitools.store/${cat.slug}/`,
+      canonical: canonicalUrl,
+      languages: { 'en-PK': canonicalUrl, 'x-default': canonicalUrl },
     },
     openGraph: {
       ...baseOg,
-      title: cleanTitle,
+      title: titleStr,
       description,
-      url: `https://pakaitools.store/${cat.slug}/`,
+      url: canonicalUrl,
     },
   };
 }
@@ -74,6 +97,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const counts = getCategoryCounts(catSlug);
   const brands = getBrandsByCategory(catSlug);
   const products = getProductsByCategory(catSlug);
+  const relatedComparisons = getRelatedComparisons(catSlug);
 
   const breadcrumbs = [
     { name: 'Home', url: '/' },
@@ -89,12 +113,17 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const isTemplatedFaq = !hub?.faqs || hub.faqs.some((f) => f.question.startsWith('What is the price of '));
   const uniqueFaqs = isTemplatedFaq ? undefined : hub.faqs;
 
+  const brandItems = brands.map((b) => ({
+    name: b.displayName,
+    url: b.isMultiPlan ? `/${category.slug}/${b.slug}/` : (b.productUrl || `/product/${b.productSlug || b.slug}/`),
+  }));
+
   const schema = getCollectionSchema(
     hub?.h1 || `${category.name} Price in Pakistan`,
     `/${category.slug}/`,
     breadcrumbs,
     uniqueFaqs,
-    undefined,
+    brandItems,
     faqPageNode
   );
 
@@ -127,17 +156,17 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         <div className="p-4 md:p-5 rounded-2xl bg-accent-soft/40 border border-accent/20 space-y-3">
           <p className="text-sm md:text-base text-text leading-relaxed font-medium">
             {(hub?.answer ||
-              `PakAITools lists ${pluralize(counts.brandCount, 'verified brand')} and ${pluralize(counts.planCount, 'plan')} in ${category.name} with fixed PKR pricing for Pakistan. Every plan includes guaranteed warranty coverage, no credit card required, and private WhatsApp delivery within 15 minutes after payment verification.`).replace(/\*\*/g, '')}
+              `PakAITools lists ${pluralize(counts.brandCount, 'verified brand')} and ${pluralize(counts.planCount, 'plan')} in ${category.name} with fixed PKR pricing for Pakistan. Every plan includes guaranteed warranty coverage, no credit card required, and fast WhatsApp delivery for ready plans during business hours.`).replace(/\*\*/g, '')}
           </p>
           <div className="flex flex-wrap items-center gap-3 text-xs text-text-secondary pt-2 border-t border-accent/15">
             <span className="flex items-center">
               <ShieldCheck className="w-3.5 h-3.5 mr-1 text-accent" />
-              Verified Warranty on Every Plan
+              Documented Warranty on Every Plan
             </span>
             <span>·</span>
-            <span>Delivery: Within 15 minutes</span>
+            <span>Delivery: within 15 minutes after payment verification</span>
             <span>·</span>
-            <span>Last updated: {products.map((p) => p.updatedAt).filter(Boolean).sort().reverse()[0] || '2026-11-22'}</span>
+            <span>Last updated: <time dateTime={products.map((p) => p.updatedAt).filter(Boolean).sort().reverse()[0] || '2026-11-22'}>{products.map((p) => p.updatedAt).filter(Boolean).sort().reverse()[0] || '2026-11-22'}</time></span>
           </div>
         </div>
       </section>
@@ -182,6 +211,54 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           Read Buying Guide <ArrowRight className="w-3.5 h-3.5 ml-1" />
         </Link>
       </section>
+
+      {/* Related Comparisons */}
+      {relatedComparisons.length > 0 && (
+        <section aria-labelledby="related-comparisons-heading" className="space-y-4">
+          <div className="flex items-center justify-between border-b border-separator pb-2">
+            <div>
+              <h2 id="related-comparisons-heading" className="text-xl md:text-2xl font-bold text-text">
+                Compare {category.name} Alternatives
+              </h2>
+              <p className="text-xs md:text-sm text-text-secondary mt-0.5">
+                Side-by-side plan comparisons with Pakistan pricing and feature verdicts
+              </p>
+            </div>
+            <Link
+              href="/compare/"
+              className="text-xs md:text-sm font-semibold text-accent hover:underline flex items-center"
+            >
+              All Comparisons <ArrowRight className="w-3.5 h-3.5 ml-1" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {relatedComparisons.map((comp) => (
+              <Link
+                key={comp.slug}
+                href={`/compare/${comp.slug}/`}
+                className="p-4 rounded-xl border border-separator bg-bg-card hover:border-accent hover:shadow-card transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-accent mb-1 block">
+                    Comparison
+                  </span>
+                  <h3 className="font-bold text-sm md:text-base text-text mb-1 line-clamp-2">
+                    {comp.rawTitle || comp.h1 || comp.seoTitle}
+                  </h3>
+                  {comp.verdict && (
+                    <p className="text-xs text-text-secondary line-clamp-2">
+                      {comp.verdict}
+                    </p>
+                  )}
+                </div>
+                <div className="mt-3 flex items-center text-xs font-semibold text-accent">
+                  Read comparison <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* FAQs */}
       {faqCategory ? (

@@ -105,7 +105,7 @@ export function SearchModal({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Search all 231 plans, brands or guides (e.g. Canva, ChatGPT, Netflix)..."
+            placeholder="Search all plans, brands or guides (e.g. Canva, ChatGPT, Netflix)..."
             className="w-full py-4 pl-3 pr-8 bg-transparent text-text placeholder-text-tertiary focus:outline-none text-sm md:text-base min-h-[56px]"
           />
           <button
@@ -137,7 +137,7 @@ export function SearchModal({
                 }}
                 className="text-xs text-accent font-semibold hover:underline"
               >
-                Search all 231 plans in Price List →
+                Search all plans in Price List →
               </button>
             </div>
           )}

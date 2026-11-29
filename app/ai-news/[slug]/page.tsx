@@ -41,6 +41,7 @@ export async function generateMetadata({ params }: AINewsArticlePageProps): Prom
   }
 
   const cleanTitle = optimizeSeoTitle(post.title);
+  const titleStr = typeof cleanTitle === 'string' ? cleanTitle : cleanTitle.absolute;
   const canonicalUrl = `${SITE_URL}/ai-news/${post.slug}/`;
   const imageUrl = post.image.src.startsWith('http')
     ? post.image.src
@@ -59,11 +60,12 @@ export async function generateMetadata({ params }: AINewsArticlePageProps): Prom
       : {}),
     alternates: {
       canonical: canonicalUrl,
+      languages: { 'en-PK': canonicalUrl, 'x-default': canonicalUrl },
     },
     openGraph: {
       ...baseOg,
       type: 'article',
-      title: cleanTitle,
+      title: titleStr,
       description: post.description,
       url: canonicalUrl,
       publishedTime: post.datePublished,

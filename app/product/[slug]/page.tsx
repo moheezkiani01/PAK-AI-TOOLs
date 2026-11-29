@@ -12,6 +12,7 @@ import {
   getBrandBySlug,
   getProductsByBrand,
   getProductsByCategory,
+  getRelatedComparisons,
 } from '@/lib/data';
 import { BuyCard } from '@/components/BuyCard';
 import { StickyOrderBar } from '@/components/StickyOrderBar';
@@ -26,7 +27,7 @@ import { getProductSchema } from '@/lib/schema';
 import { buildWhatsAppLink, getProductWhatsAppMessage } from '@/lib/whatsapp';
 import { renderMarkdown } from '@/lib/markdown';
 import { WhatsAppIcon } from '@/components/WhatsAppFab';
-import { ShieldCheck, ArrowRight, Scale } from 'lucide-react';
+import { ShieldCheck, ArrowRight, Scale, BookOpen } from 'lucide-react';
 import { SITE } from '@/lib/site.config';
 import { baseOg, optimizeSeoTitle } from '@/lib/seo';
 
@@ -112,6 +113,8 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   if (!product) return {};
 
   const cleanTitle = optimizeSeoTitle(product.seoTitle);
+  const titleStr = typeof cleanTitle === 'string' ? cleanTitle : cleanTitle.absolute;
+  const pageTitle = typeof cleanTitle === 'object' ? cleanTitle : (cleanTitle.includes('|') ? { absolute: cleanTitle } : cleanTitle);
   const { type: _ogType, ...baseOgWithoutType } = baseOg;
 
   // Requirement 2: Use each product's own PNG for og:image, twitter:image and Product schema image.
@@ -123,14 +126,18 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     : `https://pakaitools.store/og-default.png`;
 
   return {
-    title: cleanTitle.includes('|') ? { absolute: cleanTitle } : cleanTitle,
+    title: pageTitle,
     description: product.metaDesc,
     alternates: {
       canonical: `https://pakaitools.store/product/${product.slug}/`,
+      languages: {
+        'en-PK': `https://pakaitools.store/product/${product.slug}/`,
+        'x-default': `https://pakaitools.store/product/${product.slug}/`,
+      },
     },
     openGraph: {
       ...baseOgWithoutType,
-      title: cleanTitle,
+      title: titleStr,
       description: product.metaDesc,
       url: `https://pakaitools.store/product/${product.slug}/`,
       images: [
@@ -138,13 +145,13 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
           url: imageUrl,
           width: 1200,
           height: 630,
-          alt: `${cleanTitle} | PakAITools`,
+          alt: `${titleStr} | PakAITools`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: cleanTitle,
+      title: titleStr,
       description: product.metaDesc,
       images: [imageUrl],
     },
@@ -163,6 +170,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const brandHub = getBrandHub(product.categorySlug, product.brandSlug);
   const hasBrandHub = !!brandHub;
   const brand = product.brandSlug ? getBrandBySlug(product.brandSlug) : undefined;
+  const relatedComparisons = getRelatedComparisons(product.categorySlug);
+  const topComparison = relatedComparisons[0];
 
   // Breadcrumbs with proper casing
   const breadcrumbs = [
@@ -243,7 +252,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 <span>·</span>
                 <span>Delivery: {product.deliveryTime || 'Within 15 minutes'}</span>
                 <span>·</span>
-                <span>Last updated: {product.updatedAt || '2026-11-22'}</span>
+                <span>Last updated: <time dateTime={product.updatedAt || '2026-11-22'}>{product.updatedAt || '2026-11-22'}</time></span>
               </div>
             </div>
           </header>
@@ -359,20 +368,62 @@ export default async function ProductPage({ params }: ProductPageProps) {
             />
           ) : null}
 
-          {/* Compare Before Buying Callout */}
-          <div className="p-4 rounded-xl border border-separator bg-bg-card flex items-center justify-between gap-3">
-            <div className="flex items-center space-x-2.5">
-              <Scale className="w-5 h-5 text-accent flex-shrink-0" />
-              <span className="text-xs md:text-sm font-semibold text-text">
-                Want to compare this plan against other alternatives?
-              </span>
-            </div>
+          {/* Buying Guide & Compare Before Buying Callout */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Link
-              href="/compare/"
-              className="inline-flex items-center text-xs font-bold text-accent hover:underline whitespace-nowrap"
+              href={`/blog/${product.categorySlug}-price-guide-pakistan/`}
+              className="p-4 rounded-xl border border-separator bg-bg-card hover:border-accent transition-colors flex items-center justify-between gap-3"
             >
-              Compare plans <ArrowRight className="w-3.5 h-3.5 ml-1" />
+              <div className="flex items-center space-x-3">
+                <BookOpen className="w-5 h-5 text-accent flex-shrink-0" />
+                <div>
+                  <span className="text-xs md:text-sm font-semibold text-text block">
+                    {category ? category.name : 'Category'} Buying Guide
+                  </span>
+                  <span className="text-xs text-text-secondary">
+                    Pricing rules, limits &amp; payment tips
+                  </span>
+                </div>
+              </div>
+              <ArrowRight className="w-4 h-4 text-accent flex-shrink-0" />
             </Link>
+            {topComparison ? (
+              <Link
+                href={`/compare/${topComparison.slug}/`}
+                className="p-4 rounded-xl border border-separator bg-bg-card hover:border-accent transition-colors flex items-center justify-between gap-3"
+              >
+                <div className="flex items-center space-x-3">
+                  <Scale className="w-5 h-5 text-accent flex-shrink-0" />
+                  <div>
+                    <span className="text-xs md:text-sm font-semibold text-text block line-clamp-1">
+                      Compare Alternatives
+                    </span>
+                    <span className="text-xs text-text-secondary line-clamp-1">
+                      {topComparison.rawTitle || topComparison.h1}
+                    </span>
+                  </div>
+                </div>
+                <ArrowRight className="w-4 h-4 text-accent flex-shrink-0" />
+              </Link>
+            ) : (
+              <Link
+                href="/compare/"
+                className="p-4 rounded-xl border border-separator bg-bg-card hover:border-accent transition-colors flex items-center justify-between gap-3"
+              >
+                <div className="flex items-center space-x-3">
+                  <Scale className="w-5 h-5 text-accent flex-shrink-0" />
+                  <div>
+                    <span className="text-xs md:text-sm font-semibold text-text block">
+                      Compare All Plans
+                    </span>
+                    <span className="text-xs text-text-secondary">
+                      Side-by-side feature breakdowns
+                    </span>
+                  </div>
+                </div>
+                <ArrowRight className="w-4 h-4 text-accent flex-shrink-0" />
+              </Link>
+            )}
           </div>
 
           {/* Related Plans (Same-brand first, then category alternatives) */}

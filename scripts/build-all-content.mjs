@@ -17,7 +17,9 @@ function cleanLinks(text) {
   return text
     .replace(/https:\/\/www\.google\.com\/search\?q=%2F([^)]+)%2F/g, '/$1/')
     .replace(/https:\/\/www\.google\.com\/search\?q=(\/[^)\s]+)/g, '$1')
-    .replace(/https:\/\/www\.google\.com\/search\?q=/g, '');
+    .replace(/https:\/\/www\.google\.com\/search\?q=/g, '')
+    .replace(/%2F/gi, '/')
+    .replace(/\/product\/\//g, '/product/');
 }
 
 function stripSterics(text) {
@@ -371,6 +373,9 @@ for (const c of comparisons) {
 
 // Price updates normalization
 for (const c of comparisons) {
+  if (c.slug === 'chatgpt-plans-pakistan') {
+    c.metaDesc = 'Compare ChatGPT Go (Rs. 1,450), Plus VIP (Rs. 3,000), Plus Upgrade (Rs. 5,200), Business Slot (Rs. 6,500) & Pro (Rs. 23,000) in Pakistan. Specs & warranty.';
+  }
   if (c.slug === 'netflix-4k-vs-amazon-prime-vs-hbo-max-vs-paramount-plus') {
     c.metaDesc = c.metaDesc.replace('Amazon Prime Video (Rs. 450)', 'Amazon Prime Video (Rs. 650)');
     c.verdict = c.verdict.replace('Amazon Prime Video 1 Month (Rs. 450)', 'Amazon Prime Video 1 Month (Rs. 650)');
@@ -406,9 +411,10 @@ for (const c of comparisons) {
   }
 }
 
+const compJson = JSON.stringify({ hub: compHub, items: comparisons }, null, 2).replace(/\/product%2F/g, '/product/');
 fs.writeFileSync(
   path.join(ROOT_DIR, 'data', 'comparisons.json'),
-  JSON.stringify({ hub: compHub, items: comparisons }, null, 2),
+  compJson,
   'utf8'
 );
 console.log(`Saved data/comparisons.json (${comparisons.length} product comparisons)`);
@@ -577,9 +583,10 @@ for (const b of allBlogItems) {
   }
 }
 
+const blogJson = JSON.stringify({ hub: blogHub, items: allBlogItems }, null, 2).replace(/\/product%2F/g, '/product/');
 fs.writeFileSync(
   path.join(ROOT_DIR, 'data', 'blogs.json'),
-  JSON.stringify({ hub: blogHub, items: allBlogItems }, null, 2),
+  blogJson,
   'utf8'
 );
 if (fs.existsSync(sitePagesPath)) {

@@ -21,7 +21,8 @@
     "sources": [
       {
         "label": "Adobe Newsroom — Adobe Powers a New Era of Creativity",
-        "url": "https://news.adobe.com/news/2026/11/adobe-powers-new-era-creativity"
+        "url": "https://news.adobe.com/news/2026/11/adobe-powers-new-era-creativity",
+        "publishedAt": "2026-11-10T09:00:00.000Z"
       }
     ],
     "relatedProducts": [
@@ -43,7 +44,7 @@
       },
       {
         "label": "ChatGPT Plus Shared (1 Month)",
-        "href": "/product/chatgpt-plus-shared-1-month/"
+        "href": "/ai-chatbots/chatgpt/"
       }
     ],
     "faq": [
@@ -81,13 +82,14 @@
     "sources": [
       {
         "label": "OpenAI Official Release — Introducing Images 2.6",
-        "url": "https://openai.com/index/introducing-images-2-6/"
+        "url": "https://openai.com/index/introducing-images-2-6/",
+        "publishedAt": "2026-11-04T12:00:00.000Z"
       }
     ],
     "relatedProducts": [
       {
         "label": "ChatGPT Plus Shared (1 Month)",
-        "href": "/product/chatgpt-plus-shared-1-month/"
+        "href": "/ai-chatbots/chatgpt/"
       },
       {
         "label": "Google Veo 3 Ultra (45,000 Credits)",
@@ -99,7 +101,7 @@
       },
       {
         "label": "Alight Motion Premium (1 Year)",
-        "href": "/product/alight-motion-1-year/"
+        "href": "/product/alight-motion-premium-1-year/"
       }
     ],
     "faq": [
@@ -137,7 +139,8 @@
     "sources": [
       {
         "label": "Google DeepMind — Gemini 4 Hydrogen Model Card",
-        "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/"
+        "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+        "publishedAt": "2026-11-12T10:00:00.000Z"
       }
     ],
     "relatedProducts": [
@@ -147,11 +150,11 @@
       },
       {
         "label": "ChatGPT Plus Shared (1 Month)",
-        "href": "/product/chatgpt-plus-shared-1-month/"
+        "href": "/ai-chatbots/chatgpt/"
       },
       {
         "label": "ChatGPT Team (1 Month)",
-        "href": "/product/chatgpt-team-1-month/"
+        "href": "/ai-chatbots/chatgpt/"
       },
       {
         "label": "Browse AI Chatbots & Models",
@@ -193,25 +196,27 @@
     "sources": [
       {
         "label": "OpenAI o3-mini System Card & Technical Announcement",
-        "url": "https://openai.com/index/openai-o3-mini/"
+        "url": "https://openai.com/index/openai-o3-mini/",
+        "publishedAt": "2025-01-31T18:00:00.000Z"
       },
       {
         "label": "OpenAI Developer Forum API Documentation",
-        "url": "https://platform.openai.com/docs/models/o3-mini"
+        "url": "https://platform.openai.com/docs/models/o3-mini",
+        "publishedAt": "2025-01-31T18:00:00.000Z"
       }
     ],
     "relatedProducts": [
       {
         "label": "ChatGPT Plus in Pakistan (PKR)",
-        "href": "/product/chatgpt-plus-1-month/"
+        "href": "/product/chatgpt-plus-vip-1-month/"
       },
       {
         "label": "ChatGPT Team Subscription in Pakistan",
-        "href": "/product/chatgpt-team-1-month/"
+        "href": "/ai-chatbots/chatgpt/"
       },
       {
         "label": "Compare ChatGPT Plus vs Claude Pro",
-        "href": "/compare/chatgpt-vs-claude/"
+        "href": "/compare/chatgpt-plus-vs-claude-pro-vs-gemini-ai-plus/"
       },
       {
         "label": "All AI Chatbots in Pakistan",
@@ -228,7 +233,7 @@
         "a": "You can buy a verified ChatGPT Plus subscription on PakAITools using JazzCash, EasyPaisa, SadaPay, NayaPay, or local bank transfer with activation in under 15 minutes."
       }
     ],
-    "draft": false,
+    "draft": true,
     "eventDate": "2026-11-24T10:00:00.000Z"
   },
   {
@@ -253,17 +258,19 @@
     "sources": [
       {
         "label": "DeepSeek Official Technical Report (GitHub)",
-        "url": "https://github.com/deepseek-ai/DeepSeek-V3"
+        "url": "https://github.com/deepseek-ai/DeepSeek-V3",
+        "publishedAt": "2024-12-26T12:00:00.000Z"
       },
       {
         "label": "OpenRouter Model Benchmark & Token Pricing",
-        "url": "https://openrouter.ai/models/deepseek/deepseek-chat"
+        "url": "https://openrouter.ai/models/deepseek/deepseek-chat",
+        "publishedAt": "2024-12-26T12:00:00.000Z"
       }
     ],
     "relatedProducts": [
       {
         "label": "ChatGPT Plus in Pakistan (PKR)",
-        "href": "/product/chatgpt-plus-1-month/"
+        "href": "/product/chatgpt-plus-vip-1-month/"
       },
       {
         "label": "Claude Pro in Pakistan (PKR)",
@@ -271,7 +278,7 @@
       },
       {
         "label": "Compare AI Chatbot Subscriptions",
-        "href": "/compare/chatgpt-vs-claude/"
+        "href": "/compare/chatgpt-plus-vs-claude-pro-vs-gemini-ai-plus/"
       },
       {
         "label": "Browse 15 AI Tool Categories",

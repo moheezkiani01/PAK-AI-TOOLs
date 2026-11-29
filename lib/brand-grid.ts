@@ -3,7 +3,7 @@ import brandsData from '@/data/brands.json';
 import productsData from '@/data/products.json';
 import mergedPlansData from '@/data/merged_plans.json';
 import hubsData from '@/data/hubs.json';
-import { SITE_URL } from './site.config';
+import { SITE, SITE_URL } from './site.config';
 import type { Category, Brand, Product, MergedPlan } from './types';
 
 export type BrandCardData = {
@@ -100,8 +100,8 @@ export const CATEGORY_FACTUAL_INTROS: Record<string, string> = {
  */
 export function getLastPriceUpdate(): { dateIso: string; dateDisplay: string } {
   return {
-    dateIso: '2026-11-25',
-    dateDisplay: '25 Nov 2026',
+    dateIso: SITE.pricesReviewedOn,
+    dateDisplay: SITE.pricesReviewedDisplay,
   };
 }
 

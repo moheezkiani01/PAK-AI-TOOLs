@@ -35,23 +35,28 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     ? 'Buy Subscriptions in Pakistan Without a Credit Card (2026)'
     : (post.seoTitle || post.title || 'Buying Guide');
   const cleanTitle = isNoSuffix ? rawTitle : optimizeSeoTitle(rawTitle);
+  const titleStr = typeof cleanTitle === 'string' ? cleanTitle : cleanTitle.absolute;
   const desc = post.metaDesc || post.desc || '';
 
   return {
-    title: isNoSuffix ? { absolute: cleanTitle } : cleanTitle,
+    title: isNoSuffix ? { absolute: titleStr } : cleanTitle,
     description: desc,
     alternates: {
       canonical: `https://pakaitools.store/blog/${post.slug}/`,
+      languages: {
+        'en-PK': `https://pakaitools.store/blog/${post.slug}/`,
+        'x-default': `https://pakaitools.store/blog/${post.slug}/`,
+      },
     },
     openGraph: {
       ...baseOg,
-      title: cleanTitle,
+      title: titleStr,
       description: desc,
       url: `https://pakaitools.store/blog/${post.slug}/`,
     },
     twitter: {
       card: 'summary_large_image',
-      title: cleanTitle,
+      title: titleStr,
       description: desc,
     },
   };
@@ -95,19 +100,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     image: `${SITE.domain}/og-default.png`,
     author: {
       '@type': 'Person',
+      '@id': `${SITE.domain}/about/#founder`,
       name: SITE.founder,
       url: `${SITE.domain}/about/`,
     },
     publisher: {
-      '@type': 'Organization',
-      name: SITE.name,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${SITE.domain}/logo-512.png`,
-      },
+      '@id': `${SITE.domain}/#organization`,
+    },
+    isPartOf: {
+      '@id': `${SITE.domain}/#website`,
     },
     datePublished: postDate,
-    dateModified: postDate,
+    dateModified: (post as any).updatedAt || postDate,
     mainEntityOfPage: fullUrl,
   };
 
@@ -155,12 +159,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <div className="flex flex-wrap items-center gap-3 text-xs text-text-tertiary">
           <span className="flex items-center">
             <Calendar className="w-3.5 h-3.5 mr-1" />
-            Last Updated: {postDate}
+            Last Updated: <time dateTime={postDate}>{postDate}</time>
           </span>
           <span>·</span>
           <span>By {SITE.founder}</span>
           <span>·</span>
-          <span>Verified PKR Pricing</span>
+          <span>Fixed PKR Pricing</span>
         </div>
       </header>
 

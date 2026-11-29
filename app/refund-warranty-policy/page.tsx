@@ -14,15 +14,19 @@ import { baseOg } from '@/lib/seo';
 export const metadata: Metadata = {
   title: 'Refund & Warranty Policy',
   description:
-    'Read PakAITools refund and warranty rules. Every plan shows its replacement warranty duration before you pay. Verified replacement and PKR refund policy.',
+    'Read PakAITools refund and warranty rules. Every plan shows its replacement warranty duration before you pay. Transparent replacement and PKR refund policy.',
   alternates: {
     canonical: 'https://pakaitools.store/refund-warranty-policy/',
+    languages: {
+      'en-PK': 'https://pakaitools.store/refund-warranty-policy/',
+      'x-default': 'https://pakaitools.store/refund-warranty-policy/',
+    },
   },
   openGraph: {
     ...baseOg,
     title: 'Refund & Warranty Policy',
     description:
-      'Read PakAITools refund and warranty rules. Every plan shows its replacement warranty duration before you pay. Verified replacement and PKR refund policy.',
+      'Read PakAITools refund and warranty rules. Every plan shows its replacement warranty duration before you pay. Transparent replacement and PKR refund policy.',
     url: 'https://pakaitools.store/refund-warranty-policy/',
   },
 };

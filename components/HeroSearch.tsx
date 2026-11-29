@@ -21,9 +21,12 @@ export function HeroSearch() {
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
+  const hasLoadedRef = useRef(false);
 
-  // Load search-index.json on component mount
-  useEffect(() => {
+  // Defer loading search-index.json to first user interaction
+  const loadSearchIndex = () => {
+    if (hasLoadedRef.current) return;
+    hasLoadedRef.current = true;
     fetch('/search-index.json')
       .then((res) => res.json())
       .then((data: SearchResultItem[]) => {
@@ -31,8 +34,9 @@ export function HeroSearch() {
       })
       .catch((err) => {
         console.error('Failed to load search index:', err);
+        hasLoadedRef.current = false;
       });
-  }, []);
+  };
 
   // Filter on query change (activates on 1st typed character!)
   useEffect(() => {
@@ -119,10 +123,16 @@ export function HeroSearch() {
             type="text"
             name="q"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              loadSearchIndex();
+              setQuery(e.target.value);
+            }}
             onFocus={() => {
+              loadSearchIndex();
               if (query.trim() && results.length > 0) setIsOpen(true);
             }}
+            onMouseEnter={loadSearchIndex}
+            onPointerDown={loadSearchIndex}
             onKeyDown={handleKeyDown}
             placeholder="Search Canva, ChatGPT, Netflix, VPN..."
             autoComplete="off"
@@ -224,7 +234,7 @@ export function HeroSearch() {
                   onClick={() => setIsOpen(false)}
                   className="px-3.5 py-2 rounded-xl border border-separator text-xs font-semibold text-text hover:border-accent transition-colors"
                 >
-                  Browse all 231 plans
+                  Browse all plans
                 </Link>
                 <a
                   href={buildWhatsAppLink(`Hi PakAITools, do you have ${query}?`)}

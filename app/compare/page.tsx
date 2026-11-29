@@ -10,11 +10,15 @@ import { buildWhatsAppLink, getGeneralWhatsAppMessage } from '@/lib/whatsapp';
 import { baseOg } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Compare AI Tools & Subscriptions in Pakistan (2026)',
+  title: 'Compare Software Plans in Pakistan',
   description:
     'Compare ChatGPT, Claude, Kling AI, ElevenLabs, Adobe, CapCut, VPNs, Netflix, Spotify & Pakistan eSIM plans side by side in PKR. Local payment & warranty.',
   alternates: {
     canonical: 'https://pakaitools.store/compare/',
+    languages: {
+      'en-PK': 'https://pakaitools.store/compare/',
+      'x-default': 'https://pakaitools.store/compare/',
+    },
   },
   openGraph: {
     ...baseOg,

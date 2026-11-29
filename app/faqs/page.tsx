@@ -13,22 +13,26 @@ import { baseOg } from '@/lib/seo';
 export const metadata: Metadata = {
   title: 'FAQs: Buying, Delivery and Warranty in Pakistan',
   description:
-    'Frequently asked questions about buying AI tools, software subscriptions, VPNs, and streaming plans in Pakistan. Local PKR payments via JazzCash, EasyPaisa, SadaPay & Raast.',
+    'FAQs on buying AI tools, software, VPNs & streaming plans in Pakistan. Pay in PKR via JazzCash, EasyPaisa, SadaPay or Raast. Upfront warranty on all plans.',
   alternates: {
     canonical: 'https://pakaitools.store/faqs/',
+    languages: {
+      'en-PK': 'https://pakaitools.store/faqs/',
+      'x-default': 'https://pakaitools.store/faqs/',
+    },
   },
   openGraph: {
     ...baseOg,
     title: 'FAQs: Buying, Delivery and Warranty in Pakistan | PakAITools',
     description:
-      'Frequently asked questions about buying AI tools, software subscriptions, VPNs, and streaming plans in Pakistan. Local PKR payments via JazzCash, EasyPaisa, SadaPay & Raast.',
+      'FAQs on buying AI tools, software, VPNs & streaming plans in Pakistan. Pay in PKR via JazzCash, EasyPaisa, SadaPay or Raast. Upfront warranty on all plans.',
     url: 'https://pakaitools.store/faqs/',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'FAQs: Buying, Delivery and Warranty in Pakistan | PakAITools',
     description:
-      'Frequently asked questions about buying AI tools, software subscriptions, VPNs, and streaming plans in Pakistan. Local PKR payments via JazzCash, EasyPaisa, SadaPay & Raast.',
+      'FAQs on buying AI tools, software, VPNs & streaming plans in Pakistan. Pay in PKR via JazzCash, EasyPaisa, SadaPay or Raast. Upfront warranty on all plans.',
   },
 };
 
@@ -82,13 +86,13 @@ export default function FaqsPage() {
           Everything you need to know about purchasing AI tools, creative suites, streaming subscriptions, and developer accounts in Pakistan. Pay locally in PKR with no international credit card required.
         </p>
         <div className="flex flex-wrap items-center gap-4 text-xs text-text-tertiary pt-2 border-t border-separator">
-          <span>{faqGeneral.faqs.length} Verified Questions &amp; Answers</span>
+          <span>{faqGeneral.faqs.length} Questions &amp; Answers</span>
           <span>·</span>
           <span>Last reviewed: November 26, 2026</span>
           <span>·</span>
           <span className="flex items-center text-accent font-medium">
             <ShieldCheck className="w-3.5 h-3.5 mr-1" />
-            Verified PKR Reseller
+            Independent PKR Reseller
           </span>
         </div>
       </header>

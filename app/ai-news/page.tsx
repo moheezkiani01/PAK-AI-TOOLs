@@ -7,7 +7,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AINewsCard } from '@/components/AINewsCard';
 import { JsonLd } from '@/components/JsonLd';
 import { getAINewsHubSchema } from '@/lib/schema';
-import { SITE_URL } from '@/lib/site.config';
+import { SITE, SITE_URL } from '@/lib/site.config';
 import { baseOg } from '@/lib/seo';
 
 export const dynamic = 'force-static';
@@ -15,11 +15,15 @@ export const dynamic = 'force-static';
 const POSTS_PER_PAGE = 12;
 
 export const metadata: Metadata = {
-  title: 'AI News for Pakistan | Latest Updates & PKR Pricing Breakdowns',
+  title: 'AI News for Pakistan – PKR Pricing',
   description:
     'Stay ahead with verified AI news, price changes, and API developments relevant to Pakistani digital freelancers, agencies, and developers.',
   alternates: {
     canonical: `${SITE_URL}/ai-news/`,
+    languages: {
+      'en-PK': `${SITE_URL}/ai-news/`,
+      'x-default': `${SITE_URL}/ai-news/`,
+    },
   },
   openGraph: {
     ...baseOg,
@@ -58,20 +62,30 @@ export default function AINewsHubPage() {
       <Breadcrumbs items={breadcrumbs} />
 
       {/* Header */}
-      <header className="space-y-3 border-b border-separator pb-6">
+      <header className="space-y-4 border-b border-separator pb-6">
         <div className="flex items-center space-x-2 text-xs font-semibold text-text-tertiary">
           <span className="uppercase tracking-wider px-2 py-0.5 rounded bg-accent-soft text-accent font-bold">
             Industry Dispatch
           </span>
           <span>·</span>
           <span>Verified Local Angle</span>
+          <span>·</span>
+          <span>Edited by {SITE.founder}</span>
         </div>
         <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-text tracking-tight">
           AI News for Pakistan
         </h1>
-        <p className="text-sm md:text-base text-text-secondary max-w-3xl leading-relaxed">
-          Verified AI model releases, API pricing shifts, and practical local analysis tailored for Pakistani freelancers, software agencies, and digital businesses.
-        </p>
+        <div className="space-y-3 text-sm md:text-base text-text-secondary max-w-4xl leading-relaxed">
+          <p>
+            Welcome to the PakAITools AI Newsroom, edited by {SITE.founder}. We track and verify major artificial intelligence breakthroughs, enterprise foundation model releases, and developer API pricing changes from global labs including OpenAI, Anthropic, Google DeepMind, and Adobe.
+          </p>
+          <p>
+            Our editorial mission focuses squarely on Pakistani digital freelancers, remote developers, software agencies, and tech entrepreneurs. Every dispatch features our signature Pakistan Impact analysis: exact PKR token economics, local payment gateway compatibility (JazzCash, EasyPaisa, SadaPay), latency across domestic ISPs, and practical workflow adjustments.
+          </p>
+          <p className="text-xs md:text-sm text-text-tertiary">
+            Updated continuously upon verified primary announcements. We cite official engineering papers, model cards, and vendor release notes while filtering out unverified social media speculation.
+          </p>
+        </div>
       </header>
 
       {/* TODO: Add AI News to main nav once 10+ published posts */}

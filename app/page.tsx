@@ -11,8 +11,9 @@ import {
   CheckCircle2,
   Newspaper,
   BookOpen,
+  Scale,
 } from 'lucide-react';
-import { getProducts, getSitePages, getBlogPosts } from '@/lib/data';
+import { getProducts, getSitePages, getBlogPosts, getComparisons } from '@/lib/data';
 import { PlanRow } from '@/components/PlanRow';
 import { Faq } from '@/components/Faq';
 import { HeroSearch } from '@/components/HeroSearch';
@@ -31,11 +32,15 @@ import { JsonLd } from '@/components/JsonLd';
 import { getFaqSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
-  title: 'AI Tools & Digital Subscriptions in Pakistan | PakAITools',
+  title: 'AI Tools & Subscriptions in Pakistan',
   description:
     'Buy AI tools, VPNs, design apps and streaming plans in Pakistan at fixed PKR prices. Pay via JazzCash, EasyPaisa or SadaPay. Fast delivery.',
   alternates: {
     canonical: 'https://pakaitools.store/',
+    languages: {
+      'en-PK': 'https://pakaitools.store/',
+      'x-default': 'https://pakaitools.store/',
+    },
   },
   openGraph: {
     ...baseOg,
@@ -61,7 +66,7 @@ export default function HomePage() {
   const h1Text = sitePages?.home?.h || 'AI Tools & Digital Subscriptions in Pakistan, Priced in PKR';
   const answerText =
     sitePages?.home?.a ||
-    `PakAITools is an independent Pakistani store for AI tools, design software, VPNs, streaming and learning subscriptions. Every plan is priced in PKR, shows its warranty before you buy, and can be paid with ${SITE.paymentMethodsText}. Orders are delivered within 15 minutes after payment verification.`;
+    `PakAITools is an independent Pakistani store for AI tools, design software, VPNs, streaming and learning subscriptions. Every plan is priced in PKR, shows its warranty before you buy, and can be paid with ${SITE.paymentMethodsText}. Orders are delivered via WhatsApp within 15 minutes after payment verification during business hours.`;
 
   // Select popular plans
   const popularSlugs = [
@@ -78,6 +83,18 @@ export default function HomePage() {
 
   // Recent Guides for Homepage
   const recentGuides = blogPosts.slice(0, 3);
+
+  // Popular Comparisons for Homepage
+  const allComparisons = getComparisons();
+  const popularCompSlugs = [
+    'chatgpt-plus-vs-claude-pro-vs-gemini-ai-plus',
+    'adobe-creative-cloud-vs-canva-pro-vs-figma-pro',
+    'expressvpn-vs-nordvpn-vs-surfshark-vs-proton-vs-purevpn',
+    'chatgpt-plans-pakistan',
+  ];
+  const popularComparisons = popularCompSlugs
+    .map((slug) => allComparisons.find((c) => c.slug === slug))
+    .filter(Boolean) as typeof allComparisons;
 
   const homeFaqs = [
     {
@@ -167,7 +184,7 @@ export default function HomePage() {
           </div>
           <div className="flex items-center space-x-1.5">
             <Clock className="w-4 h-4 text-accent flex-shrink-0" />
-            <span>Delivery in 15 minutes</span>
+            <span>Delivery within 15 minutes</span>
           </div>
           <div className="flex items-center space-x-1.5">
             <ShieldCheck className="w-4 h-4 text-accent flex-shrink-0" />
@@ -176,7 +193,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. All 15 Categories & Verified Plans Grid */}
+      {/* 2. All 15 Categories & Plans Grid */}
       <div className="space-y-6 sm:space-y-8 md:space-y-10">
         {/* Verification & Trust Banner */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3 sm:p-4 rounded-2xl border border-separator bg-bg-card/70 text-xs text-text-secondary gap-2">
@@ -242,6 +259,56 @@ export default function HomePage() {
           *USD equivalent is approximate, based on a reference rate of $1 = Rs. 280. All orders are billed in fixed Pakistani Rupees (PKR).
         </p>
       </section>
+
+      {/* Popular Comparisons */}
+      {popularComparisons.length > 0 && (
+        <section aria-labelledby="popular-comparisons-heading" className="space-y-4">
+          <div className="flex items-end justify-between border-b border-separator pb-3">
+            <div>
+              <h2 id="popular-comparisons-heading" className="text-xl sm:text-2xl font-bold text-text">
+                Popular Tool Comparisons
+              </h2>
+              <p className="text-xs md:text-sm text-text-secondary mt-0.5">
+                Head-to-head price, feature, and warranty breakdowns for Pakistan
+              </p>
+            </div>
+            <Link
+              href="/compare/"
+              className="text-xs md:text-sm font-semibold text-accent hover:underline flex items-center"
+            >
+              All Comparisons <ArrowRight className="w-3.5 h-3.5 ml-1" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {popularComparisons.map((comp) => (
+              <Link
+                key={comp.slug}
+                href={`/compare/${comp.slug}/`}
+                className="p-4 sm:p-5 rounded-2xl border border-separator bg-bg-card hover:border-accent hover:shadow-card transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center space-x-1.5 text-xs font-semibold text-text-tertiary mb-2">
+                    <Scale className="w-3.5 h-3.5 text-accent" />
+                    <span>{comp.category || 'Comparison'}</span>
+                  </div>
+                  <h3 className="font-bold text-sm md:text-base text-text mb-2 line-clamp-2">
+                    {comp.rawTitle || comp.h1}
+                  </h3>
+                  {comp.verdict && (
+                    <p className="text-xs text-text-secondary line-clamp-2 leading-relaxed">
+                      {comp.verdict}
+                    </p>
+                  )}
+                </div>
+                <span className="text-xs font-semibold text-accent hover:underline inline-flex items-center mt-3 pt-2 border-t border-separator/40">
+                  Read comparison <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 4. Breaking AI News Section */}
       <AINewsSection />

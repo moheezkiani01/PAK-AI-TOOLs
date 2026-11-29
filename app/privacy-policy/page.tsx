@@ -16,6 +16,10 @@ export const metadata: Metadata = {
     'Read how PakAITools protects your data. We never retain customer account passwords after provisioning and collect minimal details for order verification.',
   alternates: {
     canonical: 'https://pakaitools.store/privacy-policy/',
+    languages: {
+      'en-PK': 'https://pakaitools.store/privacy-policy/',
+      'x-default': 'https://pakaitools.store/privacy-policy/',
+    },
   },
   openGraph: {
     ...baseOg,

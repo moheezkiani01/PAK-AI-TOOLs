@@ -12,17 +12,21 @@ import { buildWhatsAppLink, getGeneralWhatsAppMessage } from '@/lib/whatsapp';
 import { baseOg } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Payment Methods in Pakistan – JazzCash, EasyPaisa & SadaPay',
+  title: 'Payment Methods in Pakistan (PKR)',
   description:
-    'Pay for AI tools and subscriptions in Pakistan with JazzCash, EasyPaisa, SadaPay, NayaPay, UBL (bank transfer) and Binance (international). No credit card needed. WhatsApp delivery.',
+    'Pay for AI tools in Pakistan via JazzCash, EasyPaisa, SadaPay, NayaPay, UBL bank transfer or Binance. Fixed PKR rates, no credit card needed, fast delivery.',
   alternates: {
     canonical: 'https://pakaitools.store/payment-methods/',
+    languages: {
+      'en-PK': 'https://pakaitools.store/payment-methods/',
+      'x-default': 'https://pakaitools.store/payment-methods/',
+    },
   },
   openGraph: {
     ...baseOg,
     title: 'Payment Methods in Pakistan – JazzCash, EasyPaisa & SadaPay',
     description:
-      'Pay for AI tools and subscriptions in Pakistan with JazzCash, EasyPaisa, SadaPay, NayaPay, UBL (bank transfer) and Binance (international). No credit card needed. WhatsApp delivery.',
+      'Pay for AI tools in Pakistan via JazzCash, EasyPaisa, SadaPay, NayaPay, UBL bank transfer or Binance. Fixed PKR rates, no credit card needed, fast delivery.',
     url: 'https://pakaitools.store/payment-methods/',
   },
 };

@@ -11,11 +11,15 @@ import { renderMarkdown } from '@/lib/markdown';
 import { baseOg } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Contact PakAITools – WhatsApp & Email Support',
+  title: 'Contact Support – WhatsApp & Email',
   description:
     'Contact PakAITools on WhatsApp (+92 321 9305619) or email support@pakaitools.store for orders, questions, and warranty assistance.',
   alternates: {
     canonical: 'https://pakaitools.store/contact/',
+    languages: {
+      'en-PK': 'https://pakaitools.store/contact/',
+      'x-default': 'https://pakaitools.store/contact/',
+    },
   },
   openGraph: {
     ...baseOg,

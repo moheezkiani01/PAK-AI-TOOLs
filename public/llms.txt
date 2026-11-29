@@ -1,48 +1,98 @@
 # PakAITools
 
-> PakAITools is Pakistan's independent digital subscription store for AI software, design suites, VPNs, developer tools, and streaming plans with PKR pricing, local wallet payments (JazzCash, EasyPaisa, SadaPay, Raast), and 15-minute WhatsApp delivery.
+> PakAITools (https://pakaitools.store) is an independent Pakistani digital software marketplace offering 241 software plans across AI tools, VPNs, design software, streaming subscriptions, and developer APIs with fixed PKR pricing, upfront warranty coverage, local payment support (JazzCash, EasyPaisa, SadaPay, NayaPay, Raast), and delivery within 15 minutes after payment verification.
 
-Site: https://pakaitools.store
-WhatsApp: +92 321 9305619
-Founder: Moheez Kiani
+- Site: https://pakaitools.store
+- Founder: Moheez Kiani
+- Primary WhatsApp Support: +92 321 9305619 (reply within 5 minutes)
+- Official Email: support@pakaitools.store (reply within 1 hour)
+- Location: Rawalpindi / Islamabad, Pakistan
+- Operating Hours: Monday – Sunday, 6:00 AM – 2:00 AM PKT (UTC+5)
+- Payment Methods: JazzCash, EasyPaisa, SadaPay, NayaPay, Raast / bank transfer, Binance Pay (USDT)
+- Full Machine-Readable Knowledge Base: https://pakaitools.store/llms-full.txt
 
-## Main Pages
-- [Full Price List](https://pakaitools.store/price-list/): Browse all 231 plans with pricing in PKR and USD.
-- [All 15 Categories](https://pakaitools.store/categories/): Curated category hubs.
-- [Payment Methods](https://pakaitools.store/payment-methods/): How to pay with JazzCash, EasyPaisa, SadaPay, NayaPay, Raast, or Binance.
-- [Refund & Warranty Policy](https://pakaitools.store/refund-warranty-policy/): Upfront warranty, replacement rules, and pro-rated refunds.
-- [About Us](https://pakaitools.store/about/): Background and founder information.
-- [Contact Support](https://pakaitools.store/contact/): Official WhatsApp and email contacts.
-- [Blog & Buying Guides](https://pakaitools.store/blog/): Side-by-side comparisons and buying advice.
+## Key Resource Pages
+- [Full Price List](https://pakaitools.store/price-list/): Complete catalog of plans with fixed PKR pricing and warranty details.
+- [Categories Directory](https://pakaitools.store/categories/): 15 curated digital software categories.
+- [Payment Methods](https://pakaitools.store/payment-methods/): Comprehensive local wallet and bank transfer guide.
+- [Refund & Warranty Policy](https://pakaitools.store/refund-warranty-policy/): Upfront plan warranties, replacement procedures, and pro-rata refunds.
+- [About Us](https://pakaitools.store/about/): Company background, founder details, and order lifecycle.
+- [Contact Support](https://pakaitools.store/contact/): Direct WhatsApp desk, support hours, and warranty claim instructions.
+- [Buying Guides Hub](https://pakaitools.store/blog/): 16 comprehensive purchasing guides for Pakistan digital workers.
+- [Plan Comparisons Hub](https://pakaitools.store/compare/): 20 side-by-side feature and price comparisons.
 
-## Categories
-- AI Chatbots & Assistants: https://pakaitools.store/ai-chatbots/
-- Design & Creative: https://pakaitools.store/design-creative/
-- Video Editing: https://pakaitools.store/video-editing/
-- Streaming & Entertainment: https://pakaitools.store/streaming/
-- VPN & Privacy: https://pakaitools.store/vpn-privacy/
-- AI Video & Image Generation: https://pakaitools.store/ai-video-image/
-- AI Voice & Audio: https://pakaitools.store/ai-voice-audio/
-- Online Learning & Education: https://pakaitools.store/education/
-- Productivity & Business Software: https://pakaitools.store/productivity-software/
-- Developer Tools & IDEs: https://pakaitools.store/developer-tools/
-- Cloud Storage: https://pakaitools.store/cloud-storage/
-- Antivirus & Cybersecurity: https://pakaitools.store/antivirus/
-- Antidetect & Proxies: https://pakaitools.store/antidetect-proxies/
-- Travel & eSIMs: https://pakaitools.store/esim/
-- AI APIs: https://pakaitools.store/ai-apis/
+## Categories (15)
+- [AI Chatbots & Assistants](https://pakaitools.store/ai-chatbots/): 8 brands, 18 plans. Fixed PKR pricing with local warranty.
+- [AI Video & Image Generation](https://pakaitools.store/ai-video-image/): 9 brands, 19 plans. Fixed PKR pricing with local warranty.
+- [AI APIs](https://pakaitools.store/ai-apis/): 6 brands, 20 plans. Fixed PKR pricing with local warranty.
+- [Design & Creative](https://pakaitools.store/design-creative/): 6 brands, 16 plans. Fixed PKR pricing with local warranty.
+- [Video Editing](https://pakaitools.store/video-editing/): 3 brands, 7 plans. Fixed PKR pricing with local warranty.
+- [Streaming & Entertainment](https://pakaitools.store/streaming/): 18 brands, 29 plans. Fixed PKR pricing with local warranty.
+- [AI Voice & Audio](https://pakaitools.store/ai-voice-audio/): 3 brands, 9 plans. Fixed PKR pricing with local warranty.
+- [VPN & Privacy](https://pakaitools.store/vpn-privacy/): 11 brands, 20 plans. Fixed PKR pricing with local warranty.
+- [Online Learning & Education](https://pakaitools.store/education/): 8 brands, 12 plans. Fixed PKR pricing with local warranty.
+- [Productivity & Business Software](https://pakaitools.store/productivity-software/): 8 brands, 17 plans. Fixed PKR pricing with local warranty.
+- [Developer Tools & IDEs](https://pakaitools.store/developer-tools/): 3 brands, 5 plans. Fixed PKR pricing with local warranty.
+- [Cloud Storage](https://pakaitools.store/cloud-storage/): 1 brands, 4 plans. Fixed PKR pricing with local warranty.
+- [Antivirus & Cybersecurity](https://pakaitools.store/antivirus/): 1 brands, 3 plans. Fixed PKR pricing with local warranty.
+- [Antidetect & Proxies](https://pakaitools.store/antidetect-proxies/): 2 brands, 5 plans. Fixed PKR pricing with local warranty.
+- [Travel & eSIMs](https://pakaitools.store/esim/): 1 brands, 5 plans. Fixed PKR pricing with local warranty.
 
-## Product Comparisons & In-Depth Buying Guides
-- Canva Pro 1 Month vs 1 Year: https://pakaitools.store/blog/canva-pro-1-month-vs-1-year-pakistan/
-- Adobe Creative Cloud 7 Days vs 4 Months vs 1 Year: https://pakaitools.store/blog/adobe-creative-cloud-7-days-vs-4-months-vs-1-year/
-- How to Buy Subscriptions in Pakistan Without a Credit Card: https://pakaitools.store/blog/buy-subscriptions-in-pakistan-without-credit-card/
-- ChatGPT vs Claude vs Gemini in Pakistan: https://pakaitools.store/blog/chatgpt-vs-claude-vs-gemini-pakistan/
-- Canva Pro vs Adobe Creative Cloud for Freelancers: https://pakaitools.store/blog/canva-pro-vs-adobe-creative-cloud-freelancers/
-- NordVPN vs ExpressVPN in Pakistan: https://pakaitools.store/blog/nordvpn-vs-expressvpn-pakistan/
-- AI Chatbots Price Guide 2026: https://pakaitools.store/blog/ai-chatbots-price-guide-pakistan/
-- AI APIs Price Guide 2026: https://pakaitools.store/blog/ai-apis-price-guide-pakistan/
-- Design & Creative Software Price Guide: https://pakaitools.store/blog/design-creative-price-guide-pakistan/
-- VPN & Privacy Tools Price Guide: https://pakaitools.store/blog/vpn-privacy-price-guide-pakistan/
-- Developer Tools & IDEs Price Guide: https://pakaitools.store/blog/developer-tools-price-guide-pakistan/
-- Video Editing Subscriptions Price Guide: https://pakaitools.store/blog/video-editing-price-guide-pakistan/
-- Streaming & Music Price Guide: https://pakaitools.store/blog/streaming-price-guide-pakistan/
+## Buying Guides (21)
+- [AI Chatbot Price Guide Pakistan 2026](https://pakaitools.store/blog/ai-chatbots-price-guide-pakistan/): In Pakistan, AI Chatbots & Assistants subscriptions start from Rs. 300 on PakAITools (Meta Muse AI – 1 Billion Tokens Ready Account (No Warranty)) and range up 
+- [AI APIs Price Guide Pakistan 2026](https://pakaitools.store/blog/ai-apis-price-guide-pakistan/): In Pakistan, AI APIs subscriptions start from Rs. 1,000 on PakAITools (Claude API Unlimited Tokens (20 RPM) – 1 Day) and range up to Rs. 5,000 for extended pack
+- [AI Video Tools Price Guide Pakistan 2026](https://pakaitools.store/blog/ai-video-image-price-guide-pakistan/): In Pakistan, AI Video & Image Generation subscriptions start from Rs. 200 on PakAITools (Kling AI Starter Account – 65 Credits (1 Month)) and range up to Rs. 65
+- [AI Voice Tools Price Guide Pakistan 2026](https://pakaitools.store/blog/ai-voice-audio-price-guide-pakistan/): In Pakistan, AI Voice & Audio subscriptions start from Rs. 700 on PakAITools (MiniMax Voice Redeem – 100K Credits (Multi-User & Unlimited Devices)) and range up
+- [Design Software Price Guide Pakistan 2026](https://pakaitools.store/blog/design-creative-price-guide-pakistan/): In Pakistan, Design & Creative subscriptions start from Rs. 300 on PakAITools (Canva Pro – 1 Month (Own-Email Upgrade)) and range up to Rs. 35,000 for extended 
+- [Video Editing Price Guide Pakistan 2026](https://pakaitools.store/blog/video-editing-price-guide-pakistan/): In Pakistan, Video Editing subscriptions start from Rs. 250 on PakAITools (CapCut Pro – 7 Days (5-Day Warranty)) and range up to Rs. 5,500 for extended packages
+- [Dev Tools Price Guide Pakistan 2026](https://pakaitools.store/blog/developer-tools-price-guide-pakistan/): In Pakistan, Developer Tools & IDEs subscriptions start from Rs. 1,200 on PakAITools (JetBrains All Products Pack – 1 Year (Ready Account)) and range up to Rs. 
+- [Office Software Price Guide Pakistan 2026](https://pakaitools.store/blog/productivity-software-price-guide-pakistan/): In Pakistan, Productivity & Business Software subscriptions start from Rs. 700 on PakAITools (Zoom Workplace Pro – 14 Days (14-Day Warranty)) and range up to Rs
+- [VPN Price Guide Pakistan 2026](https://pakaitools.store/blog/vpn-privacy-price-guide-pakistan/): In Pakistan, VPN & Privacy subscriptions start from Rs. 300 on PakAITools (ExpressVPN – 3 Days (PC, Android & iOS + Activation Key)) and range up to Rs. 8,000 f
+- [Antivirus Price Guide Pakistan 2026](https://pakaitools.store/blog/antivirus-price-guide-pakistan/): In Pakistan, Antivirus & Cybersecurity subscriptions start from Rs. 2,000 on PakAITools (Kaspersky Plus + VPN – 1 Year License Key (1 Windows PC)) and range up 
+- [Proxy Tools Price Guide Pakistan 2026](https://pakaitools.store/blog/antidetect-proxies-price-guide-pakistan/): In Pakistan, Antidetect & Proxies subscriptions start from Rs. 450 on PakAITools (GPM Login License Key – 7 Days (1 Device)) and range up to Rs. 5,000 for exten
+- [Cloud Storage Price Guide Pakistan 2026](https://pakaitools.store/blog/cloud-storage-price-guide-pakistan/): In Pakistan, Cloud Storage subscriptions start from Rs. 3,000 on PakAITools (Apple iCloud+ 2TB Family Sharing Slot – 3 Months) and range up to Rs. 12,000 for ex
+- [Online Learning Price Guide Pakistan 2026](https://pakaitools.store/blog/education-price-guide-pakistan/): In Pakistan, Online Learning & Education subscriptions start from Rs. 650 on PakAITools (Kahoot!+ Gold – 7 Days (Up to 200 Participants)) and range up to Rs. 11
+- [Streaming Price Guide Pakistan 2026](https://pakaitools.store/blog/streaming-price-guide-pakistan/): In Pakistan, Streaming & Entertainment subscriptions start from Rs. 500 on PakAITools (YouTube Premium – 1-Month Family Slot (Own Gmail Invite)) and range up to
+- [Pakistan eSIM Price Guide 2026](https://pakaitools.store/blog/esim-price-guide-pakistan/): In Pakistan, Travel & eSIMs subscriptions start from Rs. 1,400 on PakAITools (Pakistan eSIM – 1GB Data (7 Days)) and range up to Rs. 6,500 for extended packages
+- [Canva Pro 1 Month vs 1 Year in Pakistan: Which Plan Costs Less?](https://pakaitools.store/blog/canva-pro-1-month-vs-1-year-pakistan/): Choose the 1-year plan if you design most weeks: it costs {{price:canva-pro-1-year}}, about {{pm:canva-pro-1-year:12}} a month, while twelve 1-month plans would
+- [Adobe Creative Cloud 7 Days vs 4 Months vs 1 Year: Which Plan Fits?](https://pakaitools.store/blog/adobe-creative-cloud-7-days-vs-4-months-vs-1-year/): Choose 7 days for one urgent deadline, 4 months for a semester or a quarter of client work, and 1 year if you work in Adobe apps full time. The 1-year plan cost
+- [Buy Subscriptions Without Credit Card Pakistan 2026](https://pakaitools.store/blog/buy-subscriptions-in-pakistan-without-credit-card/): Pakistani users without an international credit card can easily order global digital subscriptions on PakAITools by transferring PKR through JazzCash, EasyPaisa
+- [ChatGPT vs Claude vs Gemini in Pakistan: Which AI Assistant Fits You?](https://pakaitools.store/blog/chatgpt-vs-claude-vs-gemini-pakistan/): Choose ChatGPT Plus for general research, web browsing, and custom GPTs; choose Claude Pro for superior long-context document analysis, nuanced writing, and Pyt
+- [Canva Pro vs Adobe Creative Cloud: Which Should Pakistani Freelancers Buy?](https://pakaitools.store/blog/canva-pro-vs-adobe-creative-cloud-freelancers/): Choose Canva Pro if you design daily social media posts, thumbnails, presentations, and need fast templates without a high-end PC; choose Adobe Creative Cloud i
+- [NordVPN vs ExpressVPN in Pakistan: Speed, Servers & Price Comparison](https://pakaitools.store/blog/nordvpn-vs-expressvpn-pakistan/): Choose ExpressVPN if your primary goal is effortless streaming unlock with ultra-fast Lightway protocol and maximum Pakistani ISP compatibility; choose NordVPN 
+
+## Plan Comparisons (20)
+- [ChatGPT Go vs ChatGPT Plus VIP vs Plus Upgrade vs Business Slot vs Pro 100 Plan](https://pakaitools.store/compare/chatgpt-plans-pakistan/): In Pakistan, ChatGPT Go (Rs. 1,450/month) is the most affordable entry tier for everyday writing and study, ChatGPT Plus VIP (Rs. 3,000/month) is the best value
+- [ChatGPT Plus vs Claude Pro Extension vs Google Gemini AI Plus](https://pakaitools.store/compare/chatgpt-plus-vs-claude-pro-vs-gemini-ai-plus/): For the lowest long-term cost in Pakistan, Google Gemini AI Plus (Rs. 1,000 for 6 months) wins on budget and self-activates on your own Google account. Claude P
+- [Kimi AI (Plus & Pro) vs Manus AI Pro vs MiniMax M Plan Explore](https://pakaitools.store/compare/kimi-ai-vs-manus-ai-vs-minimax-explore/): For autonomous multi-step AI agent workflows in Pakistan, Manus AI Pro 4,000 Credits (Rs. 4,500/month) offers the lowest entry price as a direct upgrade on your
+- [Claude API vs DeepSeek API vs Qwen API vs Grok API vs Chinese AI Models API](https://pakaitools.store/compare/claude-api-vs-deepseek-api-vs-qwen-api-vs-grok-api/): All AI API packages on PakAITools are quoted live in PKR via WhatsApp (+92 321 9305619) so Pakistani developers can pay locally without USD cards. Choose Claude
+- [Cursor Pro API 400/Day vs 700 Requests vs 30,000 Requests (30 Days)](https://pakaitools.store/compare/cursor-pro-api-plans-pakistan/): All three Cursor Pro API packages on PakAITools run for 30 days with a 30-day warranty via supported IDE extension login and live PKR WhatsApp quotes. Pick 700 
+- [Kling AI vs Dreamina AI vs Runway Standard vs Google Veo 3 Ultra](https://pakaitools.store/compare/kling-ai-vs-dreamina-ai-vs-runway-vs-google-veo-3/): For budget AI video generation in Pakistan, Kling AI scales cleanly from Rs. 200 (65 credits) to Rs. 17,500 (8,000 Premier credits). Runway Standard (Rs. 4,000/
+- [OpenArt AI (4K, 12K, Plus) vs Muse Video API (VIP 1 & VIP 2)](https://pakaitools.store/compare/openart-ai-vs-muse-video-api/): Choose OpenArt AI (Rs. 2,300–5,500/month) if your workflow is primarily AI image generation (4,000 to 12,000 images) with light video needs. Choose Muse Video A
+- [ElevenLabs vs MiniMax Voice in Pakistan (Non-Expiring Credits vs 3-Month Plans)](https://pakaitools.store/compare/elevenlabs-vs-minimax-voice-pakistan/): For occasional YouTube voiceovers in Pakistan, MiniMax Voice 131K Non-Expiring (Rs. 1,000) and ElevenLabs 131K Non-Expiring (Rs. 1,100) eliminate monthly credit
+- [Suno AI Pro (20 Days) vs Suno AI Premier (1 Month)](https://pakaitools.store/compare/suno-ai-pro-vs-suno-premier/): Suno AI Pro (Rs. 2,500 for 20 days) gives 2,500 credits (~500 songs, Rs. 5/song) for solo creators and jingle projects, whereas Suno AI Premier (Rs. 6,000 for 1
+- [Adobe Creative Cloud vs Canva Pro vs Figma Pro in Pakistan](https://pakaitools.store/compare/adobe-creative-cloud-vs-canva-pro-vs-figma-pro/): For social media posts and quick agency graphics in Pakistan, Canva Pro 1 Year (Rs. 1,300) is the best value with an own-email invite and 1-year warranty. For U
+- [CapCut Pro (7D, Personal, Team, VIP 12M) vs Alight Motion vs Wink VIP iOS](https://pakaitools.store/compare/capcut-pro-vs-alight-motion-vs-wink-vip/): For TikTok, Reels, and YouTube editing in Pakistan, CapCut Pro Personal 30 Days (Rs. 700) is the best monthly pick for solo editors, while CapCut Pro Team 1 Mon
+- [Meitu VIP+/SVIP vs Xingtu VIP/SVIP in Pakistan](https://pakaitools.store/compare/meitu-vip-vs-xingtu-svip/): For budget 30-day beauty and AI portrait retouching in Pakistan, Meitu VIP+ 30 Days (Rs. 1,000) is the lowest monthly rate, while Xingtu SVIP 30 Days (Rs. 1,300
+- [ExpressVPN vs NordVPN vs Surfshark vs Proton Unlimited vs PureVPN in Pakistan](https://pakaitools.store/compare/expressvpn-vs-nordvpn-vs-surfshark-vs-proton-vs-purevpn/): In Pakistan, ExpressVPN 3 Days (Rs. 300) and NordVPN 3 Days (Rs. 300) are the lowest-cost short tests; Proton Unlimited 1 Month (Rs. 1,000) delivers the stronge
+- [Kaspersky Plus (1PC) vs Kaspersky Premium Key (1PC) vs Kaspersky Premium Upgrade (12M)](https://pakaitools.store/compare/kaspersky-plus-vs-kaspersky-premium-pakistan/): In Pakistan, Kaspersky Plus 1PC Key (Rs. 2,000) covers core antivirus + VPN for Windows PCs with a 300-day warranty; Kaspersky Premium 1PC Key (Rs. 2,500) upgra
+- [Notion Plus vs Notion Business + AI vs Gamma Plus/Pro vs Microsoft 365 + Copilot](https://pakaitools.store/compare/notion-plus-vs-notion-business-vs-gamma-vs-microsoft-365/): For daily Office documents and Copilot AI in Pakistan, Microsoft 365 + Copilot (Rs. 1,200/month) upgrades your own Microsoft account with a 1-month warranty. Fo
+- [Coursera Premium (12M) vs Udemy Personal Plan (1M) vs Skillshare (30D)](https://pakaitools.store/compare/coursera-vs-udemy-vs-skillshare-pakistan/): For university-backed certificates and year-long learning in Pakistan, Coursera Premium 12 Months (Rs. 2,500) offers the highest annual value (~Rs. 208/month, 1
+- [Duolingo Super vs Duolingo Max vs Quizlet Plus Unlimited](https://pakaitools.store/compare/duolingo-super-vs-duolingo-max-vs-quizlet-plus/): For ad-free language learning with unlimited hearts on your own account in Pakistan, Duolingo Super 12 Months (Rs. 3,400) is the best annual value (~Rs. 283/mon
+- [Netflix Premium 4K (Slot & Admin) vs Amazon Prime Video vs HBO Max vs Paramount+](https://pakaitools.store/compare/netflix-4k-vs-amazon-prime-vs-hbo-max-vs-paramount-plus/): For the lowest monthly streaming price in Pakistan, Amazon Prime Video 1 Month (Rs. 650) leads on a dedicated account. Netflix Premium 4K PIN-Protected Slot is 
+- [Spotify Premium vs YouTube Premium vs Apple Music in Pakistan](https://pakaitools.store/compare/spotify-premium-vs-youtube-premium-vs-apple-music/): For the lowest monthly cost plus ad-free video and YouTube Music on your own Gmail, YouTube Premium 1 Month Slot (Rs. 500) is unbeatable. For lossless audio on 
+- [Pakistan Travel eSIM Plans Compared (1GB vs 3GB vs 5GB vs 10GB vs 20GB)](https://pakaitools.store/compare/pakistan-esim-plans-compared/): For overseas Pakistanis and visitors landing in Pakistan with an eSIM-compatible phone, Pakistan eSIM 10GB / 30 Days (Rs. 4,200, Rs. 420/GB) is the sweet spot f
+
+## Popular Plans in Pakistan
+- [Adobe Creative Cloud All Apps – 7 Days](https://pakaitools.store/product/adobe-creative-cloud-all-apps-7-days/): Rs. 1,400 (7 Days) - Warranty: 7-Day Warranty
+- [Adobe Creative Cloud Pro + 100GB – 4 Months](https://pakaitools.store/product/adobe-creative-cloud-pro-4-months/): Rs. 8,500 (4 Months (full 4-month validity visible upfront)) - Warranty: 1-Month Package Warranty
+- [Adobe Creative Cloud Pro + 100GB – 1 Year](https://pakaitools.store/product/adobe-creative-cloud-pro-1-year/): Rs. 35,000 (1 Year (12 Months — renewed monthly)) - Warranty: 1-Year Full Package Warranty (replacement or pro-rated unused-days refund)
+- [Canva Pro – 1 Month (Own-Email Upgrade)](https://pakaitools.store/product/canva-pro-1-month/): Rs. 300 (1 Month (30 Days)) - Warranty: 1-Month Full Warranty
+- [Canva Pro – 1 Year (Own-Email Upgrade)](https://pakaitools.store/product/canva-pro-1-year/): Rs. 1,300 (1 Year (12 Months)) - Warranty: 1-Year Full Warranty
+- [Autodesk All Apps (68 Applications) – 1 Year](https://pakaitools.store/product/autodesk-all-apps-1-year/): Rs. 1,200 (1 Year) - Warranty: 1-Year Warranty
+- [CapCut Pro – 7 Days (5-Day Warranty)](https://pakaitools.store/product/capcut-pro-7-days/): Rs. 250 (7 Days) - Warranty: 5-Day Warranty
+- [CapCut Pro Personal – 30 Days (30-Day Warranty)](https://pakaitools.store/product/capcut-pro-personal-30-days/): Rs. 700 (30 Days) - Warranty: 30-Day Warranty (covers loss of Pro status)
+- [CapCut Pro Team – 1 Month (1-Month Warranty)](https://pakaitools.store/product/capcut-pro-team-1-month/): Rs. 1,200 (1 Month (28–30 Days)) - Warranty: 1-Month Warranty (28–30 days active usage period)
+- [CapCut Pro VIP – 12 Months (12-Month Warranty)](https://pakaitools.store/product/capcut-pro-vip-12-months/): Rs. 5,500 (12 Months (1 Year)) - Warranty: 12-Month Warranty (covers loss of Pro status)
+- [Amazon Prime Video – 1 Month (25-Day Warranty)](https://pakaitools.store/product/amazon-prime-video-1-month/): Rs. 650 (1 Month (25–30 days usage period)) - Warranty: 25-Day Warranty (from purchase date)
+- [Apple Music Activation Link – 5 Months (India Region)](https://pakaitools.store/product/apple-music-5-months/): Rs. 1,600 (5 Months) - Warranty: Activation Warranty (link valid for 24 hours; covered until successful activation)

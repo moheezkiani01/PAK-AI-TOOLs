@@ -10,11 +10,15 @@ import { buildWhatsAppLink, getGeneralWhatsAppMessage } from '@/lib/whatsapp';
 import { baseOg } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Blog — 2026 PKR Price Guides & AI Tool Tips Pakistan',
+  title: 'Blog – Buying Guides & Tips in Pakistan',
   description:
     'Read 2026 PKR price guides, warranty checklists, and buying advice for AI chatbots, APIs, video/voice tools, Adobe, VPNs, Netflix, Spotify & Pakistan eSIMs.',
   alternates: {
     canonical: 'https://pakaitools.store/blog/',
+    languages: {
+      'en-PK': 'https://pakaitools.store/blog/',
+      'x-default': 'https://pakaitools.store/blog/',
+    },
   },
   openGraph: {
     ...baseOg,
@@ -116,7 +120,7 @@ export default function BlogIndexPage() {
 
               <div className="pt-3 border-t border-separator/60 flex items-center justify-between">
                 <span className="text-xs text-text-tertiary">
-                  Verified PKR Pricing
+                  Fixed PKR Pricing
                 </span>
                 <Link
                   href={`/blog/${guide.slug}/`}

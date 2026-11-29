@@ -31,16 +31,21 @@ export async function generateMetadata({ params }: ComparisonPageProps): Promise
   if (!comp) return {};
 
   const cleanTitle = optimizeSeoTitle(comp.seoTitle || comp.rawTitle || 'Comparison');
+  const titleStr = typeof cleanTitle === 'string' ? cleanTitle : cleanTitle.absolute;
 
   return {
     title: cleanTitle,
     description: comp.metaDesc,
     alternates: {
       canonical: `https://pakaitools.store/compare/${comp.slug}/`,
+      languages: {
+        'en-PK': `https://pakaitools.store/compare/${comp.slug}/`,
+        'x-default': `https://pakaitools.store/compare/${comp.slug}/`,
+      },
     },
     openGraph: {
       ...baseOg,
-      title: cleanTitle,
+      title: titleStr,
       description: comp.metaDesc,
       url: `https://pakaitools.store/compare/${comp.slug}/`,
     },
@@ -65,12 +70,22 @@ export default async function ComparisonDetailPage({ params }: ComparisonPagePro
   const waLink = buildWhatsAppLink(getComparisonWhatsAppMessage(comp.seoTitle, fullUrl));
 
   const articleNode = {
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     headline: comp.h1,
-    datePublished: '2026-11-22',
-    dateModified: '2026-11-22',
-    author: { '@type': 'Organization', name: SITE.name },
-    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.domain },
+    datePublished: (comp as any).datePublished || (comp as any).date || '2026-11-22',
+    dateModified: (comp as any).dateModified || (comp as any).updatedAt || '2026-11-22',
+    author: {
+      '@type': 'Person',
+      '@id': `${SITE.domain}/about/#founder`,
+      name: SITE.founder,
+      url: `${SITE.domain}/about/`,
+    },
+    publisher: {
+      '@id': `${SITE.domain}/#organization`,
+    },
+    isPartOf: {
+      '@id': `${SITE.domain}/#website`,
+    },
     mainEntityOfPage: fullUrl,
   };
 
@@ -96,7 +111,7 @@ export default async function ComparisonDetailPage({ params }: ComparisonPagePro
           {comp.h1}
         </h1>
         <div className="flex flex-wrap items-center gap-3 text-xs text-text-tertiary">
-          <span>Last Updated: November 22, 2026</span>
+          <span>Last Updated: <time dateTime={comp.updatedAt || comp.date || '2026-11-22'}>{comp.updatedAt || comp.date || '2026-11-22'}</time></span>
           <span>·</span>
           <span>Local PKR Payment &amp; Warranty</span>
         </div>

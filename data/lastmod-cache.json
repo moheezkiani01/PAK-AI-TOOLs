@@ -1,0 +1,1230 @@
+{
+  "/product/adobe-creative-cloud-all-apps-7-days/": {
+    "hash": "886dbbedd97c30ca4ef8634a794a9fb5a3042242",
+    "lastmod": "2026-11-28"
+  },
+  "/product/adobe-creative-cloud-pro-4-months/": {
+    "hash": "d30c57e0a43186573c95069704c9ad878a60c474",
+    "lastmod": "2026-11-28"
+  },
+  "/product/adobe-creative-cloud-pro-1-year/": {
+    "hash": "54cc6def5c82ddfaba48af3e85d588816dbe631c",
+    "lastmod": "2026-11-28"
+  },
+  "/product/canva-pro-1-month/": {
+    "hash": "bf94ab057aee613fe15a1f900b715002da054055",
+    "lastmod": "2026-11-28"
+  },
+  "/product/canva-pro-1-year/": {
+    "hash": "fe737b086894cd246ad62122af501e9a34be8c2f",
+    "lastmod": "2026-11-28"
+  },
+  "/product/autodesk-all-apps-1-year/": {
+    "hash": "d69a911c107a666bc04b2f448fde1b8e464a13f4",
+    "lastmod": "2026-11-28"
+  },
+  "/product/capcut-pro-7-days/": {
+    "hash": "cf07eaa9f8a51a3fdb39cad736265003884d9068",
+    "lastmod": "2026-11-28"
+  },
+  "/product/capcut-pro-personal-30-days/": {
+    "hash": "bbdf378feb6f2ebf0cfb45a8c815d8dc4db9e07f",
+    "lastmod": "2026-11-28"
+  },
+  "/product/capcut-pro-team-1-month/": {
+    "hash": "dec2872de928c953225dd07bc5bfcea18c7402ee",
+    "lastmod": "2026-11-28"
+  },
+  "/product/capcut-pro-vip-12-months/": {
+    "hash": "dc62eddbb4b6c8ff2645aae9d1a0ae55071f022e",
+    "lastmod": "2026-11-28"
+  },
+  "/product/amazon-prime-video-1-month/": {
+    "hash": "c0567741dba5ddbf54c8e061ad9355ab47f7cf9a",
+    "lastmod": "2026-11-28"
+  },
+  "/product/apple-music-5-months/": {
+    "hash": "ee47c00518fdc0406cc3fb9f0ec672bacf8181ae",
+    "lastmod": "2026-11-28"
+  },
+  "/product/chatgpt-go-1-month/": {
+    "hash": "e72e8c2e136c1366f9f98ea4b5916762ff141ede",
+    "lastmod": "2026-11-28"
+  },
+  "/product/chatgpt-plus-vip-1-month/": {
+    "hash": "0e317f37c658b99616c774b9fe0c30418dc2fe57",
+    "lastmod": "2026-11-28"
+  },
+  "/product/chatgpt-plus-upgrade-1-month/": {
+    "hash": "e70c29adabb4029fd3375d23cf5964758a5461ad",
+    "lastmod": "2026-11-28"
+  },
+  "/product/chatgpt-business-slot-1-month/": {
+    "hash": "666a24ce52b113ccd7af75e3119361c9fe079567",
+    "lastmod": "2026-11-28"
+  },
+  "/product/chatgpt-pro-1-month/": {
+    "hash": "ffa765f746082f07087ed267bcaddb29af458bbd",
+    "lastmod": "2026-11-28"
+  },
+  "/product/claude-api-unlimited-1-day/": {
+    "hash": "1c750f63226fcb89307f41341979d88f5b94f3c8",
+    "lastmod": "2026-11-28"
+  },
+  "/product/claude-api-v3-10m-30-days/": {
+    "hash": "281e9c62ed103d0ee64f124a669481192ae9842e",
+    "lastmod": "2026-11-28"
+  },
+  "/product/claude-api-v3-200m-30-days/": {
+    "hash": "81fed00244663e0b8a569a2f10952312254d36ed",
+    "lastmod": "2026-11-28"
+  },
+  "/product/claude-api-v2-500m-30-days/": {
+    "hash": "c9095592462ac5a6ffdf9740c54e905c46708e80",
+    "lastmod": "2026-11-28"
+  },
+  "/product/coursera-premium-12-months/": {
+    "hash": "03c4b51896672b3646a212822ade427db537b11b",
+    "lastmod": "2026-11-28"
+  },
+  "/product/grok-cursor-x-premium-1-month/": {
+    "hash": "a89431c99a81a530cdc060f30547378a3db87f10",
+    "lastmod": "2026-11-28"
+  },
+  "/product/cursor-api-400-day-30d/": {
+    "hash": "989fb2a8571678de7d4d332a53039aa7e363bba6",
+    "lastmod": "2026-11-28"
+  },
+  "/product/cursor-api-700-30d/": {
+    "hash": "0735c099df603e08262525b7c80967f7f219361f",
+    "lastmod": "2026-11-28"
+  },
+  "/product/cursor-api-30000-30d/": {
+    "hash": "0026a20560203d0238be2bc93c7890faecc75f51",
+    "lastmod": "2026-11-28"
+  },
+  "/product/chinese-ai-api-50m-2d/": {
+    "hash": "ffea82a944b2d2f036330633c1098dee51b0a580",
+    "lastmod": "2026-11-28"
+  },
+  "/product/chinese-ai-api-100m-4d/": {
+    "hash": "6c41de14086d432ae30f6c02c68e0519d7bdf2ce",
+    "lastmod": "2026-11-28"
+  },
+  "/product/chinese-ai-api-500m-7d/": {
+    "hash": "a90f3ea14a14aeb05cbf9b3e1632a65a02de82ed",
+    "lastmod": "2026-11-28"
+  },
+  "/product/deepseek-api-10-1-month/": {
+    "hash": "653681a9d168fe97bb84dd7372f43789f5d68479",
+    "lastmod": "2026-11-28"
+  },
+  "/product/deepseek-api-50-1-month/": {
+    "hash": "aa626af3964df56a4a2d77829765f34210a97281",
+    "lastmod": "2026-11-28"
+  },
+  "/product/deepseek-api-200-1-month/": {
+    "hash": "fa16a8f865f4fdc1f2e8295de395e9501e63033e",
+    "lastmod": "2026-11-28"
+  },
+  "/product/dreamina-us-8600-credits-7d/": {
+    "hash": "ff69a09cdb1e2cb708eef045b7a4baf8ac0944ea",
+    "lastmod": "2026-11-28"
+  },
+  "/product/dreamina-advanced-23k-1m/": {
+    "hash": "fdd8a54fcf261d6342b0d17c8dbc9aaed63a2b62",
+    "lastmod": "2026-11-28"
+  },
+  "/product/dreamina-64k-credits-1m/": {
+    "hash": "52d3ea74190140e9ee0aa6b4a3887d1b822bddc0",
+    "lastmod": "2026-11-28"
+  },
+  "/product/dreamina-ultra-67k-1m/": {
+    "hash": "1113210775c2212f38df8ca384d42ce72bb83517",
+    "lastmod": "2026-11-28"
+  },
+  "/product/duolingo-super-3-months/": {
+    "hash": "6a258ea8fdca106b04ce755ecf34e71ca23d183e",
+    "lastmod": "2026-11-28"
+  },
+  "/product/duolingo-super-6-months/": {
+    "hash": "fd8398604b0a5f489b978f019c0c492b1b070c73",
+    "lastmod": "2026-11-28"
+  },
+  "/product/duolingo-super-12-months/": {
+    "hash": "07add8b510a2fa42a7c7b11a9a3541e58da341a2",
+    "lastmod": "2026-11-28"
+  },
+  "/product/duolingo-max-12-months/": {
+    "hash": "545ccc93987d19ec40c3732055cbcdf1fc610095",
+    "lastmod": "2026-11-28"
+  },
+  "/product/elevenlabs-redeem-131k/": {
+    "hash": "34fd413ad22371944a5c98dacf1f2d272eeabc94",
+    "lastmod": "2026-11-28"
+  },
+  "/product/elevenlabs-redeem-1m/": {
+    "hash": "29b6c25f261a9c80bbf6b10b76ca6e01ebd175da",
+    "lastmod": "2026-11-28"
+  },
+  "/product/elevenlabs-offer-3m-full/": {
+    "hash": "954bc89b822cbb4cb614a3a288204aba2a74e6c6",
+    "lastmod": "2026-11-28"
+  },
+  "/product/elevenlabs-creator-3m-full/": {
+    "hash": "2eac5b90255921242c6321d5d1ef005821d531a7",
+    "lastmod": "2026-11-28"
+  },
+  "/product/expressvpn-3-days/": {
+    "hash": "c79b3871e9b7bca9115b12bcd33a4ab87c239080",
+    "lastmod": "2026-11-28"
+  },
+  "/product/expressvpn-1-month/": {
+    "hash": "1f6a1b0cfd06985b999378ad7105ef49281b75b8",
+    "lastmod": "2026-11-28"
+  },
+  "/product/expressvpn-pc-3-months/": {
+    "hash": "7b158781757af4851f629b9c3809cee47697cf3c",
+    "lastmod": "2026-11-28"
+  },
+  "/product/expressvpn-1-year/": {
+    "hash": "cd601490c5987e1a8c1666d5edb0e748a430b862",
+    "lastmod": "2026-11-28"
+  },
+  "/product/figma-pro-1-year/": {
+    "hash": "cc5ea699176752756b14db97d19b92fb85ae6929",
+    "lastmod": "2026-11-28"
+  },
+  "/product/figma-pro-upgrade-1-year/": {
+    "hash": "68e6816549c0f12d284c2b2022fcd901c52eeff6",
+    "lastmod": "2026-11-28"
+  },
+  "/product/figma-pro-2-years/": {
+    "hash": "3dd830803951c9945249b5a9c41aea5bb23f491d",
+    "lastmod": "2026-11-28"
+  },
+  "/product/fpt-play-premium-1-month/": {
+    "hash": "47432fd0614587d9a9ac0f8382713d4eb3da125f",
+    "lastmod": "2026-11-28"
+  },
+  "/product/fpt-play-vvip1-6-months/": {
+    "hash": "421de455df341f72a166384e2e9c20a396a0bc0e",
+    "lastmod": "2026-11-28"
+  },
+  "/product/fpt-play-vvip1-12-months/": {
+    "hash": "d14f2ca3ee1ef85bb1248681413cfe4d79cb7168",
+    "lastmod": "2026-11-28"
+  },
+  "/product/galaxy-play-premium-30-days/": {
+    "hash": "aefd04ccd3bbad6bed660f3d448789bbc686d0b8",
+    "lastmod": "2026-11-28"
+  },
+  "/product/galaxy-play-vip-30-days/": {
+    "hash": "6f161962278c58f16e3dbc3cab0be8df07512591",
+    "lastmod": "2026-11-28"
+  },
+  "/product/gamma-plus-1-month/": {
+    "hash": "24e36669b991382da2eab734f575e39c7bbf3dce",
+    "lastmod": "2026-11-28"
+  },
+  "/product/gamma-pro-1-month/": {
+    "hash": "4b7eff41e3f3abcc32b353f7826c8ddab0ec6469",
+    "lastmod": "2026-11-28"
+  },
+  "/product/gemini-ai-plus-6-months/": {
+    "hash": "0c3f6e396b6c88aa36c4a549fa67d4864a018cd8",
+    "lastmod": "2026-11-28"
+  },
+  "/product/gpm-login-key-7-days/": {
+    "hash": "6adaf559258e6be3c11596707c195f314de440c1",
+    "lastmod": "2026-11-28"
+  },
+  "/product/gpm-login-key-1-month/": {
+    "hash": "b65c3852b3745abc6a28ba5e5bf505f9bf0d83e9",
+    "lastmod": "2026-11-28"
+  },
+  "/product/gpm-login-key-3-months/": {
+    "hash": "3e03ef604680a21e6a80432b3c283917d212b4cb",
+    "lastmod": "2026-11-28"
+  },
+  "/product/gpm-login-key-6-months/": {
+    "hash": "133af90aa7890cefbf73632ea609f08dfb33488f",
+    "lastmod": "2026-11-28"
+  },
+  "/product/grok-plus-7-days/": {
+    "hash": "b6cb6edbfcf647030912ae621874fa55b91a520f",
+    "lastmod": "2026-11-28"
+  },
+  "/product/grok-api-10m-1m/": {
+    "hash": "7bc198847f055cb9b26eded8d7a24db5b454786f",
+    "lastmod": "2026-11-28"
+  },
+  "/product/grok-api-50m-1m/": {
+    "hash": "95fe53c48e5118b63b68f992be7a7c889e596bb1",
+    "lastmod": "2026-11-28"
+  },
+  "/product/grok-api-200m-1m/": {
+    "hash": "1a8dc514186940bdc9fc484ac9e31dd66b2ee485",
+    "lastmod": "2026-11-28"
+  },
+  "/product/higgsfield-genjutsu-1-video/": {
+    "hash": "dc94f0d2ca0682d822ef2ba6e4f93e981f17dd45",
+    "lastmod": "2026-11-28"
+  },
+  "/product/hma-vpn-key-android-pc-1m/": {
+    "hash": "9ab55694125534eb39e1c012fa03d1bbe2531741",
+    "lastmod": "2026-11-28"
+  },
+  "/product/hma-vpn-ios-android-pc-1m/": {
+    "hash": "a02aaa5adeab79eb7094ccc1264709e36af717d7",
+    "lastmod": "2026-11-28"
+  },
+  "/product/hotspot-shield-vpn-7-days/": {
+    "hash": "a3f59176e4c48052c54657e89ee010ebf0007d36",
+    "lastmod": "2026-11-28"
+  },
+  "/product/icloud-2tb-slot-3-months/": {
+    "hash": "b2014337ca1956c03bb774336c26f21be1fa1574",
+    "lastmod": "2026-11-28"
+  },
+  "/product/icloud-2tb-slot-6-months/": {
+    "hash": "6480d1b64ac468b38f2af30cc2a25db426d69588",
+    "lastmod": "2026-11-28"
+  },
+  "/product/icloud-2tb-slot-12-months/": {
+    "hash": "5378d6b91e27e7292c5a385c3732ba3c03470a65",
+    "lastmod": "2026-11-28"
+  },
+  "/product/icloud-2tb-family-plan-3-months/": {
+    "hash": "ffdd101ee4fd19dc1c474484ebe0aa33abae18a9",
+    "lastmod": "2026-11-28"
+  },
+  "/product/iqiyi-premium-3-months/": {
+    "hash": "466ef43b74291f0a3cb84d88f10457f30f777510",
+    "lastmod": "2026-11-28"
+  },
+  "/product/jetbrains-all-products-pack-1-year/": {
+    "hash": "723166618a174a85d9fc80c2cebc1ecfbcc0d183",
+    "lastmod": "2026-11-28"
+  },
+  "/product/jetbrains-all-products-pack-assisted-1-year/": {
+    "hash": "faf19fd349f15f2683e94bf3bef17cfc6f155dce",
+    "lastmod": "2026-11-28"
+  },
+  "/product/kahoot-plus-gold-7-days/": {
+    "hash": "1d9840887f6b2664839c0ba3abc7fa7b7bcae5b8",
+    "lastmod": "2026-11-28"
+  },
+  "/product/kaspersky-plus-vpn-1-year-1pc/": {
+    "hash": "f522c3b80ec724f6d6166232cca54f756c0030de",
+    "lastmod": "2026-11-28"
+  },
+  "/product/kaspersky-premium-vpn-1-year-1pc/": {
+    "hash": "e8b347f2b57e44222e38ae3b73973817194063f5",
+    "lastmod": "2026-11-28"
+  },
+  "/product/kaspersky-premium-upgrade-12m/": {
+    "hash": "9ec851eb1473e0924e1fcdff8fd9efd03a5a1dbc",
+    "lastmod": "2026-11-28"
+  },
+  "/product/kimi-plus-1-month/": {
+    "hash": "47713b949233f3964338639e4324e6aa8d8abb7f",
+    "lastmod": "2026-11-28"
+  },
+  "/product/kimi-pro-1-month/": {
+    "hash": "197e9a71b37c57cc721f24597b51371130823ccb",
+    "lastmod": "2026-11-28"
+  },
+  "/product/kling-ai-65-credits-1m/": {
+    "hash": "35d6bfe94aadaab5ff2c6b9e59453fe2d4802b84",
+    "lastmod": "2026-11-28"
+  },
+  "/product/kling-standard-1000-1m/": {
+    "hash": "5d84ee95bd30c29a3f82394d081a929f9f6102e5",
+    "lastmod": "2026-11-28"
+  },
+  "/product/kling-pro-3000-1m/": {
+    "hash": "456986100e407b4aebd4a1e79c763baa57695f16",
+    "lastmod": "2026-11-28"
+  },
+  "/product/kling-premier-8000-1m/": {
+    "hash": "a3f244d6019843d64acbb5548e5c880e39965d86",
+    "lastmod": "2026-11-28"
+  },
+  "/product/linkedin-premium-career-3-months-promo/": {
+    "hash": "74f6eb59e924b8a2d5273fbf4bf2549792579be3",
+    "lastmod": "2026-11-28"
+  },
+  "/product/manus-ai-pro-4000-credits-1m/": {
+    "hash": "105ed6324d5cd3a829d098cae5cf5f92aabae7f0",
+    "lastmod": "2026-11-28"
+  },
+  "/product/meitu-vip-plus-30-days/": {
+    "hash": "aa338a3b19905b9fd31b9ae55efc05bbf6f7419d",
+    "lastmod": "2026-11-28"
+  },
+  "/product/meitu-vip-plus-90-days/": {
+    "hash": "a8f9e0e3744f2bc8050e518603b5e8e527a29370",
+    "lastmod": "2026-11-28"
+  },
+  "/product/meitu-vip-upgrade-1-year/": {
+    "hash": "c73fd7d3788481348d7019f26a4bd7e3df29855a",
+    "lastmod": "2026-11-28"
+  },
+  "/product/meitu-svip-5-devices-1-month/": {
+    "hash": "d1febba1ab97f96751c7c265353831d7908b0a21",
+    "lastmod": "2026-11-28"
+  },
+  "/product/minimax-voice-redeem-100k/": {
+    "hash": "3943a14782371e1ccd0e1e1bed62db4bda812ddc",
+    "lastmod": "2026-11-28"
+  },
+  "/product/minimax-voice-redeem-131k-non-expiring/": {
+    "hash": "a97836942bd40eecde4a333cdaf299f88eb5044f",
+    "lastmod": "2026-11-28"
+  },
+  "/product/minimax-voice-redeem-1m-non-expiring/": {
+    "hash": "7378c61094bf06c997c36cd380ab81baf226abe4",
+    "lastmod": "2026-11-28"
+  },
+  "/product/minimax-m-plan-explore-1-month/": {
+    "hash": "f58632ba0171c55baf786e0fa5c780ff218fb0a2",
+    "lastmod": "2026-11-28"
+  },
+  "/product/muse-video-api-vip-1-333-videos/": {
+    "hash": "30b9412aa8a0a90878b29502850485f509eb7dc4",
+    "lastmod": "2026-11-28"
+  },
+  "/product/muse-video-api-vip-2-2000-videos/": {
+    "hash": "b35321ec692a260c0f688a6cbc1eecbedcb5830a",
+    "lastmod": "2026-11-28"
+  },
+  "/product/meta-muse-ai-1-billion-tokens/": {
+    "hash": "5ab00065b753e0cef21202d29838e65c764513d9",
+    "lastmod": "2026-11-28"
+  },
+  "/product/netflix-premium-4k-slot-1-month/": {
+    "hash": "5e7a9360099d15fe072d246c79fddb2786cff9d9",
+    "lastmod": "2026-11-28"
+  },
+  "/product/netflix-premium-4k-slot-3-months/": {
+    "hash": "7025635cd301929a9606f85e0573c8e683818f0d",
+    "lastmod": "2026-11-28"
+  },
+  "/product/netflix-premium-4k-slot-6-months/": {
+    "hash": "704834dbfa96432374ac987768c59c402f35289f",
+    "lastmod": "2026-11-28"
+  },
+  "/product/netflix-premium-4k-admin-1-month/": {
+    "hash": "a1ab2899924120f49ecce4afd84ad0406ed4899f",
+    "lastmod": "2026-11-28"
+  },
+  "/product/nordvpn-3-days/": {
+    "hash": "6af7866f59d2dd7f4eb1fbad8ce32934a33cb443",
+    "lastmod": "2026-11-28"
+  },
+  "/product/nordvpn-10-devices-3-months/": {
+    "hash": "f9f40a1f659a3b238133067c9b96fdf9f5059dbe",
+    "lastmod": "2026-11-28"
+  },
+  "/product/notion-plus-1-year/": {
+    "hash": "469368796f5f110fc6f294a7d16c494e369e74b8",
+    "lastmod": "2026-11-28"
+  },
+  "/product/notion-plus-2-years/": {
+    "hash": "3af7df4be2758f0d52fd83badf645fa9a5b0cd40",
+    "lastmod": "2026-11-28"
+  },
+  "/product/notion-business-3-months-1d-warranty/": {
+    "hash": "ffdee90ed203308b1d7af6f145c9f488cd0d5bf8",
+    "lastmod": "2026-11-28"
+  },
+  "/product/notion-business-3-months-full-warranty/": {
+    "hash": "8ec779230900a0f4683642919eed1a9d4ba972e5",
+    "lastmod": "2026-11-28"
+  },
+  "/product/openart-ai-4k-credits-30d/": {
+    "hash": "f7d51085b42664980533eee6562339376facec18",
+    "lastmod": "2026-11-28"
+  },
+  "/product/openart-ai-12k-credits-30d/": {
+    "hash": "e03c2b710e511a6a2f507d609a8cb228164b1080",
+    "lastmod": "2026-11-28"
+  },
+  "/product/openart-plus-email-login-1-month/": {
+    "hash": "56dca1e7d2d0f9d4e74c9862c75d4c26c6fcef71",
+    "lastmod": "2026-11-28"
+  },
+  "/product/pia-vpn-7-days/": {
+    "hash": "0f799e6827b519f235a0f0f8366b125c23a0b949",
+    "lastmod": "2026-11-28"
+  },
+  "/product/proton-unlimited-1-month/": {
+    "hash": "21c42671ab2143446f8341c068ca5fd271107d5a",
+    "lastmod": "2026-11-28"
+  },
+  "/product/proxyscrape-residential-1gb-non-expiry/": {
+    "hash": "89209841045b0a4676c8df52a353c243c9258328",
+    "lastmod": "2026-11-28"
+  },
+  "/product/purevpn-max-7-days/": {
+    "hash": "d36593d9c171d2aff9a7214143e8a786623a1b0a",
+    "lastmod": "2026-11-28"
+  },
+  "/product/purevpn-random-100-500-days/": {
+    "hash": "c7d548c8d4a0aefca19f6f5b879ef2859f468d84",
+    "lastmod": "2026-11-28"
+  },
+  "/product/purevpn-random-500-1000-days/": {
+    "hash": "228639861cdf1abc3af2559a68ac5fb55f79b1d7",
+    "lastmod": "2026-11-28"
+  },
+  "/product/quizlet-plus-unlimited-1-month/": {
+    "hash": "c20e3dd780016b20bfa4f4192c3748135a5349ce",
+    "lastmod": "2026-11-28"
+  },
+  "/product/quizlet-plus-unlimited-1-year-upgrade/": {
+    "hash": "5de4ddcdbe4557d400c4a417f49574ada6170264",
+    "lastmod": "2026-11-28"
+  },
+  "/product/qwen-api-10-usd-1-month/": {
+    "hash": "0525953fac63c6ed2ab626405d99b40d3c588897",
+    "lastmod": "2026-11-28"
+  },
+  "/product/qwen-api-30-usd-1-month/": {
+    "hash": "6e77e1308b0812fd0595e4ebec453c912c7ac07d",
+    "lastmod": "2026-11-28"
+  },
+  "/product/qwen-api-50-usd-1-month/": {
+    "hash": "32c47543a7d539b92e61e3a4d47dae85257a3528",
+    "lastmod": "2026-11-28"
+  },
+  "/product/qwen-api-100-usd-1-month/": {
+    "hash": "df45775286735d6d8487fd4f62805fda664549b8",
+    "lastmod": "2026-11-28"
+  },
+  "/product/replit-core-40-credits-1-month/": {
+    "hash": "49dbf5ad8bc5274ff39d6d29cd702a2c4f84e612",
+    "lastmod": "2026-11-28"
+  },
+  "/product/replit-core-300-credits-1-month/": {
+    "hash": "e11febe4629e22094ca79b6716dde87648c749b0",
+    "lastmod": "2026-11-28"
+  },
+  "/product/runway-standard-1-month/": {
+    "hash": "f49024cff06aad7560ca45799ac17e3c39f520aa",
+    "lastmod": "2026-11-28"
+  },
+  "/product/skillshare-30-days/": {
+    "hash": "8eb30bb76f8cfb3e1e8147857769fc95b31b2a4b",
+    "lastmod": "2026-11-28"
+  },
+  "/product/spotify-premium-2-months/": {
+    "hash": "987d87fcdeab70daf4f08e1ac7c61d7e9c17da9e",
+    "lastmod": "2026-11-28"
+  },
+  "/product/spotify-premium-own-account-3-months/": {
+    "hash": "827f9d763617a82890a34d526af4c6c986cac67e",
+    "lastmod": "2026-11-28"
+  },
+  "/product/spotify-premium-own-account-6-months/": {
+    "hash": "0b1c6ea7bb268a528010a2b2a4a6608ffb2db0e8",
+    "lastmod": "2026-11-28"
+  },
+  "/product/spotify-premium-own-account-1-year/": {
+    "hash": "bf9af361d7e69db837279a49e338cef18285cb7a",
+    "lastmod": "2026-11-28"
+  },
+  "/product/suno-ai-pro-20-days/": {
+    "hash": "1ea6e23347dd862d84652adf2fcbdbfe07d5e431",
+    "lastmod": "2026-11-28"
+  },
+  "/product/suno-ai-premier-1-month/": {
+    "hash": "5ff0d4b72418ca438158cc1fdf81a059dd6e56b6",
+    "lastmod": "2026-11-28"
+  },
+  "/product/surfshark-vpn-one-7-days/": {
+    "hash": "2ba699d1f3624135cdda19994fe5f9b4f6f423de",
+    "lastmod": "2026-11-28"
+  },
+  "/product/surfshark-vpn-one-android-pc-ios-7-days/": {
+    "hash": "d4b5a0e2d0f85593f5c708c8fb4bec5bf662aa95",
+    "lastmod": "2026-11-28"
+  },
+  "/product/surfshark-vpn-starter-10-devices-2-months/": {
+    "hash": "b97ce56d5e5b4c8c8c7bd35340e7ae606620c236",
+    "lastmod": "2026-11-28"
+  },
+  "/product/tv360-standard-1-month/": {
+    "hash": "690dfaba106c5d333d2d9361c5cb5604ffe52d28",
+    "lastmod": "2026-11-28"
+  },
+  "/product/vieon-vip-own-account-30-days/": {
+    "hash": "021ed9c4e15e980ecc58d9f0ef9af58f40ea5cf0",
+    "lastmod": "2026-11-28"
+  },
+  "/product/vieon-vip-account-12-months/": {
+    "hash": "327b9229096631791db654b003760b16883605e0",
+    "lastmod": "2026-11-28"
+  },
+  "/product/wink-vip-ios-30-days/": {
+    "hash": "07649bd3ba8e29934aff24c7b376b232e7d72157",
+    "lastmod": "2026-11-28"
+  },
+  "/product/wink-vip-ios-90-days/": {
+    "hash": "1a910ec357af4c41bbb5b434bde793a987216e16",
+    "lastmod": "2026-11-28"
+  },
+  "/product/xbox-game-pass-ultimate-pc-1-year/": {
+    "hash": "12cd8c3aa2395e6659ddb3ac05959cb152e1e665",
+    "lastmod": "2026-11-28"
+  },
+  "/product/xingtu-svip-7-days/": {
+    "hash": "a9d07c80ec81be829535b9eb17d2c1985d2a6d03",
+    "lastmod": "2026-11-28"
+  },
+  "/product/xingtu-vip-30-days/": {
+    "hash": "491b13d13ab6328535597e737a178f77c9589c37",
+    "lastmod": "2026-11-28"
+  },
+  "/product/xingtu-svip-30-days/": {
+    "hash": "8deca9530a91937ac319a2d1fa9a9002235301e2",
+    "lastmod": "2026-11-28"
+  },
+  "/product/youtube-premium-1-month-slot/": {
+    "hash": "5426118edefa3ee58fe609f695864712ae5ad32c",
+    "lastmod": "2026-11-28"
+  },
+  "/product/zoom-pro-14-days/": {
+    "hash": "5a27dd0a0009b102e2b160ddad2008145b3f4776",
+    "lastmod": "2026-11-28"
+  },
+  "/product/zoom-pro-28-days/": {
+    "hash": "06ca1a15543279c608681084dda37fafde8f52ae",
+    "lastmod": "2026-11-28"
+  },
+  "/product/microsoft-365-copilot-1-month/": {
+    "hash": "bb72c0cc019e732468c38eaa7acdae020dab91cc",
+    "lastmod": "2026-11-28"
+  },
+  "/product/ilovepdf-premium-1-year/": {
+    "hash": "6eb7ad36cfc4b02764657f05a21d77f404ddaac2",
+    "lastmod": "2026-11-28"
+  },
+  "/product/brainfm-30-days/": {
+    "hash": "f7494d458a30d6cb27c61f4916e772df4bc452e5",
+    "lastmod": "2026-11-28"
+  },
+  "/product/brainfm-60-days/": {
+    "hash": "d3f42d93f475e7b54a9943bfab831c77cc82fa6e",
+    "lastmod": "2026-11-28"
+  },
+  "/product/studocu-premium-1-month/": {
+    "hash": "d084ddfe52b8714919cc350638dd152d61c0c44e",
+    "lastmod": "2026-11-28"
+  },
+  "/product/scribd-premium-1-month/": {
+    "hash": "63bd53dc8158ecac09e6e1c0920f9f2566b84a38",
+    "lastmod": "2026-11-28"
+  },
+  "/product/udemy-personal-plan-1-month/": {
+    "hash": "d94fa715f0ae5da8b17cf12800214a359040e307",
+    "lastmod": "2026-11-28"
+  },
+  "/product/adguard-vpn-5-7-days/": {
+    "hash": "05dd796a0c5d059a295cce9df9ab7a8d8e8b71d2",
+    "lastmod": "2026-11-28"
+  },
+  "/product/norton-vpn-ultimate-7-days/": {
+    "hash": "5a0677d066c9f362ec636cd28d564d949bb68dce",
+    "lastmod": "2026-11-28"
+  },
+  "/product/vtv-prime-2-months-upgrade/": {
+    "hash": "32a7ac170f303a51f5f5b97b23b01bf0eb4e22a3",
+    "lastmod": "2026-11-28"
+  },
+  "/product/youku-vip-3-months/": {
+    "hash": "3bdf02a30203d86819fa69175e29a844f0695735",
+    "lastmod": "2026-11-28"
+  },
+  "/product/alight-motion-premium-1-year/": {
+    "hash": "5d005ba92e706c48c9f1d9fc624db8b5d7017a5a",
+    "lastmod": "2026-11-28"
+  },
+  "/product/brainfm-90-days/": {
+    "hash": "8eba494826d3227d2de5b5238debd9f54279f80e",
+    "lastmod": "2026-11-28"
+  },
+  "/product/wispr-flow-pro-2-months/": {
+    "hash": "56cd98afccc3888b08b46a2efa1d2fcf9bb04a18",
+    "lastmod": "2026-11-28"
+  },
+  "/product/crunchyroll-fan-premium-link-1-month/": {
+    "hash": "86825d670d38ed50d90adb95c334c85845c56902",
+    "lastmod": "2026-11-28"
+  },
+  "/product/google-veo-3-ultra-45000-credits-1-month/": {
+    "hash": "6ea485f5e890697c87d946b7659f684d6d07676d",
+    "lastmod": "2026-11-28"
+  },
+  "/product/avira-vpn-3-months/": {
+    "hash": "bd122747ec0bfd1390c32274a579220e14e205b9",
+    "lastmod": "2026-11-28"
+  },
+  "/product/hbo-max-1-month/": {
+    "hash": "33175ed7f90c5d640530774cf248eacf22e469d6",
+    "lastmod": "2026-11-28"
+  },
+  "/product/paramount-plus-1-month/": {
+    "hash": "6a5c1dd3042fbd8a4f41e31063f4c6066106644f",
+    "lastmod": "2026-11-28"
+  },
+  "/product/altbalaji-1-month/": {
+    "hash": "ae448959d07df20e9906fda0389dc00308d6a8b4",
+    "lastmod": "2026-11-28"
+  },
+  "/product/chaupal-1-month/": {
+    "hash": "22a511324321a91af96e6e946e5b1878de2fd9cd",
+    "lastmod": "2026-11-28"
+  },
+  "/product/meshy-ai-starter-1-month/": {
+    "hash": "cb83e8d5ab299925b140ff76a6df9670ed1b3090",
+    "lastmod": "2026-11-28"
+  },
+  "/product/pakistan-esim-1gb-7-days/": {
+    "hash": "090a6de76000d82e2d676d683395d3248a2991a0",
+    "lastmod": "2026-11-28"
+  },
+  "/product/pakistan-esim-3gb-15-days/": {
+    "hash": "81cea2cc38b2f913ea206733a7febba247e11a77",
+    "lastmod": "2026-11-28"
+  },
+  "/product/pakistan-esim-5gb-30-days/": {
+    "hash": "bbe9e1eee94f4796e9e23764fb21ad26ede51021",
+    "lastmod": "2026-11-28"
+  },
+  "/product/pakistan-esim-10gb-30-days/": {
+    "hash": "9e8d49db4b60080df90f40049c2def6818099940",
+    "lastmod": "2026-11-28"
+  },
+  "/product/pakistan-esim-20gb-30-days/": {
+    "hash": "2ed29986284c85577f4572ad10d5eb52e4ed5811",
+    "lastmod": "2026-11-28"
+  },
+  "/product/claude-pro-extension-1-month/": {
+    "hash": "1f6f1e682c93123787e354680bcb59f73a183ec3",
+    "lastmod": "2026-11-28"
+  },
+  "/product/claude-pro-full-private-1-month/": {
+    "hash": "9914a4f3acc9ff30f0fcc22dbb665ce9e31860fc",
+    "lastmod": "2026-11-28"
+  },
+  "/product/claude-pro-shared-1-month/": {
+    "hash": "5e7b18f17f3765eb72c5edf5cad5f6195cc22890",
+    "lastmod": "2026-11-28"
+  },
+  "/product/lovable-pro-1-month/": {
+    "hash": "3b168660adfa2c7cbd742e09997889643b628670",
+    "lastmod": "2026-11-28"
+  },
+  "/product/seedance-2-5-easemate-ai-pro-1-month/": {
+    "hash": "152ae8c0e0b95d62d8ad017491d5964af0ea94f9",
+    "lastmod": "2026-11-28"
+  },
+  "/product/microsoft-365-family-slot-1-year/": {
+    "hash": "d4bea7e035b74a3ecfaa0c3cd2d8650c5d9de397",
+    "lastmod": "2026-11-28"
+  },
+  "/product/microsoft-365-admin-account-1-year/": {
+    "hash": "456a627a92b05ee16d5c45848335dda503f129e9",
+    "lastmod": "2026-11-28"
+  },
+  "/product/muse-ai-1b-token-account/": {
+    "hash": "2ead30eac63fe811beeffbff4527da23a2bfe321",
+    "lastmod": "2026-11-28"
+  },
+  "/product/amazon-prime-video-6-months/": {
+    "hash": "668fdbeb5d0c96e1b6095522437c9170d716e272",
+    "lastmod": "2026-11-28"
+  },
+  "/product/grok-premium-14d-24d/": {
+    "hash": "759a77a0f0b45af34caed857fd5d285f8a206a44",
+    "lastmod": "2026-11-28"
+  },
+  "/product/dreamina-basic-1-month/": {
+    "hash": "b60a4e358778624c9f856ad141bb81e0bfe1e631",
+    "lastmod": "2026-11-28"
+  },
+  "/": {
+    "hash": "42ae4b12b063de77e77e0b8c67eca488a461a0de",
+    "lastmod": "2026-11-26"
+  },
+  "/categories/": {
+    "hash": "76b4683d5cbca4fc168e95e0ca1a8d048408af29",
+    "lastmod": "2026-11-26"
+  },
+  "/price-list/": {
+    "hash": "4fb1f7ba4465058f25d48b0a726494621c33fd2d",
+    "lastmod": "2026-11-28"
+  },
+  "/faqs/": {
+    "hash": "05ce8d6f03ee75ac08632b26b45888dd272502a4",
+    "lastmod": "2026-11-26"
+  },
+  "/payment-methods/": {
+    "hash": "ef39f2b72f5d8f32e5e498cd8f4ac91ebf925eb0",
+    "lastmod": "2026-11-24"
+  },
+  "/refund-warranty-policy/": {
+    "hash": "63494ea2159e6b0bffda6d8b80dbde54ac232a66",
+    "lastmod": "2026-11-24"
+  },
+  "/about/": {
+    "hash": "fa178e9c45b989f83659ff27ca0434a3211628b3",
+    "lastmod": "2026-11-29"
+  },
+  "/contact/": {
+    "hash": "657afaedc553c3f53dc63a70f8d5b2b4a1089360",
+    "lastmod": "2026-11-29"
+  },
+  "/privacy-policy/": {
+    "hash": "2cc2f7699e3ddccd5ce682cc2545192880f1f30c",
+    "lastmod": "2026-11-24"
+  },
+  "/terms/": {
+    "hash": "cac4b68cd079b0738d9d3a0055a983d74187f8a4",
+    "lastmod": "2026-11-24"
+  },
+  "/ai-chatbots/": {
+    "hash": "412063bd280cf0a9eccd0a40e47e925d47bea247",
+    "lastmod": "2026-11-28"
+  },
+  "/ai-video-image/": {
+    "hash": "08db12264a757aab5b7b6f9d1d7a8f3c3efac2e4",
+    "lastmod": "2026-11-28"
+  },
+  "/ai-apis/": {
+    "hash": "77793409a81a916c878d487d2f0bff7bf1b01833",
+    "lastmod": "2026-11-28"
+  },
+  "/design-creative/": {
+    "hash": "2bd14032d9a9eaee5fbe875fee3ae508f2055f5b",
+    "lastmod": "2026-11-28"
+  },
+  "/video-editing/": {
+    "hash": "8ef7d61425cf5b4f81792a97f05a894451186813",
+    "lastmod": "2026-11-28"
+  },
+  "/streaming/": {
+    "hash": "919fb1908019729868605c0bfac2f4452f5aec8a",
+    "lastmod": "2026-11-28"
+  },
+  "/ai-voice-audio/": {
+    "hash": "2bd51e008f086ccdf247f2d45c8039d4d3e63898",
+    "lastmod": "2026-11-28"
+  },
+  "/vpn-privacy/": {
+    "hash": "b29e384636c0f34acd5b454502d97f518c46c8b5",
+    "lastmod": "2026-11-28"
+  },
+  "/education/": {
+    "hash": "a2b2d108460f0c3cc8e7ea55e9268861d70deee3",
+    "lastmod": "2026-11-28"
+  },
+  "/productivity-software/": {
+    "hash": "27f89409a975ad00b237f3712eeb58777c826186",
+    "lastmod": "2026-11-28"
+  },
+  "/developer-tools/": {
+    "hash": "1c2090acb7756868ec23ec4c6864451de248a107",
+    "lastmod": "2026-11-28"
+  },
+  "/cloud-storage/": {
+    "hash": "d0c804e5943311eba76f82b78219fbfe5cc44ee6",
+    "lastmod": "2026-11-28"
+  },
+  "/antivirus/": {
+    "hash": "804aca7f3968cfa112457748ab085722b9478c13",
+    "lastmod": "2026-11-28"
+  },
+  "/antidetect-proxies/": {
+    "hash": "2cee6f070bc08c16104277443f7ed87905c15205",
+    "lastmod": "2026-11-28"
+  },
+  "/esim/": {
+    "hash": "145ecfa064df984c2fd700576fcf4f98c43c0770",
+    "lastmod": "2026-11-28"
+  },
+  "/ai-apis/claude-api/": {
+    "hash": "4d137bce7275b93293f480c4ef60d7139169cb08",
+    "lastmod": "2026-11-28"
+  },
+  "/ai-apis/cursor-api/": {
+    "hash": "a0eea1e7051ce704b6637aead71893f3b1e27d36",
+    "lastmod": "2026-11-28"
+  },
+  "/ai-apis/chinese-models-api/": {
+    "hash": "7a01f52c91324ff33457da6c312fa235d23cbd5e",
+    "lastmod": "2026-11-28"
+  },
+  "/ai-apis/deepseek-api/": {
+    "hash": "3714ed6be9ee118ccf168a7d3c2c50eb5a3d7478",
+    "lastmod": "2026-11-28"
+  },
+  "/ai-apis/grok-api/": {
+    "hash": "8d71dc0d2d3b597e112867697d2f7faa858946cd",
+    "lastmod": "2026-11-28"
+  },
+  "/ai-apis/qwen-api/": {
+    "hash": "08b377ef5b810f220df33f13dc4f50194bcb920c",
+    "lastmod": "2026-11-28"
+  },
+  "/ai-chatbots/chatgpt/": {
+    "hash": "7c8885f32888c6fc14b2b4e3dc0c69c274c5834b",
+    "lastmod": "2026-11-28"
+  },
+  "/ai-chatbots/kimi-ai/": {
+    "hash": "bed8053270aaf17eab26b7435082e637602b3568",
+    "lastmod": "2026-11-28"
+  },
+  "/ai-chatbots/claude/": {
+    "hash": "37e497e9bb5519d7eadd7a549bafca9a89682ee8",
+    "lastmod": "2026-11-28"
+  },
+  "/ai-video-image/dreamina-ai/": {
+    "hash": "1146887b30b1f78dd05f9b9fa67f38ccc141b256",
+    "lastmod": "2026-11-28"
+  },
+  "/ai-video-image/kling-ai/": {
+    "hash": "980f8feb516306ba91a5f52d235f0490409545f9",
+    "lastmod": "2026-11-28"
+  },
+  "/ai-video-image/muse-video-api/": {
+    "hash": "e264ab34df7c9f04a7343480bbc7f06474376fe5",
+    "lastmod": "2026-11-28"
+  },
+  "/ai-video-image/openart-ai/": {
+    "hash": "b754f1f6d85cfee6de9618f427c5a36418bf274f",
+    "lastmod": "2026-11-28"
+  },
+  "/ai-voice-audio/elevenlabs/": {
+    "hash": "1a645ab6617c27c714ad41ca271dbf83000553ee",
+    "lastmod": "2026-11-28"
+  },
+  "/ai-voice-audio/minimax-voice/": {
+    "hash": "bbf9de263f0b3fecf095016a2ada692edeb72fa6",
+    "lastmod": "2026-11-28"
+  },
+  "/ai-voice-audio/suno-ai/": {
+    "hash": "487d9455032a918bc90f61405506cc38485bd318",
+    "lastmod": "2026-11-28"
+  },
+  "/antidetect-proxies/gpm-login/": {
+    "hash": "79491197aa22b0fb15746103d96c329498cae1f2",
+    "lastmod": "2026-11-28"
+  },
+  "/antivirus/kaspersky/": {
+    "hash": "33a0eb3aad41299cc3fbc1033d8c25f5b53ab474",
+    "lastmod": "2026-11-28"
+  },
+  "/cloud-storage/apple-icloud/": {
+    "hash": "eafaa047d53be5913496f57662d9f7213fd80c75",
+    "lastmod": "2026-11-28"
+  },
+  "/design-creative/adobe-creative-cloud/": {
+    "hash": "2d5b69e82a62d210d5ddee9d840141e548b9d557",
+    "lastmod": "2026-11-28"
+  },
+  "/design-creative/canva/": {
+    "hash": "b8183bdb25f7dc175a97c715d2aab9e0fcef877e",
+    "lastmod": "2026-11-28"
+  },
+  "/design-creative/figma/": {
+    "hash": "2c4156d59c66932ea363e118cf190022525ec20a",
+    "lastmod": "2026-11-28"
+  },
+  "/design-creative/meitu/": {
+    "hash": "3f126c816be737f6cc7fc75f1fb3b53f1bda04ad",
+    "lastmod": "2026-11-28"
+  },
+  "/design-creative/xingtu/": {
+    "hash": "baeedf52d4f39be88dc73e6de6bc165ef1e41f32",
+    "lastmod": "2026-11-28"
+  },
+  "/developer-tools/jetbrains/": {
+    "hash": "3194ce0e26bdb2f0bc9b134fc1e65c190386157d",
+    "lastmod": "2026-11-28"
+  },
+  "/developer-tools/replit/": {
+    "hash": "ea9ea8586ec235960a7693db4a113cec07a50d01",
+    "lastmod": "2026-11-28"
+  },
+  "/education/duolingo/": {
+    "hash": "3131a1656afd22a436071206e4accf120a7524c3",
+    "lastmod": "2026-11-28"
+  },
+  "/education/quizlet/": {
+    "hash": "adb6c30b2ab12e928f92621867d169c0e5c92c60",
+    "lastmod": "2026-11-28"
+  },
+  "/productivity-software/gamma-ai/": {
+    "hash": "e1abc8c723af4cb8ad732840be3d4fb49a64d9c3",
+    "lastmod": "2026-11-28"
+  },
+  "/productivity-software/notion/": {
+    "hash": "2d85f06247b8f98a03ec1936c2830449e308c452",
+    "lastmod": "2026-11-28"
+  },
+  "/productivity-software/zoom-pro/": {
+    "hash": "16bb16f3567a7fcdfc2ec609f745cb1d7ca463b5",
+    "lastmod": "2026-11-28"
+  },
+  "/productivity-software/brainfm/": {
+    "hash": "560e0fcf14e0fac98ef16a2f5072156be99c4e57",
+    "lastmod": "2026-11-28"
+  },
+  "/streaming/fpt-play/": {
+    "hash": "44ac5a16956d624925bcb8e2da9afb8aae8c53c1",
+    "lastmod": "2026-11-28"
+  },
+  "/streaming/galaxy-play/": {
+    "hash": "4810db37bb03b26ec0abf52839125bf2eaaa6f60",
+    "lastmod": "2026-11-28"
+  },
+  "/streaming/netflix/": {
+    "hash": "b2fb7cb823c2d56c980c20b8d6c6acc978a94dfb",
+    "lastmod": "2026-11-28"
+  },
+  "/streaming/spotify/": {
+    "hash": "3e0b93f9c8eb450f5e8fc5fa2869b62945f5bb64",
+    "lastmod": "2026-11-28"
+  },
+  "/streaming/vieon/": {
+    "hash": "0d74c68e785b024d3aac373685b53f2f6e29b100",
+    "lastmod": "2026-11-28"
+  },
+  "/esim/pakistan-esim/": {
+    "hash": "dad5f47ca0427644e3385c7ab9008400e8652d81",
+    "lastmod": "2026-11-28"
+  },
+  "/vpn-privacy/expressvpn/": {
+    "hash": "1bd8b7c57025f38fc5968a4ae1cfdc6b887db1ca",
+    "lastmod": "2026-11-28"
+  },
+  "/vpn-privacy/hma-vpn/": {
+    "hash": "ebda38e671fc7e39ab61bee4dc4a172b11eb6372",
+    "lastmod": "2026-11-28"
+  },
+  "/vpn-privacy/nordvpn/": {
+    "hash": "d4d3539a40489e7113038ba8d350b1ba9592fe0c",
+    "lastmod": "2026-11-28"
+  },
+  "/vpn-privacy/purevpn/": {
+    "hash": "f3ac94622b68170e8e48b8af0582152779ee34a7",
+    "lastmod": "2026-11-28"
+  },
+  "/vpn-privacy/surfshark-vpn/": {
+    "hash": "fa9e084a4bc462912dc8a7e3a5a48f8b09271f76",
+    "lastmod": "2026-11-28"
+  },
+  "/video-editing/capcut/": {
+    "hash": "720fe0718825cb7ea0d4f60a2532216d81dbba05",
+    "lastmod": "2026-11-28"
+  },
+  "/video-editing/wink/": {
+    "hash": "bba65987aa7f45deec0f18dc0ae792d65a83a05a",
+    "lastmod": "2026-11-28"
+  },
+  "/ai-chatbots/grok/": {
+    "hash": "9ddbda55a8b4c642a79f19f398d519a842f1820b",
+    "lastmod": "2026-11-28"
+  },
+  "/compare/": {
+    "hash": "6dfa48fc94599ae78f8415f6b03858c174973597",
+    "lastmod": "2026-11-28"
+  },
+  "/compare/chatgpt-plans-pakistan/": {
+    "hash": "0f1699283d22835dd63e43d58985bb9705aeb780",
+    "lastmod": "2026-11-28"
+  },
+  "/compare/chatgpt-plus-vs-claude-pro-vs-gemini-ai-plus/": {
+    "hash": "89370b66e779d7fdf61b40d32b7afa7161d7bd20",
+    "lastmod": "2026-11-22"
+  },
+  "/compare/kimi-ai-vs-manus-ai-vs-minimax-explore/": {
+    "hash": "2bf26193ddce947717d452f1f7756a763b5b62ea",
+    "lastmod": "2026-11-22"
+  },
+  "/compare/claude-api-vs-deepseek-api-vs-qwen-api-vs-grok-api/": {
+    "hash": "b9d88929b8c93838bc2b4323df7448144030bfcd",
+    "lastmod": "2026-11-28"
+  },
+  "/compare/cursor-pro-api-plans-pakistan/": {
+    "hash": "290474f866be266eb785b19fe5863800fbfd8cac",
+    "lastmod": "2026-11-22"
+  },
+  "/compare/kling-ai-vs-dreamina-ai-vs-runway-vs-google-veo-3/": {
+    "hash": "f716f1a95f3e3d816b401a67230cda31738f11fe",
+    "lastmod": "2026-11-22"
+  },
+  "/compare/openart-ai-vs-muse-video-api/": {
+    "hash": "63f9eb6e11813b4ec28e163fffb1a8ea8dc29046",
+    "lastmod": "2026-11-22"
+  },
+  "/compare/elevenlabs-vs-minimax-voice-pakistan/": {
+    "hash": "1d2bd1c714128a3498e39426829451753c4b9fda",
+    "lastmod": "2026-11-22"
+  },
+  "/compare/suno-ai-pro-vs-suno-premier/": {
+    "hash": "07ad7568f10577e7e97788d3dfd80a1919f18b0f",
+    "lastmod": "2026-11-22"
+  },
+  "/compare/adobe-creative-cloud-vs-canva-pro-vs-figma-pro/": {
+    "hash": "4a9da909930a2e1d54ad8e122c19b3c668807771",
+    "lastmod": "2026-11-22"
+  },
+  "/compare/capcut-pro-vs-alight-motion-vs-wink-vip/": {
+    "hash": "ff0c815737979e9d642232ec988b7b61277e2184",
+    "lastmod": "2026-11-22"
+  },
+  "/compare/meitu-vip-vs-xingtu-svip/": {
+    "hash": "37e2c366ea31457a29b26239d725ad79b28dafe8",
+    "lastmod": "2026-11-22"
+  },
+  "/compare/expressvpn-vs-nordvpn-vs-surfshark-vs-proton-vs-purevpn/": {
+    "hash": "190bad77b3b19d0d14a8dcb3d60d4a195222c43d",
+    "lastmod": "2026-11-22"
+  },
+  "/compare/kaspersky-plus-vs-kaspersky-premium-pakistan/": {
+    "hash": "f97d3d5e60d992059e757d8568cc612e90163231",
+    "lastmod": "2026-11-22"
+  },
+  "/compare/notion-plus-vs-notion-business-vs-gamma-vs-microsoft-365/": {
+    "hash": "c8a34a80d6e72cbe57b50ac8c3424712b35def76",
+    "lastmod": "2026-11-26"
+  },
+  "/compare/coursera-vs-udemy-vs-skillshare-pakistan/": {
+    "hash": "c90be090c4715d708db085a2a71c10b051be56d4",
+    "lastmod": "2026-11-22"
+  },
+  "/compare/duolingo-super-vs-duolingo-max-vs-quizlet-plus/": {
+    "hash": "4eec1a4dbd6b48e96d410c01e99be63e2545dcc8",
+    "lastmod": "2026-11-22"
+  },
+  "/compare/netflix-4k-vs-amazon-prime-vs-hbo-max-vs-paramount-plus/": {
+    "hash": "68198e2ac04182ac1db75509198a1767cefef04e",
+    "lastmod": "2026-11-26"
+  },
+  "/compare/spotify-premium-vs-youtube-premium-vs-apple-music/": {
+    "hash": "cf6b4aece2ffff78b5a58310a37e46a7b45a9aed",
+    "lastmod": "2026-11-26"
+  },
+  "/compare/pakistan-esim-plans-compared/": {
+    "hash": "b84876a783489f11586a5afa87e426c3b769cc6b",
+    "lastmod": "2026-11-22"
+  },
+  "/blog/": {
+    "hash": "63e940a6b8b88c4f990d9690ceb4dddf1013663d",
+    "lastmod": "2026-11-28"
+  },
+  "/blog/ai-chatbots-price-guide-pakistan/": {
+    "hash": "464a6f9ee240bcf89517102e9010350cb0fefda8",
+    "lastmod": "2026-11-28"
+  },
+  "/blog/ai-apis-price-guide-pakistan/": {
+    "hash": "d60c68b50a875d59d6ce69e11519218bc25bfb8f",
+    "lastmod": "2026-11-28"
+  },
+  "/blog/ai-video-image-price-guide-pakistan/": {
+    "hash": "0a6af64853863b8b5ce971ac5c20155b524542d7",
+    "lastmod": "2026-11-28"
+  },
+  "/blog/ai-voice-audio-price-guide-pakistan/": {
+    "hash": "7b51a34da420c78b15b70b376e7b90700087bfb9",
+    "lastmod": "2026-11-28"
+  },
+  "/blog/design-creative-price-guide-pakistan/": {
+    "hash": "4b97b7c937cf0b8a6c321f3d84cc8f1bda13669e",
+    "lastmod": "2026-11-28"
+  },
+  "/blog/video-editing-price-guide-pakistan/": {
+    "hash": "0a3da8c10658c3b82bfd5875ae10810b27fe9571",
+    "lastmod": "2026-11-28"
+  },
+  "/blog/developer-tools-price-guide-pakistan/": {
+    "hash": "7843c76fbde663bb903873c8bace5deaf2d7f026",
+    "lastmod": "2026-11-28"
+  },
+  "/blog/productivity-software-price-guide-pakistan/": {
+    "hash": "6add11781f69c34990b3ce8df3f8c2e5466a6370",
+    "lastmod": "2026-11-28"
+  },
+  "/blog/vpn-privacy-price-guide-pakistan/": {
+    "hash": "7787baae5cdcc76f5de1f0e14fc94c92bbc034cf",
+    "lastmod": "2026-11-28"
+  },
+  "/blog/antivirus-price-guide-pakistan/": {
+    "hash": "e6c0d503970b9f1b661b534c249ef20cfd240f9c",
+    "lastmod": "2026-11-28"
+  },
+  "/blog/antidetect-proxies-price-guide-pakistan/": {
+    "hash": "ee481f212385e452e34d67f75d206cde2b5b4db1",
+    "lastmod": "2026-11-28"
+  },
+  "/blog/cloud-storage-price-guide-pakistan/": {
+    "hash": "ca4ddaeed32c729cd03511ca9f09d3936e25ef7e",
+    "lastmod": "2026-11-28"
+  },
+  "/blog/education-price-guide-pakistan/": {
+    "hash": "aafcf77afc359308405458e7d1b55a4feb14791c",
+    "lastmod": "2026-11-28"
+  },
+  "/blog/streaming-price-guide-pakistan/": {
+    "hash": "a39ca5bfe89db131f078907ad8edc77b9b33926a",
+    "lastmod": "2026-11-28"
+  },
+  "/blog/esim-price-guide-pakistan/": {
+    "hash": "5e857009c14d5bbd8f12d7ce0246a64b3100e052",
+    "lastmod": "2026-11-28"
+  },
+  "/blog/canva-pro-1-month-vs-1-year-pakistan/": {
+    "hash": "169a8f8f93ee5beb3c0c97e42b930782c27a9684",
+    "lastmod": "2026-11-22"
+  },
+  "/blog/adobe-creative-cloud-7-days-vs-4-months-vs-1-year/": {
+    "hash": "8171b4836bcb730131e1f43803985dc5a6fd1491",
+    "lastmod": "2026-11-21"
+  },
+  "/blog/buy-subscriptions-in-pakistan-without-credit-card/": {
+    "hash": "d23c60b3844695bbd6d35a50c007e59c8e8a6a45",
+    "lastmod": "2026-11-28"
+  },
+  "/blog/chatgpt-vs-claude-vs-gemini-pakistan/": {
+    "hash": "23d4343388b57f19b73c25b29e18db55a29a9b51",
+    "lastmod": "2026-11-23"
+  },
+  "/blog/canva-pro-vs-adobe-creative-cloud-freelancers/": {
+    "hash": "12bcb89bf134f4b431c49719b837db12d8556213",
+    "lastmod": "2026-11-21"
+  },
+  "/blog/nordvpn-vs-expressvpn-pakistan/": {
+    "hash": "1baa4a96d50d562ce58ea8a8d5a616f16358b855",
+    "lastmod": "2026-11-20"
+  },
+  "/ai-news/": {
+    "hash": "3b4b9ec7b9d0f850ed45aa786a3b4f4898979ce1",
+    "lastmod": "2026-11-25"
+  },
+  "/ai-news/adobe-max-2026-creative-agent-cx-coworker/": {
+    "hash": "2e286182289984dee4a7dfa100ae86dc5e293edb",
+    "lastmod": "2026-11-25"
+  },
+  "/ai-news/openai-images-2-6-animated-gifs-svg-2026/": {
+    "hash": "b0c15cc0108c19820c4022e4e011a422c48962c7",
+    "lastmod": "2026-11-25"
+  },
+  "/ai-news/google-gemini-4-hydrogen-carbon-model-card-2026/": {
+    "hash": "9ad560a491d5571ce172f244131e29c7747ff534",
+    "lastmod": "2026-11-25"
+  }
+}

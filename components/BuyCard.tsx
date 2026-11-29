@@ -134,7 +134,7 @@ export function BuyCard({
       <p className="mt-4 text-[11px] text-center text-text-tertiary">
         {currency === 'USD'
           ? `USD approximate at Rs ${SITE.pkrPerUsd} = $1 (rate set ${SITE.rateDate}). Confirmed on WhatsApp.`
-          : `Prices verified. Delivery within 15 minutes after payment verification.`}
+          : `Fixed PKR pricing. Delivery within 15 minutes after payment verification.`}
       </p>
     </aside>
   );

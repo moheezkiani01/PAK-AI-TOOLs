@@ -18,18 +18,75 @@ export const baseOg = {
   ],
 };
 
+const TRAILING_STOP_WORDS = /\s+(?:and|or|in|for|with|the|at|to|a|an|of|–|-|&)$/i;
+
 /**
- * Drops trailing parenthetical (e.g. "(Warranty)") if the full page title
- * including brand suffix is longer than 60 characters.
- * Returns the cleaned title without brand suffix.
+ * Optimizes page title so full title (with " | PakAITools" if it fits) is <= 60 characters.
+ * 1. If clean + " | PakAITools" <= 60 chars, return clean (Next.js layout template appends suffix).
+ * 2. If clean + " | PakAITools" > 60 chars, apply smart replacements.
+ * 3. If clean <= 60 chars, drop the " | PakAITools" suffix (return { absolute: clean }) instead of losing words/price.
+ * 4. If still > 60 chars, truncate at a natural word boundary without cutting mid-phrase.
  */
-export function optimizeSeoTitle(rawTitle: string): string {
+export function optimizeSeoTitle(rawTitle: string): string | { absolute: string } {
   let clean = (rawTitle || '').replace(/\s*\|\s*PakAITools\s*$/i, '').trim();
-  const full = `${clean} | PakAITools`;
-  if (full.length > 60 && /\s*\([^)]+\)\s*$/.test(clean)) {
-    clean = clean.replace(/\s*\([^)]+\)\s*$/, '').trim();
+  const suffix = ' | PakAITools';
+
+  // If already fits with suffix, return string so Next.js template adds " | PakAITools"
+  if (clean.length + suffix.length <= 60) {
+    return clean;
   }
-  return clean;
+
+  // 1. Drop trailing parenthetical e.g. "(Warranty)"
+  if (/\s*\([^)]+\)\s*$/.test(clean)) {
+    const withoutParen = clean.replace(/\s*\([^)]+\)\s*$/, '').trim();
+    if (withoutParen.length + suffix.length <= 60) {
+      return withoutParen;
+    }
+    clean = withoutParen;
+  }
+
+  // 2. Phrase replacements
+  if (clean.includes(' Price in Pakistan – Plans in PKR')) {
+    clean = clean.replace(' Price in Pakistan – Plans in PKR', ' Price in Pakistan').trim();
+    if (clean.length + suffix.length <= 60) {
+      return clean;
+    }
+  }
+
+  if (clean.includes('– All Plans (PKR)')) {
+    clean = clean.replace('– All Plans (PKR)', '– All Plans').trim();
+    if (clean.length + suffix.length <= 60) {
+      return clean;
+    }
+  }
+
+  if (clean.includes(' Price in Pakistan – All Plans')) {
+    clean = clean.replace(' Price in Pakistan – All Plans', ' Price in Pakistan').trim();
+    if (clean.length + suffix.length <= 60) {
+      return clean;
+    }
+  }
+
+  // 3. Drop suffix for titles up to 60 chars instead of losing words/price
+  if (clean.length <= 60) {
+    return { absolute: clean };
+  }
+
+  // 4. Hard truncate at word boundary without cutting mid-phrase
+  let truncated = clean.slice(0, 60);
+  const lastSpace = truncated.lastIndexOf(' ');
+  if (lastSpace > 30) {
+    truncated = truncated.slice(0, lastSpace);
+  }
+  truncated = truncated.replace(/[\s\-_–—,:;]+$/, '').trim();
+  while (TRAILING_STOP_WORDS.test(truncated)) {
+    truncated = truncated.replace(TRAILING_STOP_WORDS, '').trim();
+  }
+  return { absolute: truncated };
+}
+
+export function getSeoTitleString(title: string | { absolute: string }): string {
+  return typeof title === 'string' ? title : title.absolute;
 }
 
 export interface PageMetadataInput {
@@ -57,6 +114,7 @@ export function buildPageMetadata({
   type = 'website',
 }: PageMetadataInput): Metadata {
   const cleanTitle = optimizeSeoTitle(title);
+  const titleStr = getSeoTitleString(cleanTitle);
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
   const canonicalUrl = `${SITE_URL}${normalizedPath.endsWith('/') ? normalizedPath : `${normalizedPath}/`}`;
 
@@ -67,7 +125,7 @@ export function buildPageMetadata({
           : `${SITE_URL}${image.url.startsWith('/') ? '' : '/'}${image.url}`,
         width: image.width || 1200,
         height: image.height || 630,
-        alt: image.alt || cleanTitle,
+        alt: image.alt || titleStr,
       }
     : {
         url: `${SITE_URL}/og-default.png`,
@@ -81,9 +139,10 @@ export function buildPageMetadata({
     description,
     alternates: {
       canonical: canonicalUrl,
+      languages: { 'en-PK': canonicalUrl, 'x-default': canonicalUrl },
     },
     openGraph: {
-      title: cleanTitle,
+      title: titleStr,
       description,
       url: canonicalUrl,
       siteName: SITE.name,
@@ -93,7 +152,7 @@ export function buildPageMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title: cleanTitle,
+      title: titleStr,
       description,
       images: [ogImage.url],
     },

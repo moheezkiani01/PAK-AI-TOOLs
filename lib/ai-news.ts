@@ -8,6 +8,7 @@ export interface AINewsAuthor {
 export interface AINewsSource {
   label: string;
   url: string;
+  publishedAt?: string;
 }
 
 export interface AINewsRelatedProduct {

@@ -10,15 +10,19 @@ import { ArrowRight } from 'lucide-react';
 import { baseOg } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'All Categories – AI Tools, Design, VPN & Subscriptions in Pakistan',
+  title: 'All Categories – Subscriptions in Pakistan',
   description:
     'Browse all 15 digital categories in Pakistan: AI Chatbots, Design & Creative, Video Editing, Streaming, VPN & Privacy, APIs, Developer Tools and more.',
   alternates: {
     canonical: 'https://pakaitools.store/categories/',
+    languages: {
+      'en-PK': 'https://pakaitools.store/categories/',
+      'x-default': 'https://pakaitools.store/categories/',
+    },
   },
   openGraph: {
     ...baseOg,
-    title: 'All Categories – AI Tools, Design, VPN & Subscriptions in Pakistan',
+    title: 'All Categories – Subscriptions in Pakistan',
     description:
       'Browse all 15 digital categories in Pakistan: AI Chatbots, Design & Creative, Video Editing, Streaming, VPN & Privacy, APIs, Developer Tools and more.',
     url: 'https://pakaitools.store/categories/',
@@ -62,7 +66,7 @@ export default function CategoriesPage() {
         <div>
           <h2 className="font-bold text-text text-base md:text-lg">Looking for a specific plan?</h2>
           <p className="text-xs md:text-sm text-text-secondary mt-0.5">
-            View our complete price list of all 231 plans with live search and price comparisons.
+            View our complete price list of all plans with live search and price comparisons.
           </p>
         </div>
         <Link

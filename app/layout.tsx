@@ -19,11 +19,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.domain),
-  alternates: {
-    canonical: '/',
-  },
   title: {
-    default: 'AI Tools & Digital Subscriptions in Pakistan | PakAITools',
+    default: 'AI Tools & Subscriptions in Pakistan | PakAITools',
     template: '%s | PakAITools',
   },
   description:
@@ -43,7 +40,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_PK',
-    url: SITE.domain,
     siteName: SITE.name,
     images: [{ url: '/og-default.png', width: 1200, height: 630, alt: 'PakAITools: AI tools and subscriptions in Pakistan, priced in PKR' }],
   },
@@ -61,7 +57,7 @@ export default function RootLayout({
   const siteSchema = getSiteSchema();
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-PK" suppressHydrationWarning>
       <head>
         <JsonLd schema={siteSchema} />
       </head>

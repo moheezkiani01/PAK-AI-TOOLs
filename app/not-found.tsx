@@ -1,8 +1,17 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Search, Home, Tag, ArrowRight } from 'lucide-react';
+import { getTotalPlanCount } from '@/lib/data';
+
+export const metadata: Metadata = {
+  title: '404 – Page Not Found',
+  description: 'The requested page or subscription plan could not be found. Search our full catalogue of digital tools and plans priced in PKR.',
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
+  const totalPlans = getTotalPlanCount();
   return (
     <div className="max-w-xl mx-auto py-16 text-center space-y-6">
       <div className="w-16 h-16 rounded-2xl bg-accent-soft text-accent mx-auto flex items-center justify-center font-black text-2xl">
@@ -18,7 +27,7 @@ export default function NotFound() {
         <input
           type="search"
           name="q"
-          placeholder="Search 231 plans (e.g. Canva, ChatGPT, Netflix)..."
+          placeholder={`Search ${totalPlans} plans (e.g. Canva, ChatGPT, Netflix)...`}
           className="w-full pl-11 pr-4 py-3 rounded-2xl border border-separator bg-bg-card text-text placeholder-text-tertiary focus:outline-none focus:ring-2 focus:ring-accent min-h-[48px] shadow-sm text-sm"
         />
         <Search className="w-5 h-5 absolute left-3.5 top-3.5 text-text-tertiary" aria-hidden="true" />

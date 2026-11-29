@@ -89,6 +89,10 @@ export function getCategoryCounts(categorySlug: string): { brandCount: number; p
   };
 }
 
+export function getTotalPlanCount(): number {
+  return productsData.length + (mergedPlansData as any[]).length;
+}
+
 export function getSitePages() {
   return sitePagesData as any;
 }
@@ -126,3 +130,44 @@ export function getNewsArticles(): NewsArticle[] {
 export function getNewsArticleBySlug(slug: string): NewsArticle | undefined {
   return getNewsArticles().find((n) => n.slug === slug);
 }
+
+export const RELATED_COMP_MAP: Record<string, string[]> = {
+  'ai-chatbots': [
+    'chatgpt-plus-vs-claude-pro-vs-gemini-ai-plus',
+    'chatgpt-plans-pakistan',
+    'kimi-ai-vs-manus-ai-vs-minimax-explore',
+  ],
+  'ai-video-image': ['kling-ai-vs-dreamina-ai-vs-runway-vs-google-veo-3'],
+  'ai-apis': [
+    'claude-api-vs-deepseek-api-vs-qwen-api-vs-grok-api',
+    'cursor-pro-api-plans-pakistan',
+    'openart-ai-vs-muse-video-api',
+  ],
+  'ai-voice-audio': ['suno-ai-pro-vs-suno-premier', 'elevenlabs-vs-minimax-voice-pakistan'],
+  'design-creative': ['adobe-creative-cloud-vs-canva-pro-vs-figma-pro'],
+  'video-editing': ['capcut-pro-vs-alight-motion-vs-wink-vip', 'meitu-vip-vs-xingtu-svip'],
+  'streaming': [
+    'netflix-4k-vs-amazon-prime-vs-hbo-max-vs-paramount-plus',
+    'spotify-premium-vs-youtube-premium-vs-apple-music',
+  ],
+  'vpn-privacy': ['expressvpn-vs-nordvpn-vs-surfshark-vs-proton-vs-purevpn'],
+  'education': [
+    'coursera-vs-udemy-vs-skillshare-pakistan',
+    'duolingo-super-vs-duolingo-max-vs-quizlet-plus',
+  ],
+  'productivity-software': ['notion-plus-vs-notion-business-vs-gamma-vs-microsoft-365'],
+  'developer-tools': ['cursor-pro-api-plans-pakistan'],
+  'cloud-storage': ['notion-plus-vs-notion-business-vs-gamma-vs-microsoft-365'],
+  'antivirus': ['kaspersky-plus-vs-kaspersky-premium-pakistan'],
+  'antidetect-proxies': ['expressvpn-vs-nordvpn-vs-surfshark-vs-proton-vs-purevpn'],
+  'esim': ['pakistan-esim-plans-compared'],
+};
+
+export function getRelatedComparisons(categorySlug: string): ComparisonItem[] {
+  const slugs = RELATED_COMP_MAP[categorySlug] || [];
+  const allComps = getComparisons();
+  return slugs
+    .map((slug) => allComps.find((c) => c.slug === slug))
+    .filter((c): c is ComparisonItem => Boolean(c));
+}
+

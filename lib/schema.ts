@@ -7,16 +7,28 @@ import { getBrandBySlug, getCategoryBySlug } from './data';
 
 export function getOrganizationSchema() {
   return {
-    '@type': 'Organization',
+    '@type': ['Organization', 'OnlineStore'],
     '@id': `${SITE_URL}/#organization`,
     name: SITE.name,
     url: SITE_URL,
-    logo: `${SITE_URL}/icon-192.png`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_URL}/logo-512.png`,
+      width: 512,
+      height: 512,
+    },
+    description: 'Independent Pakistani store for AI tools and digital subscriptions priced in PKR.',
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: 'PK',
+    },
     email: 'support@pakaitools.store',
     telephone: '+92-321-9305619',
     founder: {
       '@type': 'Person',
+      '@id': `${SITE_URL}/about/#founder`,
       name: SITE.founder,
+      url: `${SITE_URL}/about/`,
     },
     areaServed: 'PK',
     contactPoint: {
@@ -99,6 +111,21 @@ export function getFaqSchema(faqs: Array<{ question: string; answer: string }>) 
   };
 }
 
+export function parseWarrantyDays(warranty?: string): number | null {
+  if (!warranty) return null;
+  const lower = warranty.toLowerCase();
+  if (lower.includes('no warranty')) return null;
+  const dayMatch = lower.match(/(\d+)\s*-?\s*day/);
+  if (dayMatch) return parseInt(dayMatch[1], 10);
+  const monthMatch = lower.match(/(\d+)\s*-?\s*month/);
+  if (monthMatch) return parseInt(monthMatch[1], 10) * 30;
+  if (lower.includes('1-month') || lower.includes('1 month')) return 30;
+  const yearMatch = lower.match(/(\d+)\s*-?\s*year/);
+  if (yearMatch) return parseInt(yearMatch[1], 10) * 365;
+  if (lower.includes('1-year') || lower.includes('1 year')) return 365;
+  return null;
+}
+
 export function getProductSchema(
   product: Product,
   breadcrumbs: Array<{ name: string; url: string }>,
@@ -108,7 +135,7 @@ export function getProductSchema(
   const graph: any[] = [];
   const canonicalUrl = `${SITE_URL}/product/${product.slug}/`;
 
-  // Use brand display name (e.g. "Canva") and category display name (e.g. "Design & Creative")
+  // Use brand display name and category display name
   const brandObj = getBrandBySlug(product.brandSlug);
   const categoryObj = getCategoryBySlug(product.categorySlug);
 
@@ -118,19 +145,16 @@ export function getProductSchema(
   }
   const categoryName = categoryObj?.name || product.categorySlug;
 
-  // Requirement 2: Use each product's own PNG for Product schema image. Fall back to /og-default.png if missing.
   const ogPngPath = path.join(process.cwd(), 'public', 'og', `${product.slug}.png`);
   const hasCustomOg = fs.existsSync(ogPngPath);
   const productImage = hasCustomOg
     ? `${SITE_URL}/og/${product.slug}.png`
     : `${SITE_URL}/og-default.png`;
 
-  // Generate priceValidUntil dynamically 90 days from the build date
-  const validUntilDate = new Date();
-  validUntilDate.setDate(validUntilDate.getDate() + 90);
-  const priceValidUntil = validUntilDate.toISOString().split('T')[0];
+  // Stable priceValidUntil from reviewed date + 90 days
+  const priceValidUntil = SITE.priceValidUntil;
 
-  // Requirement: Omit the Product node on quote-only plans. Keep BreadcrumbList and FAQPage.
+  // Requirement: Omit the Product node on quote-only plans.
   if (typeof product.price === 'number' && product.price > 0) {
     const productNode: any = {
       '@type': 'Product',
@@ -178,13 +202,7 @@ export function getCollectionSchema(
   url: string,
   breadcrumbs: Array<{ name: string; url: string }>,
   faqs?: Array<{ question: string; answer: string }>,
-  aggregateOffer?: {
-    brandName: string;
-    lowPrice: number;
-    highPrice: number;
-    offerCount: number;
-    description: string;
-  },
+  items?: Array<{ name: string; url: string }>,
   faqPageNode?: any
 ) {
   const canonical = `${SITE_URL}${url}`;
@@ -194,29 +212,22 @@ export function getCollectionSchema(
       '@id': canonical,
       url: canonical,
       name: title,
+      isPartOf: {
+        '@id': `${SITE_URL}/#website`,
+      },
     },
     getBreadcrumbSchema(breadcrumbs),
   ];
 
-  if (aggregateOffer && aggregateOffer.offerCount > 0) {
+  if (items && items.length > 0) {
     graph.push({
-      '@type': 'Product',
-      '@id': `${canonical}#product`,
-      name: title,
-      description: aggregateOffer.description,
-      brand: {
-        '@type': 'Brand',
-        name: aggregateOffer.brandName,
-      },
-      offers: {
-        '@type': 'AggregateOffer',
-        priceCurrency: 'PKR',
-        lowPrice: aggregateOffer.lowPrice,
-        highPrice: aggregateOffer.highPrice,
-        offerCount: aggregateOffer.offerCount,
-        availability: 'https://schema.org/InStock',
-        url: canonical,
-      },
+      '@type': 'ItemList',
+      itemListElement: items.map((it, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: it.name,
+        url: it.url.startsWith('http') ? it.url : `${SITE_URL}${it.url}`,
+      })),
     });
   }
 
@@ -241,10 +252,15 @@ export function getAboutSchema(breadcrumbs: Array<{ name: string; url: string }>
         '@type': 'AboutPage',
         name: 'About PakAITools',
         url: `${SITE_URL}/about/`,
+        isPartOf: {
+          '@id': `${SITE_URL}/#website`,
+        },
         mainEntity: {
           '@type': 'Person',
+          '@id': `${SITE_URL}/about/#founder`,
           name: SITE.founder,
           jobTitle: 'Founder',
+          url: `${SITE_URL}/about/`,
         },
       },
       getBreadcrumbSchema(breadcrumbs),
@@ -260,6 +276,9 @@ export function getContactSchema(breadcrumbs: Array<{ name: string; url: string 
         '@type': 'ContactPage',
         name: 'Contact PakAITools',
         url: `${SITE_URL}/contact/`,
+        isPartOf: {
+          '@id': `${SITE_URL}/#website`,
+        },
       },
       getBreadcrumbSchema(breadcrumbs),
     ],
@@ -285,17 +304,15 @@ export function getNewsArticleSchema(
     dateModified: post.dateModified,
     author: {
       '@type': 'Person',
+      '@id': `${SITE_URL}/about/#founder`,
       name: post.author.name,
-      ...(post.author.url ? { url: post.author.url } : {}),
+      url: `${SITE_URL}/about/`,
     },
     publisher: {
-      '@type': 'Organization',
-      name: SITE.name,
-      url: SITE_URL,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${SITE_URL}/icon-192.png`,
-      },
+      '@id': `${SITE_URL}/#organization`,
+    },
+    isPartOf: {
+      '@id': `${SITE_URL}/#website`,
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
@@ -304,8 +321,6 @@ export function getNewsArticleSchema(
   };
 
   const graph: any[] = [
-    getOrganizationSchema(),
-    getWebSiteSchema(),
     articleNode,
     getBreadcrumbSchema(breadcrumbs),
   ];
@@ -340,11 +355,12 @@ export function getAINewsHubSchema(
         : `AI News for Pakistan - Page ${pageNumber} | PakAITools`,
     description:
       'Verified AI news, price shifts, and local impact for Pakistani freelancers, businesses, and developers.',
+    isPartOf: {
+      '@id': `${SITE_URL}/#website`,
+    },
   };
 
   const graph: any[] = [
-    getOrganizationSchema(),
-    getWebSiteSchema(),
     collectionNode,
     getBreadcrumbSchema(breadcrumbs),
   ];
@@ -364,4 +380,3 @@ export function getAINewsHubSchema(
 
   return wrapInGraph(graph);
 }
-

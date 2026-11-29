@@ -13,17 +13,21 @@ import { PriceListClient } from './PriceListClient';
 import { baseOg } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Full Price List (All 231 Plans in PKR)',
+  title: 'Full Price List – All Plans in PKR',
   description:
-    'Complete price list for 231 digital plans in Pakistan: AI tools, design apps, VPNs, streaming, developer accounts. Pay in PKR via JazzCash, EasyPaisa, SadaPay.',
+    'Complete price list for digital plans in Pakistan: AI tools, design apps, VPNs, streaming, developer accounts. Pay in PKR via JazzCash, EasyPaisa, SadaPay.',
   alternates: {
     canonical: 'https://pakaitools.store/price-list/',
+    languages: {
+      'en-PK': 'https://pakaitools.store/price-list/',
+      'x-default': 'https://pakaitools.store/price-list/',
+    },
   },
   openGraph: {
     ...baseOg,
-    title: 'Full Price List (All 231 Plans in PKR)',
+    title: 'Full Price List – All Plans in PKR',
     description:
-      'Complete price list for 231 digital plans in Pakistan: AI tools, design apps, VPNs, streaming, developer accounts. Pay in PKR via JazzCash, EasyPaisa, SadaPay.',
+      'Complete price list for digital plans in Pakistan: AI tools, design apps, VPNs, streaming, developer accounts. Pay in PKR via JazzCash, EasyPaisa, SadaPay.',
     url: 'https://pakaitools.store/price-list/',
   },
 };
@@ -88,7 +92,7 @@ export default function PriceListPage() {
           Digital Subscriptions Price List in Pakistan
         </h1>
         <p className="text-base text-text-secondary leading-relaxed max-w-3xl">
-          Browse all 231 plans across 15 categories. Every plan includes upfront warranty details and local Pakistani payment checkout without an international card.
+          Browse all {products.length + mergedPlans.length} plans across 15 categories. Every plan includes upfront warranty details and local Pakistani payment checkout without an international card.
         </p>
         <p className="text-xs text-text-tertiary">
           Prices last reviewed on {SITE.pricesReviewedOn} · All prices in PKR (USD viewable)
@@ -153,7 +157,7 @@ export default function PriceListPage() {
       <div className="p-4 rounded-xl border border-separator bg-bg-subtle text-xs text-text-tertiary flex items-start space-x-2">
         <ShieldCheck className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
         <p>
-          Trust Notice: Last Updated: November 22, 2026. All 231 plans feature live PKR pricing with local payment methods (JazzCash, EasyPaisa, SadaPay) and WhatsApp delivery. Have questions? WhatsApp Support:{' '}
+          Trust Notice: Last Updated: {SITE.pricesReviewedDisplay}. All {products.length + mergedPlans.length} plans feature live PKR pricing with local payment methods (JazzCash, EasyPaisa, SadaPay) and WhatsApp delivery. Have questions? WhatsApp Support:{' '}
           <a
             href={buildWhatsAppLink(getGeneralWhatsAppMessage('https://pakaitools.store/price-list/'))}
             target="_blank"

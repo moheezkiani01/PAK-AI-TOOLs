@@ -10,6 +10,7 @@ import {
   getProductsByBrand,
   getMergedPlansByBrand,
   getBrandsByCategory,
+  getRelatedComparisons,
 } from '@/lib/data';
 import { PlanRow } from '@/components/PlanRow';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
@@ -41,16 +42,21 @@ export async function generateMetadata({ params }: BrandHubPageProps): Promise<M
   if (!hub) return {};
 
   const cleanTitle = optimizeSeoTitle(hub.seoTitle);
+  const titleStr = typeof cleanTitle === 'string' ? cleanTitle : cleanTitle.absolute;
 
   return {
     title: cleanTitle,
     description: hub.metaDesc,
     alternates: {
       canonical: `https://pakaitools.store/${catSlug}/${brandSlug}/`,
+      languages: {
+        'en-PK': `https://pakaitools.store/${catSlug}/${brandSlug}/`,
+        'x-default': `https://pakaitools.store/${catSlug}/${brandSlug}/`,
+      },
     },
     openGraph: {
       ...baseOg,
-      title: cleanTitle,
+      title: titleStr,
       description: hub.metaDesc,
       url: `https://pakaitools.store/${catSlug}/${brandSlug}/`,
     },
@@ -62,6 +68,8 @@ export default async function BrandHubPage({ params }: BrandHubPageProps) {
   const hub = getBrandHub(catSlug, brandSlug);
   const category = getCategoryBySlug(catSlug);
   const brand = getBrandBySlug(brandSlug);
+  const relatedComparisons = getRelatedComparisons(catSlug);
+  const topComparison = relatedComparisons[0];
 
   if (!hub || !category) {
     notFound();
@@ -89,20 +97,17 @@ export default async function BrandHubPage({ params }: BrandHubPageProps) {
   const minPrice = validPrices.length > 0 ? Math.min(...validPrices) : null;
   const maxPrice = validPrices.length > 0 ? Math.max(...validPrices) : null;
 
+  const planItems = allBrandPlans.map((p) => ({
+    name: p.name,
+    url: p.slug ? `/product/${p.slug}/` : hub.url,
+  }));
+
   const schema = getCollectionSchema(
     hub.h1,
     hub.url,
     breadcrumbs,
     hub.faqs,
-    minPrice !== null
-      ? {
-          brandName: brand?.displayName || hub.name,
-          lowPrice: minPrice,
-          highPrice: maxPrice ?? minPrice,
-          offerCount: allBrandPlans.length,
-          description: hub.answer,
-        }
-      : undefined
+    planItems
   );
 
   return (
@@ -133,12 +138,12 @@ export default async function BrandHubPage({ params }: BrandHubPageProps) {
           <div className="flex flex-wrap items-center gap-3 text-xs text-text-secondary pt-2 border-t border-accent/15">
             <span className="flex items-center">
               <ShieldCheck className="w-3.5 h-3.5 mr-1 text-accent" />
-              Verified Warranty
+              Documented Warranty
             </span>
             <span>·</span>
-            <span>Delivery: Within 15 minutes</span>
+            <span>Delivery: within 15 minutes after payment verification</span>
             <span>·</span>
-            <span>Last updated: {products.map((p) => p.updatedAt).filter(Boolean).sort().reverse()[0] || '2026-11-22'}</span>
+            <span>Last updated: <time dateTime={products.map((p) => p.updatedAt).filter(Boolean).sort().reverse()[0] || '2026-11-22'}>{products.map((p) => p.updatedAt).filter(Boolean).sort().reverse()[0] || '2026-11-22'}</time></span>
           </div>
         </div>
       </section>
@@ -188,20 +193,62 @@ export default async function BrandHubPage({ params }: BrandHubPageProps) {
         </p>
       </section>
 
-      {/* Compare Before Buying Callout */}
-      <div className="p-4 rounded-xl border border-separator bg-bg-card flex items-center justify-between gap-3">
-        <div className="flex items-center space-x-2.5">
-          <Scale className="w-5 h-5 text-accent flex-shrink-0" />
-          <span className="text-xs md:text-sm font-semibold text-text">
-            Compare {hub.name.replace(/ Price in Pakistan$/i, '')} against competing alternatives
-          </span>
-        </div>
+      {/* Buying Guide & Comparisons Callout */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <Link
-          href="/compare/"
-          className="inline-flex items-center text-xs font-bold text-accent hover:underline whitespace-nowrap"
+          href={`/blog/${category.slug}-price-guide-pakistan/`}
+          className="p-4 rounded-xl border border-separator bg-bg-card hover:border-accent transition-colors flex items-center justify-between gap-3"
         >
-          View comparisons <ArrowRight className="w-3.5 h-3.5 ml-1" />
+          <div className="flex items-center space-x-3">
+            <BookOpen className="w-5 h-5 text-accent flex-shrink-0" />
+            <div>
+              <span className="text-xs md:text-sm font-semibold text-text block">
+                {category.name} Buying Guide
+              </span>
+              <span className="text-xs text-text-secondary">
+                Pricing rules, account types &amp; payment tips
+              </span>
+            </div>
+          </div>
+          <ArrowRight className="w-4 h-4 text-accent flex-shrink-0" />
         </Link>
+        {topComparison ? (
+          <Link
+            href={`/compare/${topComparison.slug}/`}
+            className="p-4 rounded-xl border border-separator bg-bg-card hover:border-accent transition-colors flex items-center justify-between gap-3"
+          >
+            <div className="flex items-center space-x-3">
+              <Scale className="w-5 h-5 text-accent flex-shrink-0" />
+              <div>
+                <span className="text-xs md:text-sm font-semibold text-text block line-clamp-1">
+                  Compare: {topComparison.rawTitle || topComparison.h1}
+                </span>
+                <span className="text-xs text-text-secondary">
+                  Side-by-side feature &amp; price verdict
+                </span>
+              </div>
+            </div>
+            <ArrowRight className="w-4 h-4 text-accent flex-shrink-0" />
+          </Link>
+        ) : (
+          <Link
+            href="/compare/"
+            className="p-4 rounded-xl border border-separator bg-bg-card hover:border-accent transition-colors flex items-center justify-between gap-3"
+          >
+            <div className="flex items-center space-x-3">
+              <Scale className="w-5 h-5 text-accent flex-shrink-0" />
+              <div>
+                <span className="text-xs md:text-sm font-semibold text-text block">
+                  Compare All Plans
+                </span>
+                <span className="text-xs text-text-secondary">
+                  Detailed comparisons across tools
+                </span>
+              </div>
+            </div>
+            <ArrowRight className="w-4 h-4 text-accent flex-shrink-0" />
+          </Link>
+        )}
       </div>
 
       {/* Markdown Content (How to choose, specs, caveats) */}
@@ -227,7 +274,11 @@ export default async function BrandHubPage({ params }: BrandHubPageProps) {
             {relatedBrands.map((b) => (
               <Link
                 key={b.slug}
-                href={b.hubUrl || `/${category.slug}/${b.slug}/`}
+                href={
+                  b.isMultiPlan
+                    ? (b.hubUrl || `/${category.slug}/${b.slug}/`)
+                    : (b.productUrl || `/product/${b.productSlug || b.slug}/`)
+                }
                 className="p-3.5 rounded-xl border border-separator bg-bg-card hover:border-accent transition-colors flex items-center justify-between"
               >
                 <span className="font-semibold text-xs md:text-sm text-text">{b.displayName}</span>

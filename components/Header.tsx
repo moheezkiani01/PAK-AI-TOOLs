@@ -90,7 +90,7 @@ export function Header() {
                 {SITE.name}
               </span>
               <span className="text-[10px] text-text-tertiary font-medium hidden sm:inline leading-none">
-                Verified PKR Subscriptions
+                Fixed PKR Pricing
               </span>
             </div>
           </Link>
@@ -311,7 +311,7 @@ export function Header() {
               >
                 <span className="flex items-center">
                   <Search className="w-4 h-4 mr-2 text-text-tertiary" />
-                  Search all 231 plans...
+                  Search all plans...
                 </span>
                 <kbd className="px-1.5 py-0.5 rounded bg-bg-card border border-separator text-[10px]">
                   Ctrl+K

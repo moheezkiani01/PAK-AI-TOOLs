@@ -9,12 +9,18 @@ import { AINewsCard } from './AINewsCard';
 export function AINewsSection() {
   const [showAll, setShowAll] = useState(false);
   const publishedPosts = getPublishedAINewsPosts();
+  const slimPosts = publishedPosts.map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    description: p.description,
+    datePublished: p.datePublished,
+  }));
 
-  if (publishedPosts.length === 0) {
+  if (slimPosts.length === 0) {
     return null;
   }
 
-  const hiddenCount = publishedPosts.length - 3;
+  const hiddenCount = slimPosts.length - 3;
 
   return (
     <section aria-labelledby="ai-news-heading" className="space-y-4">
@@ -36,12 +42,12 @@ export function AINewsSection() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-        {publishedPosts.map((post, idx) => (
+        {slimPosts.map((post, idx) => (
           <div
             key={post.slug}
             className={idx >= 3 && !showAll ? 'hidden' : 'flex flex-col'}
           >
-            <AINewsCard post={post} />
+            <AINewsCard post={post as any} />
           </div>
         ))}
       </div>

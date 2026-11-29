@@ -50,7 +50,10 @@ const newsRedirects = [
   { source: '/blog/news/claude-hybrid-reasoning-architecture/', destination: '/blog/', permanent: true },
   { source: '/blog/news/claude-hybrid-reasoning-architecture', destination: '/blog/', permanent: true },
   { source: '/blog/news/', destination: '/blog/', permanent: true },
-  { source: '/blog/news', destination: '/blog/', permanent: true }
+  { source: '/blog/news', destination: '/blog/', permanent: true },
+  { source: '/ai-news/openai-o3-mini-reasoning-model-pakistan-pricing/', destination: '/ai-news/', permanent: true },
+  { source: '/ai-news/deepseek-v3-api-pricing-pakistan/', destination: '/ai-news/', permanent: true },
+  { source: '/sitemap.xml', destination: '/sitemap_index.xml', permanent: true }
 ];
 for (const nr of newsRedirects) {
   if (!redirects.some((r) => r.source === nr.source)) {
@@ -205,7 +208,7 @@ for (let i = 1; i < productBlocks.length; i += 3) {
       romanUrdu: romanUrduMatch ? romanUrduMatch[1].trim() : ''
     },
     schema,
-    updatedAt: '2026-11-26'
+    updatedAt: getProductUpdatedAt(categorySlug, id)
   });
 }
 
@@ -301,9 +304,10 @@ const categoryHubs = [];
 for (let i = 1; i < catBlocks.length; i += 3) {
   const name = catBlocks[i].trim();
   const url = catBlocks[i+1].trim();
-  const body = catBlocks[i+2];
+  const rawBody = catBlocks[i+2];
+  const body = rawBody.split(/={40,}\r?\nBRAND HUB:/)[0];
 
-  const titleMatch = body.match(/1\.\s*SEO TITLE.*:\s*\r?\n(.*?)(?=\r?\n\r?\n2\.|\r?\n2\.)/s);
+  const titleMatch = body.match(/1\.\s*SEO TITLE[^\r\n]*:\s*\r?\n(.*?)(?=\r?\n\r?\n2\.|\r?\n2\.)/);
   const metaMatch = body.match(/2\.\s*META DESCRIPTION:\s*\r?\n(.*?)(?=\r?\n\r?\n3\.|\r?\n3\.)/s);
   const h1Match = body.match(/4\.\s*H1:\s*\r?\n(.*?)(?=\r?\n\r?\n5\.|\r?\n5\.)/s);
   const ansMatch = body.match(/5\.\s*ANSWER-FIRST PARAGRAPH:\s*\r?\n(.*?)(?=\r?\n\r?\n6\.|\r?\n6\.)/s);
@@ -396,7 +400,7 @@ for (let i = 1; i < brandBlocks.length; i += 3) {
   const url = brandBlocks[i+1].trim();
   const body = brandBlocks[i+2];
 
-  const titleMatch = body.match(/1\.\s*SEO TITLE.*:\s*\r?\n(.*?)(?=\r?\n\r?\n2\.|\r?\n2\.)/s);
+  const titleMatch = body.match(/1\.\s*SEO TITLE[^\r\n]*:\s*\r?\n(.*?)(?=\r?\n\r?\n2\.|\r?\n2\.)/);
   const metaMatch = body.match(/2\.\s*META DESCRIPTION:\s*\r?\n(.*?)(?=\r?\n\r?\n3\.|\r?\n3\.)/s);
   const h1Match = body.match(/4\.\s*H1:\s*\r?\n(.*?)(?=\r?\n\r?\n5\.|\r?\n5\.)/s);
   const ansMatch = body.match(/5\.\s*ANSWER-FIRST PARAGRAPH:\s*\r?\n(.*?)(?=\r?\n\r?\n6\.|\r?\n6\.)/s);

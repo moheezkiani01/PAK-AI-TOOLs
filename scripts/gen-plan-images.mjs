@@ -9,9 +9,22 @@ const OG_DIR = path.join(PUBLIC_DIR, 'og');
 
 if (!fs.existsSync(OG_DIR)) fs.mkdirSync(OG_DIR, { recursive: true });
 
+// Delete any leftover SVG files from public/og/
+const existingOgFiles = fs.readdirSync(OG_DIR);
+let deletedSvgCount = 0;
+for (const file of existingOgFiles) {
+  if (file.endsWith('.svg')) {
+    fs.unlinkSync(path.join(OG_DIR, file));
+    deletedSvgCount++;
+  }
+}
+if (deletedSvgCount > 0) {
+  console.log(`Cleaned up ${deletedSvgCount} old SVG files from public/og/`);
+}
+
 const products = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'products.json'), 'utf8'));
 
-console.log(`--- Generating Social Share Cards for ${products.length} Products ---`);
+console.log(`--- Generating ${products.length} 1200x630 PNG Share Cards Directly with sharp ---`);
 
 function escapeXml(unsafe) {
   return (unsafe || '')
@@ -22,13 +35,14 @@ function escapeXml(unsafe) {
     .replace(/'/g, '&apos;');
 }
 
-for (const p of products) {
-  const safeName = escapeXml(p.name);
-  const safeDur = escapeXml(p.duration || 'Digital Subscription');
-  const safeWar = escapeXml(p.warranty || 'Verified Warranty');
-  const priceDisplay = p.price ? `Rs. ${p.price.toLocaleString('en-PK')}` : 'Live Quote';
+await Promise.all(
+  products.map(async (p) => {
+    const safeName = escapeXml(p.name);
+    const safeDur = escapeXml(p.duration || 'Digital Subscription');
+    const safeWar = escapeXml(p.warranty || 'Replacement Warranty');
+    const priceDisplay = p.price ? `Rs. ${p.price.toLocaleString('en-PK')}` : 'Live Quote';
 
-  const svg = `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+    const svg = `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0b0f0e" />
@@ -92,25 +106,15 @@ for (const p of products) {
   </text>
 </svg>`;
 
-  fs.writeFileSync(path.join(OG_DIR, `${p.slug}.svg`), svg);
-  // Also provide standard fallback reference
-}
-
-console.log(`Saved ${products.length} SVG OG cards in public/og/!`);
-
-console.log(`Converting ${products.length} SVG cards to 1200x630 PNGs at build time using sharp...`);
-await Promise.all(
-  products.map(async (p) => {
-    const svgPath = path.join(OG_DIR, `${p.slug}.svg`);
     const pngPath = path.join(OG_DIR, `${p.slug}.png`);
-    const svgBuffer = fs.readFileSync(svgPath);
-    await sharp(svgBuffer)
+    await sharp(Buffer.from(svg))
       .resize(1200, 630)
       .png({ compressionLevel: 8 })
       .toFile(pngPath);
   })
 );
-console.log(`Successfully generated ${products.length} 1200x630 PNG share cards in public/og/!`);
+
+console.log(`Successfully generated ${products.length} 1200x630 PNG share cards directly into public/og/!`);
 
 // Ensure standard favicons exist
 const logoSrc = path.join(PUBLIC_DIR, 'logo-source-square.png');
@@ -130,4 +134,3 @@ if (fs.existsSync(logoSrc)) {
     console.log('Favicons generated successfully!');
   }
 }
-

@@ -11,11 +11,15 @@ import { buildWhatsAppLink, getGeneralWhatsAppMessage } from '@/lib/whatsapp';
 import { baseOg } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'About PakAITools – AI Tools & Subscriptions in PKR',
+  title: 'About PakAITools – Subscriptions in PKR',
   description:
     'Learn about PakAITools, founded by Moheez Kiani to provide affordable AI software, design subscriptions, and VPNs in Pakistan with PKR payments.',
   alternates: {
     canonical: 'https://pakaitools.store/about/',
+    languages: {
+      'en-PK': 'https://pakaitools.store/about/',
+      'x-default': 'https://pakaitools.store/about/',
+    },
   },
   openGraph: {
     ...baseOg,

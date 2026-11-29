@@ -138,6 +138,7 @@ export interface ComparisonItem {
   faqs: Array<{ question: string; answer: string }>;
   schema?: any;
   date: string;
+  updatedAt?: string;
 }
 
 export interface ComparisonHub {

@@ -16,6 +16,10 @@ export const metadata: Metadata = {
     'PakAITools terms of service for digital subscriptions, account provisioning, warranty, and customer responsibilities in Pakistan.',
   alternates: {
     canonical: 'https://pakaitools.store/terms/',
+    languages: {
+      'en-PK': 'https://pakaitools.store/terms/',
+      'x-default': 'https://pakaitools.store/terms/',
+    },
   },
   openGraph: {
     ...baseOg,
