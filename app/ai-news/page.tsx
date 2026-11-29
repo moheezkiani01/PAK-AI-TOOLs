@@ -17,7 +17,7 @@ const POSTS_PER_PAGE = 12;
 export const metadata: Metadata = {
   title: 'AI News for Pakistan – PKR Pricing',
   description:
-    'Stay ahead with verified AI news, price changes, and API developments relevant to Pakistani digital freelancers, agencies, and developers.',
+    'Stay ahead with AI news, price changes, and API developments relevant to Pakistani digital freelancers, agencies, and developers.',
   alternates: {
     canonical: `${SITE_URL}/ai-news/`,
     languages: {
@@ -29,14 +29,14 @@ export const metadata: Metadata = {
     ...baseOg,
     title: 'AI News for Pakistan | Latest Updates & PKR Pricing Breakdowns',
     description:
-      'Stay ahead with verified AI news, price changes, and API developments relevant to Pakistani digital freelancers, agencies, and developers.',
+      'Stay ahead with AI news, price changes, and API developments relevant to Pakistani digital freelancers, agencies, and developers.',
     url: `${SITE_URL}/ai-news/`,
   },
   twitter: {
     card: 'summary_large_image',
     title: 'AI News for Pakistan | Latest Updates & PKR Pricing Breakdowns',
     description:
-      'Stay ahead with verified AI news, price changes, and API developments relevant to Pakistani digital freelancers, agencies, and developers.',
+      'Stay ahead with AI news, price changes, and API developments relevant to Pakistani digital freelancers, agencies, and developers.',
   },
 };
 

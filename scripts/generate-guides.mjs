@@ -343,7 +343,7 @@ let blogHubObj = {
   title: 'PakAITools Blog — 2026 PKR Price Guides & AI Tool Tips Pakistan',
   desc: 'Read 2026 PKR price guides, warranty checklists, and buying advice for AI chatbots, APIs, video/voice tools, Adobe, VPNs, Netflix, Spotify & Pakistan eSIMs.',
   h1: 'PakAITools Blog: 2026 PKR Price Guides & Buying Tips for Digital Subscriptions in Pakistan',
-  intro: 'Explore our 15 category buying guides built specifically for freelancers, students, developers, agencies, and everyday users in Pakistan. Every guide lists verified PKR pricing, warranty coverage, own-account upgrade vs. ready-account rules, and local payment instructions via JazzCash, EasyPaisa, SadaPay, NayaPay, and Raast.'
+  intro: 'Explore our 15 category buying guides built specifically for freelancers, students, developers, agencies, and everyday users in Pakistan. Every guide lists PKR pricing, warranty coverage, own-account upgrade vs. ready-account rules, and local payment instructions via JazzCash, EasyPaisa, SadaPay, NayaPay, and Raast.'
 };
 
 if (fs.existsSync(blogsJsonPath)) {

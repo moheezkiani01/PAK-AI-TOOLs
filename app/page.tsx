@@ -32,7 +32,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { getFaqSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
-  title: 'AI Tools & Subscriptions in Pakistan',
+  title: 'AI Tools & Digital Subscriptions in Pakistan | PakAITools',
   description:
     'Buy AI tools, VPNs, design apps and streaming plans in Pakistan at fixed PKR prices. Pay via JazzCash, EasyPaisa or SadaPay. Fast delivery.',
   alternates: {
