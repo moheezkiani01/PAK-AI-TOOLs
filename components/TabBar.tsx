@@ -36,7 +36,7 @@ export function TabBar() {
               }`}
             >
               <Icon className="w-5 h-5 mb-0.5" />
-              <span className="text-[11px]">{tab.name}</span>
+              <span className="text-xs">{tab.name}</span>
             </Link>
           );
         })}
@@ -55,7 +55,7 @@ export function TabBar() {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#25D366] ring-2 ring-bg"></span>
             </span>
             <WhatsAppIcon className="w-4.5 h-4.5 text-[#25D366] transition-transform group-hover:scale-110" />
-            <span className="text-[10px] sm:text-[11px] font-bold text-emerald-700 dark:text-emerald-400 leading-tight mt-0.5">
+            <span className="text-xs sm:text-xs font-bold text-emerald-700 dark:text-emerald-400 leading-tight mt-0.5">
               Support
             </span>
           </div>

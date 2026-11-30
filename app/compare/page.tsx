@@ -79,10 +79,10 @@ export default function CompareHubPage() {
           <Scale className="w-3.5 h-3.5" />
           <span>Commercial Investigation Guides</span>
         </div>
-        <h1 className="text-3xl md:text-5xl font-black text-text tracking-tight">
+        <h1 className="text-h1-sm md:text-h1 font-black text-text tracking-tight">
           {hub?.h1 || 'Compare AI Tools, Software & Subscriptions in Pakistan (PKR Price & Plan Guide)'}
         </h1>
-        <p className="text-base md:text-lg text-text-secondary leading-relaxed max-w-3xl">
+        <p className="text-base md:text-lg text-text-secondary leading-relaxed max-w-measure">
           {(hub?.intro ||
             'Not sure which AI subscription, creative suite, VPN, or streaming plan fits your budget in Pakistan? Use PakAITools\' side-by-side comparison guides to compare exact PKR prices, durations, warranty terms, device limits, and own-account upgrade vs. ready-account options.').replace(/\*\*/g, '')}
         </p>
@@ -109,7 +109,7 @@ export default function CompareHubPage() {
         {Array.from(categoriesMap.entries()).map(([catName, items]) => (
           <section key={catName} className="space-y-3">
             <div className="flex items-center justify-between border-b border-separator pb-2">
-              <h2 className="text-xl md:text-2xl font-bold text-text flex items-center space-x-2">
+              <h2 className="text-h2-sm md:text-h2 font-bold text-text flex items-center space-x-2">
                 <span>{catName}</span>
               </h2>
               <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-bg-subtle text-text-tertiary">

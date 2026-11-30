@@ -40,7 +40,7 @@ export function PackFaq({
             <span>Account / delivery: {atAGlance.account}</span>
           </p>
           {lastReviewed && (
-            <p className="text-[11px] text-text-tertiary mt-2">
+            <p className="text-xs text-text-tertiary mt-2">
               Last reviewed: {lastReviewed}
             </p>
           )}
@@ -49,7 +49,7 @@ export function PackFaq({
 
       {/* Semantic FAQ Section matching Part 0.4 HTML pattern */}
       <section id="faq" aria-labelledby="faq-title" className="my-8 space-y-4">
-        <h2 id="faq-title" className="text-xl md:text-2xl font-bold text-text">
+        <h2 id="faq-title" className="text-h2-sm md:text-h2 font-bold text-text">
           {title}
         </h2>
         <div className="space-y-3">
@@ -73,7 +73,7 @@ export function PackFaq({
           })}
         </div>
         {!atAGlance && lastReviewed && (
-          <p className="text-[11px] text-text-tertiary pt-1">
+          <p className="text-xs text-text-tertiary pt-1">
             Last reviewed: {lastReviewed}
           </p>
         )}

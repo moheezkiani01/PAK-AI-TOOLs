@@ -26,7 +26,7 @@ export function AINewsSection() {
     <section aria-labelledby="ai-news-heading" className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-separator pb-3 gap-2">
         <div className="space-y-1">
-          <h2 id="ai-news-heading" className="text-xl sm:text-2xl md:text-3xl font-bold text-text">
+          <h2 id="ai-news-heading" className="text-h2-sm md:text-h2 font-bold text-text">
             Latest AI News for Pakistan
           </h2>
           <p className="text-xs md:text-sm text-text-secondary">

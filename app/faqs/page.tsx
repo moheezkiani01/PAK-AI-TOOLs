@@ -70,7 +70,7 @@ export default function FaqsPage() {
   const fullWaLink = buildWhatsAppLink(getGeneralWhatsAppMessage());
 
   return (
-    <div className="py-2 space-y-8 max-w-4xl mx-auto">
+    <div className="py-2 space-y-8 max-w-article mx-auto">
       <JsonLd schema={faqGeneral.jsonld} />
       <Breadcrumbs items={breadcrumbs} />
 
@@ -78,7 +78,7 @@ export default function FaqsPage() {
       <header className="space-y-4">
         <h1
           id="faq-title"
-          className="text-3xl md:text-4xl lg:text-5xl font-black text-text tracking-tight leading-tight"
+          className="text-h1-sm md:text-h1 font-black text-text tracking-tight leading-tight"
         >
           PakAITools FAQs: Buying, Delivery and Warranty in Pakistan
         </h1>
@@ -103,7 +103,7 @@ export default function FaqsPage() {
           const items = groups[groupName];
           return (
             <div key={groupName} className="space-y-3">
-              <h2 className="text-lg md:text-xl font-bold text-text border-b border-separator pb-2">
+              <h2 className="text-h2-sm md:text-h2 font-bold text-text border-b border-separator pb-2">
                 {groupName}
               </h2>
               <div className="space-y-3">
@@ -133,7 +133,7 @@ export default function FaqsPage() {
 
       {/* Support Callout Banner */}
       <div className="rounded-2xl border border-separator bg-bg-card p-6 text-center space-y-4">
-        <h2 className="text-xl font-bold text-text">Still have questions?</h2>
+        <h2 className="text-h2-sm md:text-h2 font-bold text-text">Still have questions?</h2>
         <p className="text-sm text-text-secondary max-w-lg mx-auto">
           Our team is available on WhatsApp daily to confirm stock, pricing, and account setups before you pay.
         </p>

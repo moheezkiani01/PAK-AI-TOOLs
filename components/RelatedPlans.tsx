@@ -38,7 +38,7 @@ export function RelatedPlans({
   return (
     <section aria-labelledby="related-heading" className="space-y-4 pt-6 border-t border-separator">
       <div className="flex items-center justify-between">
-        <h2 id="related-heading" className="text-xl font-bold text-text">
+        <h2 id="related-heading" className="text-h2-sm md:text-h2 font-bold text-text">
           Related Subscriptions
         </h2>
         {categorySlug && (

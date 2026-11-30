@@ -3,21 +3,27 @@
 @tailwind utilities;
 
 :root {
-  --s1: 0.25rem;
-  --s2: 0.5rem;
-  --s3: 0.75rem;
-  --s4: 1rem;
-  --s5: 1.25rem;
-  --s6: 1.5rem;
-  --s8: 2rem;
-  --s10: 2.5rem;
-  --s12: 3rem;
-  --s16: 4rem;
+  /* Golden modular scale: M(n) = 16px * PHI^(n/4). Every 4th step is exactly x1.618. */
+  --phi: 1.618034;
+  --s1: 0.2361rem;  /*  3.78px  n=-12 */
+  --s2: 0.4861rem;  /*  7.77px  n=-6  */
+  --s3: 0.7862rem;  /* 12.58px  n=-2  */
+  --s4: 1rem;       /* 16.00px  n=0   */
+  --s5: 1.272rem;   /* 20.35px  n=2   */
+  --s6: 1.4346rem;  /* 22.95px  n=3   */
+  --s8: 2.0582rem;  /* 32.93px  n=6   */
+  --s10: 2.618rem;  /* 41.89px  n=8   */
+  --s12: 2.9527rem; /* 47.24px  n=9   */
+  --s16: 4.2361rem; /* 67.78px  n=12  */
 
-  --r1: 0.5rem;
-  --r2: 0.75rem;
-  --r3: 1rem;
-  --r4: 1.375rem;
+  --r1: 0.4861rem;  /*  7.77px */
+  --r2: 0.7862rem;  /* 12.58px */
+  --r3: 1rem;       /* 16.00px */
+  --r4: 1.4346rem;  /* 22.95px */
+
+  /* Layout: container 1280px; main column = 1280/PHI = 791px; reading measure = 591px (~72 chars) */
+  --article: 49.44rem;
+  --measure: 36.9324rem;
 
   --c-bg: #ffffff;
   --c-bg2: #f3f6f5;
@@ -158,4 +164,13 @@ details summary::-webkit-details-marker {
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 100%;
+}
+
+/* Reading measure: keep long-form lines at ~72 characters and paragraph rhythm at PHI */
+article p,
+article li,
+.max-w-article p,
+.max-w-article li {
+  max-width: var(--measure);
+  line-height: 1.618;
 }

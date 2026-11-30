@@ -48,7 +48,7 @@ export default function CategoriesPage() {
       <Breadcrumbs items={breadcrumbs} />
 
       <div className="space-y-3">
-        <h1 className="text-3xl md:text-4xl font-black text-text">
+        <h1 className="text-h1-sm md:text-h1 font-black text-text">
           Browse All 15 Categories
         </h1>
         <p className="text-sm md:text-base text-text-secondary max-w-2xl">

@@ -179,7 +179,7 @@ export function SearchModal({
                       {item.title}
                     </h4>
                     <div className="flex items-center space-x-2 text-xs text-text-tertiary">
-                      <span className="uppercase text-[10px] tracking-wider font-bold text-accent">
+                      <span className="uppercase text-xs tracking-wider font-bold text-accent">
                         {item.type.replace('_', ' ')}
                       </span>
                       {item.duration && <span>· {item.duration}</span>}
@@ -205,7 +205,7 @@ export function SearchModal({
         </div>
 
         {/* Footer Shortcut Helper */}
-        <div className="p-3 border-t border-separator bg-bg-subtle flex items-center justify-between text-[11px] text-text-tertiary">
+        <div className="p-3 border-t border-separator bg-bg-subtle flex items-center justify-between text-xs text-text-tertiary">
           <span>Navigate with <kbd className="px-1.5 py-0.5 rounded bg-bg-card border border-separator">↑</kbd> <kbd className="px-1.5 py-0.5 rounded bg-bg-card border border-separator">↓</kbd></span>
           <span>Open with <kbd className="px-1.5 py-0.5 rounded bg-bg-card border border-separator">Enter</kbd></span>
           <span>Close with <kbd className="px-1.5 py-0.5 rounded bg-bg-card border border-separator">Esc</kbd></span>

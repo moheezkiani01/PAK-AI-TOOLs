@@ -441,7 +441,7 @@ if (blogHubMatch) {
   if (title) blogHub.title = stripSterics(title);
   if (desc) blogHub.desc = stripSterics(desc);
   if (h1) blogHub.h1 = stripSterics(h1);
-  if (introMatch) blogHub.intro = stripSterics(cleanLinks(introMatch[1].trim()));
+  if (introMatch) blogHub.intro = stripSterics(cleanLinks(introMatch[1].trim())).replace(/verified PKR pricing/gi, 'PKR pricing');
 }
 
 const blogParts = blogRaw.split(/### BLOG POST #\d+:\s*/);
