@@ -113,7 +113,7 @@ export default async function AINewsArticlePage({ params }: AINewsArticlePagePro
   const renderedHtml = renderMarkdown(post.body);
 
   return (
-    <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+    <article className="max-w-article mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
       {/* Structured Data */}
       <JsonLd data={articleSchema} />
 
@@ -141,7 +141,7 @@ export default async function AINewsArticlePage({ params }: AINewsArticlePagePro
           )}
         </div>
 
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-text tracking-tight leading-tight">
+        <h1 className="text-h1-sm md:text-h1 font-extrabold text-text tracking-tight leading-tight">
           {post.title}
         </h1>
 
@@ -200,7 +200,7 @@ export default async function AINewsArticlePage({ params }: AINewsArticlePagePro
           aria-labelledby="related-plans-heading"
           className="rounded-2xl border border-separator bg-bg-card p-5 sm:p-6 space-y-3.5"
         >
-          <h2 id="related-plans-heading" className="text-lg sm:text-xl font-bold text-text">
+          <h2 id="related-plans-heading" className="text-h2-sm md:text-h2 font-bold text-text">
             Related Plans on PakAITools
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -221,7 +221,7 @@ export default async function AINewsArticlePage({ params }: AINewsArticlePagePro
       {/* 7. FAQ Block */}
       {post.faq && post.faq.length > 0 && (
         <section aria-labelledby="faq-heading" className="space-y-4 pt-2">
-          <h2 id="faq-heading" className="text-xl sm:text-2xl font-bold text-text">
+          <h2 id="faq-heading" className="text-h2-sm md:text-h2 font-bold text-text">
             Frequently Asked Questions
           </h2>
           <div className="space-y-3">

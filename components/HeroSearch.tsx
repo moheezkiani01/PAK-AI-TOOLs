@@ -174,7 +174,7 @@ export function HeroSearch() {
                       <div className="min-w-0 pr-3">
                         <div className="flex items-center space-x-2">
                           <span
-                            className={`text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${
+                            className={`text-xs font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${
                               item.type === 'brand'
                                 ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
                                 : item.type === 'category'

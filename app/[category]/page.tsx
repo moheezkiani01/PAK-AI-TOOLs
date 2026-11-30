@@ -150,7 +150,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
       {/* Header & Answer Paragraph */}
       <section className="space-y-3">
-        <h1 className="text-3xl md:text-4xl font-black text-text">
+        <h1 className="text-h1-sm md:text-h1 font-black text-text">
           {hub?.h1 || `${category.name} Price in Pakistan`}
         </h1>
         <div className="p-4 md:p-5 rounded-2xl bg-accent-soft/40 border border-accent/20 space-y-3">
@@ -173,7 +173,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
       {/* Brand Grid (Equal-size cards) */}
       <section aria-labelledby="brands-grid-heading" className="space-y-3">
-        <h2 id="brands-grid-heading" className="text-xl md:text-2xl font-bold text-text">
+        <h2 id="brands-grid-heading" className="text-h2-sm md:text-h2 font-bold text-text">
           Brands in {category.name}
         </h2>
         <BrandGrid brands={brandsWithPrices} />
@@ -217,7 +217,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         <section aria-labelledby="related-comparisons-heading" className="space-y-4">
           <div className="flex items-center justify-between border-b border-separator pb-2">
             <div>
-              <h2 id="related-comparisons-heading" className="text-xl md:text-2xl font-bold text-text">
+              <h2 id="related-comparisons-heading" className="text-h2-sm md:text-h2 font-bold text-text">
                 Compare {category.name} Alternatives
               </h2>
               <p className="text-xs md:text-sm text-text-secondary mt-0.5">
@@ -239,7 +239,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 className="p-4 rounded-xl border border-separator bg-bg-card hover:border-accent hover:shadow-card transition-all flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-accent mb-1 block">
+                  <span className="text-xs font-bold uppercase tracking-wider text-accent mb-1 block">
                     Comparison
                   </span>
                   <h3 className="font-bold text-sm md:text-base text-text mb-1 line-clamp-2">

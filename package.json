@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "next dev",
     "prebuild": "node scripts/generate-data.mjs && node scripts/build-all-content.mjs && node scripts/generate-guides.mjs && node scripts/gen-search-index.mjs && node scripts/gen-plan-images.mjs && node scripts/gen-news-images.mjs && node scripts/gen-sitemaps.mjs && node scripts/gen-llms.mjs",
-    "build": "next build && node scripts/validate.mjs",
+    "build": "next build && node scripts/validate.mjs && node scripts/golden-check.mjs",
+    "golden:check": "node scripts/golden-check.mjs",
     "validate": "node scripts/validate.mjs",
     "preview": "npx serve out",
     "deploy": "npx wrangler deploy"

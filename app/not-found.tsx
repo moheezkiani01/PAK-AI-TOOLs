@@ -17,7 +17,7 @@ export default function NotFound() {
       <div className="w-16 h-16 rounded-2xl bg-accent-soft text-accent mx-auto flex items-center justify-center font-black text-2xl">
         404
       </div>
-      <h1 className="text-3xl font-black text-text">Page Not Found</h1>
+      <h1 className="text-h1-sm md:text-h1 font-black text-text">Page Not Found</h1>
       <p className="text-sm md:text-base text-text-secondary leading-relaxed">
         The plan or page you are looking for may have been moved, updated, or merged into its brand hub.
       </p>

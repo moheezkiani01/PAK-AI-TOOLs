@@ -97,7 +97,7 @@ export default async function ComparisonDetailPage({ params }: ComparisonPagePro
   const bodyHtml = renderMarkdown(comp.contentMarkdown);
 
   return (
-    <article className="space-y-6 py-2 max-w-4xl mx-auto">
+    <article className="space-y-6 py-2 max-w-article mx-auto">
       <JsonLd schema={schema} />
       <Breadcrumbs items={breadcrumbs} />
 
@@ -107,7 +107,7 @@ export default async function ComparisonDetailPage({ params }: ComparisonPagePro
           <Scale className="w-3.5 h-3.5" />
           <span>{comp.category} Comparison</span>
         </div>
-        <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-text tracking-tight leading-tight">
+        <h1 className="text-h1-sm md:text-h1 font-black text-text tracking-tight leading-tight">
           {comp.h1}
         </h1>
         <div className="flex flex-wrap items-center gap-3 text-xs text-text-tertiary">

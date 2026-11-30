@@ -28,7 +28,7 @@ export function PriceText({ pkr, className = '', showApprox = true }: PriceTextP
           <span className="font-bold text-text">{pkrFormatted}</span>
           {showApprox && (
             <span
-              className="text-[11px] text-text-tertiary cursor-help"
+              className="text-xs text-text-tertiary cursor-help"
               title={`approx., rate as of ${SITE.rateDateDisplay} ($1 = Rs. ${SITE.pkrPerUsd})`}
             >
               ≈ {usdFormatted}*
@@ -40,7 +40,7 @@ export function PriceText({ pkr, className = '', showApprox = true }: PriceTextP
           <span className="font-bold text-text">{usdFormatted}</span>
           {showApprox && (
             <span
-              className="text-[11px] text-text-tertiary cursor-help"
+              className="text-xs text-text-tertiary cursor-help"
               title={`approx., rate as of ${SITE.rateDateDisplay} ($1 = Rs. ${SITE.pkrPerUsd})`}
             >
               ≈ {pkrFormatted}

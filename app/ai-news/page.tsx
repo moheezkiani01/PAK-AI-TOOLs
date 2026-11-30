@@ -72,10 +72,10 @@ export default function AINewsHubPage() {
           <span>·</span>
           <span>Edited by {SITE.founder}</span>
         </div>
-        <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-text tracking-tight">
+        <h1 className="text-h1-sm md:text-h1 font-extrabold text-text tracking-tight">
           AI News for Pakistan
         </h1>
-        <div className="space-y-3 text-sm md:text-base text-text-secondary max-w-4xl leading-relaxed">
+        <div className="space-y-3 text-sm md:text-base text-text-secondary max-w-article leading-relaxed">
           <p>
             Welcome to the PakAITools AI Newsroom, edited by {SITE.founder}. We track and verify major artificial intelligence breakthroughs, enterprise foundation model releases, and developer API pricing changes from global labs including OpenAI, Anthropic, Google DeepMind, and Adobe.
           </p>
@@ -97,7 +97,7 @@ export default function AINewsHubPage() {
             <Newspaper className="w-7 h-7" />
           </div>
           <div className="space-y-1">
-            <h2 className="text-lg md:text-xl font-bold text-text">No Published News Articles Yet</h2>
+            <h2 className="text-h2-sm md:text-h2 font-bold text-text">No Published News Articles Yet</h2>
             <p className="text-xs md:text-sm text-text-secondary max-w-md mx-auto leading-relaxed">
               We are researching and validating new AI model releases and local PKR pricing updates. Check back soon!
             </p>

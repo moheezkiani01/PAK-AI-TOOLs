@@ -60,7 +60,7 @@ export function BuyCard({
             Price in Pakistan
           </span>
           <PriceText pkr={price} className="text-2xl md:text-3xl" />
-          <p className="mt-1.5 text-[11px] text-text-tertiary">
+          <p className="mt-1.5 text-xs text-text-tertiary">
             *USD amount is approximate, based on a reference rate of $1 = Rs. {SITE.pkrPerUsd}. All orders are billed in fixed Pakistani Rupees (PKR).
           </p>
         </div>
@@ -131,7 +131,7 @@ export function BuyCard({
         )}
       </div>
 
-      <p className="mt-4 text-[11px] text-center text-text-tertiary">
+      <p className="mt-4 text-xs text-center text-text-tertiary">
         {currency === 'USD'
           ? `USD approximate at Rs ${SITE.pkrPerUsd} = $1 (rate set ${SITE.rateDate}). Confirmed on WhatsApp.`
           : `Fixed PKR pricing. Delivery within 15 minutes after payment verification.`}

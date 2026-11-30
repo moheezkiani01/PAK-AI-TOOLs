@@ -73,10 +73,10 @@ export default function BlogIndexPage() {
           <BookOpen className="w-3.5 h-3.5" />
           <span>Knowledge Base &amp; Guides</span>
         </div>
-        <h1 className="text-3xl md:text-5xl font-black text-text tracking-tight">
+        <h1 className="text-h1-sm md:text-h1 font-black text-text tracking-tight">
           {hub?.h1 || 'PakAITools Blog: 2026 PKR Price Guides & Buying Tips for Digital Subscriptions in Pakistan'}
         </h1>
-        <p className="text-base md:text-lg text-text-secondary leading-relaxed max-w-3xl">
+        <p className="text-base md:text-lg text-text-secondary leading-relaxed max-w-measure">
           {(hub?.intro ||
             'Explore our 15 category buying guides built specifically for freelancers, students, developers, agencies, and everyday users in Pakistan.').replace(/\*\*/g, '')}
         </p>
@@ -86,7 +86,7 @@ export default function BlogIndexPage() {
       <section aria-labelledby="category-guides-heading" className="space-y-4">
         <div className="border-b border-separator pb-3 flex items-center justify-between">
           <div>
-            <h2 id="category-guides-heading" className="text-xl md:text-2xl font-bold text-text">
+            <h2 id="category-guides-heading" className="text-h2-sm md:text-h2 font-bold text-text">
               15 Category Price &amp; Buying Guides
             </h2>
             <p className="text-xs text-text-secondary mt-0.5">
@@ -138,7 +138,7 @@ export default function BlogIndexPage() {
       {evergreenPosts.length > 0 && (
         <section aria-labelledby="tutorials-heading" className="space-y-4">
           <div className="border-b border-separator pb-3">
-            <h2 id="tutorials-heading" className="text-xl md:text-2xl font-bold text-text">
+            <h2 id="tutorials-heading" className="text-h2-sm md:text-h2 font-bold text-text">
               Buyer Guides &amp; Tutorials
             </h2>
             <p className="text-xs text-text-secondary mt-0.5">

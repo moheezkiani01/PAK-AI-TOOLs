@@ -129,7 +129,7 @@ export default async function BrandHubPage({ params }: BrandHubPageProps) {
               />
             </div>
           )}
-          <h1 className="text-3xl md:text-4xl font-black text-text">{hub.h1}</h1>
+          <h1 className="text-h1-sm md:text-h1 font-black text-text">{hub.h1}</h1>
         </div>
         <div className="p-4 md:p-5 rounded-2xl bg-accent-soft/40 border border-accent/20 space-y-3">
           <p className="text-sm md:text-base text-text leading-relaxed font-medium">
@@ -151,7 +151,7 @@ export default async function BrandHubPage({ params }: BrandHubPageProps) {
       {/* Plan Comparison Table / Cards */}
       <section aria-labelledby="plans-table-heading" className="space-y-3">
         <div className="flex items-center justify-between border-b border-separator pb-3">
-          <h2 id="plans-table-heading" className="text-xl md:text-2xl font-bold text-text">
+          <h2 id="plans-table-heading" className="text-h2-sm md:text-h2 font-bold text-text">
             Available Plans &amp; Pricing
           </h2>
           <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent-soft text-accent">
@@ -267,7 +267,7 @@ export default async function BrandHubPage({ params }: BrandHubPageProps) {
       {/* Related Brands in same Category */}
       {relatedBrands.length > 0 && (
         <section aria-labelledby="related-brands-heading" className="space-y-4 pt-4 border-t border-separator">
-          <h2 id="related-brands-heading" className="text-lg md:text-xl font-bold text-text">
+          <h2 id="related-brands-heading" className="text-h2-sm md:text-h2 font-bold text-text">
             Other {category.name} Brands
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

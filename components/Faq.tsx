@@ -50,7 +50,7 @@ export function Faq({
 
   return (
     <section className="my-8" aria-labelledby="faq-heading">
-      <h2 id="faq-heading" className="text-xl md:text-2xl font-bold text-text mb-4">
+      <h2 id="faq-heading" className="text-h2-sm md:text-h2 font-bold text-text mb-4">
         {title}
       </h2>
       <div className="space-y-3">

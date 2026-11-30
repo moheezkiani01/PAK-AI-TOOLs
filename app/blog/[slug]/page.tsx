@@ -143,7 +143,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const bodyHtml = renderMarkdown(rawBody);
 
   return (
-    <article className="space-y-6 py-2 max-w-4xl mx-auto">
+    <article className="space-y-6 py-2 max-w-article mx-auto">
       <JsonLd schema={schema} />
       <Breadcrumbs items={breadcrumbs} />
 
@@ -153,7 +153,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <BookOpen className="w-3.5 h-3.5" />
           <span>{post.type === 'howto' ? 'Practical Tutorial' : '2026 Buying Guide'}</span>
         </div>
-        <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-text tracking-tight leading-tight">
+        <h1 className="text-h1-sm md:text-h1 font-black text-text tracking-tight leading-tight">
           {h1Text}
         </h1>
         <div className="flex flex-wrap items-center gap-3 text-xs text-text-tertiary">

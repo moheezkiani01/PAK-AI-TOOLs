@@ -122,7 +122,7 @@ export function PriceListClient({ categoryGroups }: { categoryGroups: CategoryGr
               className="space-y-4 pt-6 border-t border-separator first:border-t-0 first:pt-0"
             >
               <div className="flex items-center justify-between">
-                <h2 className="text-xl md:text-2xl font-bold text-text">
+                <h2 className="text-h2-sm md:text-h2 font-bold text-text">
                   <Link href={`/${category.slug}/`} className="hover:text-accent transition-colors">
                     {category.name}
                   </Link>
@@ -161,7 +161,7 @@ export function PriceListClient({ categoryGroups }: { categoryGroups: CategoryGr
                           <span>·</span>
                           <span>{p.warranty}</span>
                           {p.isMerged && (
-                            <span className="text-[11px] px-2 py-0.5 rounded-full bg-accent-soft text-accent font-semibold">
+                            <span className="text-xs px-2 py-0.5 rounded-full bg-accent-soft text-accent font-semibold">
                               Brand Hub
                             </span>
                           )}

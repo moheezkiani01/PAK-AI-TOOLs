@@ -36,15 +36,15 @@ export function CategoryBrandSection({
                   <CategoryIcon name={group.icon} className="w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5" />
                 </span>
               )}
-              <h2 id={`cat-${group.slug}`} className="text-lg sm:text-2xl md:text-3xl font-bold text-text leading-tight truncate sm:whitespace-normal">
+              <h2 id={`cat-${group.slug}`} className="text-h2-sm md:text-h2 font-bold text-text leading-tight truncate sm:whitespace-normal">
                 {group.title}
               </h2>
             </div>
-            <span className="text-[11px] sm:text-xs font-semibold px-2 py-0.5 sm:px-2.5 sm:py-0.5 rounded-full bg-bg-subtle border border-separator text-text-secondary flex-shrink-0 whitespace-nowrap">
+            <span className="text-xs sm:text-xs font-semibold px-2 py-0.5 sm:px-2.5 sm:py-0.5 rounded-full bg-bg-subtle border border-separator text-text-secondary flex-shrink-0 whitespace-nowrap">
               {pluralize(planCount, 'plan')}{brandCount ? ` · ${pluralize(brandCount, 'brand')}` : ''}
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-text-secondary max-w-3xl leading-relaxed line-clamp-2 sm:line-clamp-none">
+          <p className="text-xs sm:text-sm text-text-secondary max-w-measure leading-relaxed line-clamp-2 sm:line-clamp-none">
             {group.intro}
           </p>
         </div>

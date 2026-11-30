@@ -89,14 +89,14 @@ export function Header() {
               <span className="font-bold text-lg md:text-xl tracking-tight text-text leading-tight">
                 {SITE.name}
               </span>
-              <span className="text-[10px] text-text-tertiary font-medium hidden sm:inline leading-none">
+              <span className="text-xs text-text-tertiary font-medium hidden sm:inline leading-none">
                 Fixed PKR Pricing
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation (Focused, spacious, clean) */}
-          <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-2 xl:gap-3.5 2xl:gap-5 text-xs xl:text-[13px] 2xl:text-sm font-medium text-text-secondary whitespace-nowrap flex-shrink-0">
+          <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-2 xl:gap-3.5 2xl:gap-5 text-xs xl:text-xs 2xl:text-sm font-medium text-text-secondary whitespace-nowrap flex-shrink-0">
             {/* Home Link (First item) */}
             <HomeLink className="whitespace-nowrap flex-shrink-0" />
 
@@ -125,7 +125,7 @@ export function Header() {
               {categoriesDropdownOpen && (
                 <div className="absolute left-0 top-full pt-2 w-[420px] z-50">
                   <div className="rounded-2xl border border-separator bg-bg-card shadow-card p-4 grid grid-cols-2 gap-1.5">
-                    <div className="col-span-2 pb-2 mb-1 border-b border-separator/80 flex items-center justify-between text-[11px] font-bold text-text-tertiary uppercase tracking-wider px-1">
+                    <div className="col-span-2 pb-2 mb-1 border-b border-separator/80 flex items-center justify-between text-xs font-bold text-text-tertiary uppercase tracking-wider px-1">
                       <span>Explore 15 Categories</span>
                       <Link
                         href="/categories/"
@@ -210,7 +210,7 @@ export function Header() {
             >
               <Search className="w-4 h-4 text-text-tertiary" />
               <span className="hidden xl:inline">Search plans...</span>
-              <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-bg-subtle text-[10px] text-text-tertiary border border-separator/80">
+              <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-bg-subtle text-xs text-text-tertiary border border-separator/80">
                 ⌘K
               </kbd>
             </button>
@@ -313,7 +313,7 @@ export function Header() {
                   <Search className="w-4 h-4 mr-2 text-text-tertiary" />
                   Search all plans...
                 </span>
-                <kbd className="px-1.5 py-0.5 rounded bg-bg-card border border-separator text-[10px]">
+                <kbd className="px-1.5 py-0.5 rounded bg-bg-card border border-separator text-xs">
                   Ctrl+K
                 </kbd>
               </button>
@@ -391,7 +391,7 @@ export function Header() {
                       className="px-3 py-2 rounded-lg text-xs font-medium text-text hover:bg-bg-subtle hover:text-accent transition-colors flex items-center justify-between"
                     >
                       <span>{cat.name}</span>
-                      <span className="text-[10px] text-text-tertiary">→</span>
+                      <span className="text-xs text-text-tertiary">→</span>
                     </Link>
                   ))}
                 </div>

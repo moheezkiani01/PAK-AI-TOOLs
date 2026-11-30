@@ -15,7 +15,7 @@ export function AINewsCard({ post }: AINewsCardProps) {
     <article className="p-4 sm:p-5 rounded-2xl border border-separator bg-bg-card hover:border-accent hover:shadow-card transition-all flex flex-col justify-between h-full group">
       <div>
         <div className="flex items-center space-x-2 text-xs font-semibold text-text-tertiary mb-2.5">
-          <span className="uppercase tracking-wider px-2 py-0.5 rounded bg-accent-soft text-accent font-bold text-[11px]">
+          <span className="uppercase tracking-wider px-2 py-0.5 rounded bg-accent-soft text-accent font-bold text-xs">
             News
           </span>
           <span>·</span>

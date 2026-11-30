@@ -88,10 +88,10 @@ export default function PriceListPage() {
       <Breadcrumbs items={breadcrumbs} />
 
       <section className="space-y-2">
-        <h1 className="text-3xl md:text-4xl font-black text-text">
+        <h1 className="text-h1-sm md:text-h1 font-black text-text">
           Digital Subscriptions Price List in Pakistan
         </h1>
-        <p className="text-base text-text-secondary leading-relaxed max-w-3xl">
+        <p className="text-base text-text-secondary leading-relaxed max-w-measure">
           Browse all {products.length + mergedPlans.length} plans across 15 categories. Every plan includes upfront warranty details and local Pakistani payment checkout without an international card.
         </p>
         <p className="text-xs text-text-tertiary">
@@ -123,7 +123,7 @@ export default function PriceListPage() {
           {categoryGroups.map(({ category, plans }) => (
             <section key={category.slug} id={category.slug} className="space-y-3 pt-4 border-t border-separator">
               <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-bold text-text">{category.name}</h2>
+                <h2 className="text-h2-sm md:text-h2 font-bold text-text">{category.name}</h2>
                 <span className="text-xs text-text-tertiary">{plans.length} plans</span>
               </div>
               <div className="space-y-2.5">

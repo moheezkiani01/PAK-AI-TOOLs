@@ -143,8 +143,8 @@ export default function HomePage() {
 
       <div className="space-y-8 md:space-y-10">
         {/* 1. Hero Section (Above the fold) */}
-        <section className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
-          <h1 className="text-3xl md:text-5xl font-black text-text tracking-tight leading-tight">
+        <section className="text-center max-w-article mx-auto space-y-3 sm:space-y-4">
+          <h1 className="text-h1-sm md:text-h1 font-black text-text tracking-tight leading-tight">
             {h1Text}
           </h1>
         <p className="text-base md:text-lg text-text-secondary leading-relaxed">
@@ -206,7 +206,7 @@ export default function HomePage() {
               </time>
             </span>
           </div>
-          <p className="text-text-tertiary text-[11px] sm:text-xs">
+          <p className="text-text-tertiary text-xs sm:text-xs">
             PakAITools is an independent reseller and is not affiliated with OpenAI, Google, Anthropic, xAI or other brand owners.
           </p>
         </div>
@@ -227,7 +227,7 @@ export default function HomePage() {
       <section aria-labelledby="popular-heading" className="space-y-4">
         <div className="flex items-end justify-between border-b border-separator pb-3">
           <div>
-            <h2 id="popular-heading" className="text-xl sm:text-2xl font-bold text-text">
+            <h2 id="popular-heading" className="text-h2-sm md:text-h2 font-bold text-text">
               Popular Subscriptions in Pakistan
             </h2>
             <p className="text-xs md:text-sm text-text-secondary mt-0.5">
@@ -265,7 +265,7 @@ export default function HomePage() {
         <section aria-labelledby="popular-comparisons-heading" className="space-y-4">
           <div className="flex items-end justify-between border-b border-separator pb-3">
             <div>
-              <h2 id="popular-comparisons-heading" className="text-xl sm:text-2xl font-bold text-text">
+              <h2 id="popular-comparisons-heading" className="text-h2-sm md:text-h2 font-bold text-text">
                 Popular Tool Comparisons
               </h2>
               <p className="text-xs md:text-sm text-text-secondary mt-0.5">
@@ -317,7 +317,7 @@ export default function HomePage() {
       <section aria-labelledby="blog-news-heading" className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-separator pb-3 gap-2">
           <div>
-            <h2 id="blog-news-heading" className="text-xl sm:text-2xl md:text-3xl font-bold text-text">
+            <h2 id="blog-news-heading" className="text-h2-sm md:text-h2 font-bold text-text">
               Latest Buying Guides &amp; Pricing Breakdowns
             </h2>
             <p className="text-xs md:text-sm text-text-secondary mt-0.5">
@@ -365,7 +365,7 @@ export default function HomePage() {
       {/* 6. Frequently Asked Questions */}
       <section aria-labelledby="faq-heading" className="space-y-4">
         <div className="border-b border-separator pb-3">
-          <h2 id="faq-heading" className="text-2xl font-bold text-text">
+          <h2 id="faq-heading" className="text-h2-sm md:text-h2 font-bold text-text">
             Frequently Asked Questions
           </h2>
           <p className="text-xs md:text-sm text-text-secondary mt-0.5">

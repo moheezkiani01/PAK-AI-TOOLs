@@ -218,9 +218,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <Breadcrumbs items={breadcrumbs} />
 
       {/* Main Grid: Desktop 2 Columns, Mobile 1 Column */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[1.618fr_1fr] gap-8 items-start">
         {/* Left Column: H1, Answer, Content, FAQ, Related */}
-        <div className="lg:col-span-7 xl:col-span-8 space-y-8 min-w-0">
+        <div className="space-y-8 min-w-0">
           <header className="space-y-4">
             <div className="flex items-start space-x-3.5">
               {brand?.logo && (
@@ -234,7 +234,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   />
                 </div>
               )}
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-text tracking-tight leading-tight">
+              <h1 className="text-h1-sm md:text-h1 font-black text-text tracking-tight leading-tight">
                 {product.h1}
               </h1>
             </div>
@@ -273,7 +273,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
           {/* Quick Facts Section */}
           <div className="rounded-2xl border border-separator bg-bg-card p-5 space-y-3">
-            <h2 className="text-lg md:text-xl font-bold text-text mb-3">Quick Facts</h2>
+            <h2 className="text-h2-sm md:text-h2 font-bold text-text mb-3">Quick Facts</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs md:text-sm">
               {Object.entries(product.quickFacts)
                 .filter(([field, details]) => field.trim().toLowerCase() !== 'field' && (details || '').trim().toLowerCase() !== 'details')
@@ -316,7 +316,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   />
                 )}
                 <div className="pt-2">
-                  <h2 className="text-xl md:text-2xl font-bold text-text mb-3 pt-2 border-t border-separator/40 first:border-t-0 first:pt-0">
+                  <h2 className="text-h2-sm md:text-h2 font-bold text-text mb-3 pt-2 border-t border-separator/40 first:border-t-0 first:pt-0">
                     {compSection.title}
                   </h2>
                   <ComparisonTable
@@ -458,7 +458,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
 
         {/* Right Column: Desktop Sticky Buy Card */}
-        <div className="hidden lg:block lg:col-span-5 xl:col-span-4 sticky top-20">
+        <div className="hidden lg:block sticky top-20">
           <BuyCard
             planName={product.name}
             price={product.price}

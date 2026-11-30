@@ -40,12 +40,12 @@ export default function AboutPage() {
   const aboutSchema = getAboutSchema(breadcrumbs);
 
   return (
-    <div className="max-w-4xl mx-auto py-2 space-y-8">
+    <div className="max-w-article mx-auto py-2 space-y-8">
       <JsonLd schema={aboutSchema} />
       <Breadcrumbs items={breadcrumbs} />
 
       <section className="space-y-4">
-        <h1 className="text-3xl md:text-4xl font-black text-text">
+        <h1 className="text-h1-sm md:text-h1 font-black text-text">
           {page?.h || 'About PakAITools'}
         </h1>
         <p className="text-base text-text-secondary leading-relaxed bg-bg-card p-4 rounded-xl border border-separator">
