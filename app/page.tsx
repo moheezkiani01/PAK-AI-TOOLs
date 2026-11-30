@@ -104,7 +104,7 @@ export default function HomePage() {
     {
       question: 'How fast will my subscription be delivered?',
       answer:
-        'Most ready plans are delivered via WhatsApp within 15 minutes after your payment is verified during normal operating hours. Made-to-order subscriptions are prepared fresh.',
+        'Plans are delivered via WhatsApp within 15 minutes after your payment is verified, during support hours (6 AM to 2 AM PKT). Made-to-order subscriptions are prepared fresh.',
     },
     {
       question: 'What happens if my subscription stops working?',
@@ -231,7 +231,7 @@ export default function HomePage() {
               Popular Subscriptions in Pakistan
             </h2>
             <p className="text-xs md:text-sm text-text-secondary mt-0.5">
-              Most requested AI, creative, and entertainment plans with verified warranty
+              Most requested AI, creative, and entertainment plans with warranty shown upfront
             </p>
           </div>
           <Link
@@ -321,7 +321,7 @@ export default function HomePage() {
               Latest Buying Guides &amp; Pricing Breakdowns
             </h2>
             <p className="text-xs md:text-sm text-text-secondary mt-0.5">
-              Price breakdowns, buying advice, and verified subscription tips for Pakistani digital workers
+              Price breakdowns, buying advice, and subscription tips for Pakistani digital workers
             </p>
           </div>
           <Link
@@ -369,7 +369,7 @@ export default function HomePage() {
             Frequently Asked Questions
           </h2>
           <p className="text-xs md:text-sm text-text-secondary mt-0.5">
-            Everything you need to know about purchasing verified digital subscriptions in Pakistan
+            Everything you need to know about purchasing digital subscriptions in Pakistan
           </p>
         </div>
 

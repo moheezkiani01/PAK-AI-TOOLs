@@ -52,7 +52,7 @@ export default function CategoriesPage() {
           Browse All 15 Categories
         </h1>
         <p className="text-sm md:text-base text-text-secondary max-w-2xl">
-          Explore curated categories of digital subscriptions, developer tools, and AI software. Every plan is priced in PKR with verified warranty and local payment support.
+          Explore curated categories of digital subscriptions, developer tools, and AI software. Every plan is priced in PKR with warranty and local payment support.
         </p>
       </div>
 

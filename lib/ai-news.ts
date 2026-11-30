@@ -53,7 +53,10 @@ export function getAllAINewsPosts(): AINewsPost[] {
 }
 
 export function getPublishedAINewsPosts(): AINewsPost[] {
-  return AI_NEWS_POSTS.filter((post) => !post.draft);
+  // Newest first, so the homepage and hub always show the latest story on top
+  return AI_NEWS_POSTS.filter((post) => !post.draft).sort(
+    (a, b) => new Date(b.datePublished).getTime() - new Date(a.datePublished).getTime()
+  );
 }
 
 export function getAINewsPostBySlug(slug: string, includeDrafts = false): AINewsPost | undefined {
