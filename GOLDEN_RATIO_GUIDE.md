@@ -327,6 +327,13 @@ article li,
   max-width: var(--measure);
   line-height: 1.618;
 }
+
+/* Centred sections (hero, section intros): keep the capped paragraph centred in its column */
+.text-center p,
+.text-center li,
+p.text-center {
+  margin-inline: auto;
+}
 ```
 
 ## Appendix C: `scripts/golden-codemod.mjs`

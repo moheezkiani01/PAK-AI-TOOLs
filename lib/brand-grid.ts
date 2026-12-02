@@ -64,7 +64,7 @@ export const SHORT_NAMES: Record<string, string> = {
 // Plain, factual 2-3 sentence intros for each category hub (AEO/GEO)
 export const CATEGORY_FACTUAL_INTROS: Record<string, string> = {
   'ai-chatbots':
-    'Buy ChatGPT, Google Gemini, Grok, Kimi AI, and Claude subscriptions in Pakistan paid directly in PKR. Choose between verified private email activations and budget shared accounts with full replacement warranty and 15-minute WhatsApp delivery.',
+    'Buy ChatGPT, Google Gemini, Grok, Kimi AI, and Claude subscriptions in Pakistan paid directly in PKR. Choose between private email activations and budget shared accounts with full replacement warranty and 15-minute WhatsApp delivery.',
   'design-creative':
     'Access industry-standard creative tools including Adobe Creative Cloud All Apps, Canva Pro, Figma, Autodesk, and Meitu in Pakistan. Subscriptions are billed in fixed Pakistani Rupees (PKR) with zero credit card markups or foreign transaction taxes.',
   'video-editing':
@@ -82,13 +82,13 @@ export const CATEGORY_FACTUAL_INTROS: Record<string, string> = {
   'education':
     'Upgrade your skills with Duolingo Super, Coursera Premium, Udemy Personal Plan, Skillshare, and Studocu in Pakistan. Pay in local PKR to access certified courses, language practice, and academic study resources.',
   'productivity-software':
-    'Boost your daily workflow with Microsoft 365, Notion, Gamma App, LinkedIn Premium, and Zoom in Pakistan. Verified licenses and team invitations billed in PKR without recurring foreign card charges.',
+    'Boost your daily workflow with Microsoft 365, Notion, Gamma App, LinkedIn Premium, and Zoom in Pakistan. Licenses and team invitations billed in PKR without recurring foreign card charges.',
   'developer-tools':
     'Accelerate your programming workflow with JetBrains All Products Pack and Replit subscriptions in Pakistan. Easy local PKR payment with quick email activation for software engineers and computer science students.',
   'cloud-storage':
     'Expand your secure digital storage with Apple iCloud+ packages in Pakistan. Store photos, device backups, and documents with instant PKR activation and no recurring US dollar card requirements.',
   'antivirus':
-    'Safeguard your Windows PC with Kaspersky Plus and Kaspersky Premium 1-year licenses in Pakistan. Verified protection keys and own-account upgrades priced in PKR with full duration replacement warranty.',
+    'Safeguard your Windows PC with Kaspersky Plus and Kaspersky Premium 1-year licenses in Pakistan. Protection keys and own-account upgrades priced in PKR with full duration replacement warranty.',
   'antidetect-proxies':
     'Manage multi-account operations, affiliate marketing, and web scraping with GPM Login and ProxyScrape in Pakistan. Reliable proxy bandwidth and anti-detect browser licenses priced in local currency.',
   'esim':
@@ -188,7 +188,7 @@ export function getBrandGridData(): CategoryGroup[] {
     const intro =
       CATEGORY_FACTUAL_INTROS[cat.slug] ||
       (hubsData.categories as any[]).find((hc) => hc.slug === cat.slug)?.answer ||
-      `Browse verified ${cat.name} subscriptions in Pakistan priced in PKR.`;
+      `Browse ${cat.name} subscriptions in Pakistan priced in PKR.`;
 
     result.push({
       slug: cat.slug,

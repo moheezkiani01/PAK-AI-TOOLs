@@ -264,7 +264,7 @@ for (const cat of categories) {
   }
 
   const guideMd = `## Comprehensive ${cat.name} Price Table in Pakistan (2026)
-Choosing the right subscription in ${cat.name} depends on your project timeline, device requirements, and monthly software budget. Below is the verified PKR price comparison of current plans available on PakAITools:
+Choosing the right subscription in ${cat.name} depends on your project timeline, device requirements, and monthly software budget. Below is the PKR price comparison of current plans available on PakAITools:
 
 ${priceTableMd}
 

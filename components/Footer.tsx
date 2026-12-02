@@ -107,7 +107,7 @@ export function Footer() {
               About Store
             </h3>
             <p className="text-xs text-text-tertiary leading-relaxed mb-3">
-              {SITE.name} is Pakistan&apos;s digital tools reseller. Pay locally in PKR with {SITE.paymentMethodsText}. Delivery within 15 minutes after payment verification during business hours.
+              {SITE.name} is Pakistan&apos;s digital tools reseller. Pay locally in PKR with {SITE.paymentMethodsText}. Delivery within 15 minutes after payment verification, during support hours (6 AM to 2 AM PKT).
             </p>
             <p className="text-xs text-text-secondary">
               WhatsApp:{' '}

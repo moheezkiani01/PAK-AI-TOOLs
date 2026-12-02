@@ -32,9 +32,9 @@ import { JsonLd } from '@/components/JsonLd';
 import { getFaqSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
-  title: 'AI Tools & Digital Subscriptions in Pakistan | PakAITools',
+  title: 'Cheap AI Tools & Subscriptions in Pakistan | PakAITools',
   description:
-    'Buy AI tools, VPNs, design apps and streaming plans in Pakistan at fixed PKR prices. Pay via JazzCash, EasyPaisa or SadaPay. Fast delivery.',
+    'Buy cheap AI tools in Pakistan: ChatGPT, Claude, Canva Pro, Gemini, CapCut & Netflix at fixed PKR prices. Pay via JazzCash, EasyPaisa or SadaPay.',
   alternates: {
     canonical: 'https://pakaitools.store/',
     languages: {
@@ -44,16 +44,16 @@ export const metadata: Metadata = {
   },
   openGraph: {
     ...baseOg,
-    title: 'AI Tools & Digital Subscriptions in Pakistan | PakAITools',
+    title: 'Cheap AI Tools & Subscriptions in Pakistan | PakAITools',
     description:
-      'Buy AI tools, VPNs, design apps and streaming plans in Pakistan at fixed PKR prices. Pay via JazzCash, EasyPaisa or SadaPay. Fast delivery.',
+      'Buy cheap AI tools in Pakistan: ChatGPT, Claude, Canva Pro, Gemini, CapCut & Netflix at fixed PKR prices. Pay via JazzCash, EasyPaisa or SadaPay.',
     url: 'https://pakaitools.store/',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI Tools & Digital Subscriptions in Pakistan | PakAITools',
+    title: 'Cheap AI Tools & Subscriptions in Pakistan | PakAITools',
     description:
-      'Buy AI tools, VPNs, design apps and streaming plans in Pakistan at fixed PKR prices. Pay via JazzCash, EasyPaisa or SadaPay. Fast delivery.',
+      'Buy cheap AI tools in Pakistan: ChatGPT, Claude, Canva Pro, Gemini, CapCut & Netflix at fixed PKR prices. Pay via JazzCash, EasyPaisa or SadaPay.',
     images: ['https://pakaitools.store/og-default.png'],
   },
 };
@@ -66,7 +66,7 @@ export default function HomePage() {
   const h1Text = sitePages?.home?.h || 'AI Tools & Digital Subscriptions in Pakistan, Priced in PKR';
   const answerText =
     sitePages?.home?.a ||
-    `PakAITools is an independent Pakistani store for AI tools, design software, VPNs, streaming and learning subscriptions. Every plan is priced in PKR, shows its warranty before you buy, and can be paid with ${SITE.paymentMethodsText}. Orders are delivered via WhatsApp within 15 minutes after payment verification during business hours.`;
+    'PakAITools sells AI tools and digital subscriptions in Pakistan at fixed PKR prices. Choose from ChatGPT, Claude, Canva Pro, Gemini, CapCut, Netflix, VPNs and more across 15 categories. Pay locally with JazzCash, EasyPaisa or SadaPay, with no international card needed. Every plan shows its duration, account type and warranty before you order, and support is available on WhatsApp (6 AM to 2 AM PKT).';
 
   // Select popular plans
   const popularSlugs = [
@@ -104,7 +104,7 @@ export default function HomePage() {
     {
       question: 'How fast will my subscription be delivered?',
       answer:
-        'Most ready plans are delivered via WhatsApp within 15 minutes after your payment is verified during normal operating hours. Made-to-order subscriptions are prepared fresh.',
+        'Plans are delivered via WhatsApp within 15 minutes after your payment is verified, during support hours (6 AM to 2 AM PKT). Made-to-order subscriptions are prepared fresh.',
     },
     {
       question: 'What happens if my subscription stops working?',
@@ -231,7 +231,7 @@ export default function HomePage() {
               Popular Subscriptions in Pakistan
             </h2>
             <p className="text-xs md:text-sm text-text-secondary mt-0.5">
-              Most requested AI, creative, and entertainment plans with verified warranty
+              Most requested AI, creative, and entertainment plans with warranty shown upfront
             </p>
           </div>
           <Link
@@ -321,7 +321,7 @@ export default function HomePage() {
               Latest Buying Guides &amp; Pricing Breakdowns
             </h2>
             <p className="text-xs md:text-sm text-text-secondary mt-0.5">
-              Price breakdowns, buying advice, and verified subscription tips for Pakistani digital workers
+              Price breakdowns, buying advice, and subscription tips for Pakistani digital workers
             </p>
           </div>
           <Link
@@ -362,6 +362,49 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* How Ordering Works */}
+      <section aria-labelledby="how-it-works-heading" className="space-y-4">
+        <div className="border-b border-separator pb-3">
+          <h2 id="how-it-works-heading" className="text-h2-sm md:text-h2 font-bold text-text">
+            How Ordering Works in Pakistan
+          </h2>
+          <p className="text-xs md:text-sm text-text-secondary mt-0.5">
+            Pay locally in fixed PKR with {SITE.paymentMethodsText} — no international card needed
+          </p>
+        </div>
+
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <li className="p-4 rounded-2xl border border-separator bg-bg-card space-y-1.5">
+            <span className="text-xs font-bold text-accent uppercase tracking-wider">Step 1</span>
+            <h3 className="font-bold text-sm md:text-base text-text">Choose Your Plan</h3>
+            <p className="text-xs text-text-secondary leading-relaxed">
+              Pick a tool and compare duration, account type, and upfront warranty in PKR.
+            </p>
+          </li>
+          <li className="p-4 rounded-2xl border border-separator bg-bg-card space-y-1.5">
+            <span className="text-xs font-bold text-accent uppercase tracking-wider">Step 2</span>
+            <h3 className="font-bold text-sm md:text-base text-text">Pay Locally in PKR</h3>
+            <p className="text-xs text-text-secondary leading-relaxed">
+              Transfer via JazzCash, EasyPaisa, SadaPay, NayaPay, Raast, or UBL bank transfer.
+            </p>
+          </li>
+          <li className="p-4 rounded-2xl border border-separator bg-bg-card space-y-1.5">
+            <span className="text-xs font-bold text-accent uppercase tracking-wider">Step 3</span>
+            <h3 className="font-bold text-sm md:text-base text-text">Send Proof on WhatsApp</h3>
+            <p className="text-xs text-text-secondary leading-relaxed">
+              Share your payment screenshot and plan name with WhatsApp support ({SITE.whatsappDisplay}).
+            </p>
+          </li>
+          <li className="p-4 rounded-2xl border border-separator bg-bg-card space-y-1.5">
+            <span className="text-xs font-bold text-accent uppercase tracking-wider">Step 4</span>
+            <h3 className="font-bold text-sm md:text-base text-text">Receive Access</h3>
+            <p className="text-xs text-text-secondary leading-relaxed">
+              Orders are delivered within 15 minutes after payment verification (6 AM to 2 AM PKT).
+            </p>
+          </li>
+        </ol>
+      </section>
+
       {/* 6. Frequently Asked Questions */}
       <section aria-labelledby="faq-heading" className="space-y-4">
         <div className="border-b border-separator pb-3">
@@ -369,7 +412,7 @@ export default function HomePage() {
             Frequently Asked Questions
           </h2>
           <p className="text-xs md:text-sm text-text-secondary mt-0.5">
-            Everything you need to know about purchasing verified digital subscriptions in Pakistan
+            Everything you need to know about purchasing digital subscriptions in Pakistan
           </p>
         </div>
 

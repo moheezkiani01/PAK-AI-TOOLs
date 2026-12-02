@@ -354,7 +354,7 @@ export function getAINewsHubSchema(
         ? 'AI News for Pakistan | PakAITools'
         : `AI News for Pakistan - Page ${pageNumber} | PakAITools`,
     description:
-      'Verified AI news, price shifts, and local impact for Pakistani freelancers, businesses, and developers.',
+      'AI news, price shifts, and local impact for Pakistani freelancers, businesses, and developers.',
     isPartOf: {
       '@id': `${SITE_URL}/#website`,
     },
