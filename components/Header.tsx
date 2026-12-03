@@ -77,16 +77,16 @@ export function Header() {
       <header className="sticky top-0 z-40 bg-bg/95 backdrop-blur-md border-b border-separator shadow-xs transition-colors">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand Logo & Name */}
-          <Link href="/" className="flex items-center space-x-2.5 min-h-[44px] flex-shrink-0 group">
+          <Link href="/" className="flex items-center space-x-2 sm:space-x-2.5 min-w-0 min-h-[44px] group">
             <img
               src="/logo-96.webp"
               alt="PakAITools Logo"
               width={34}
               height={34}
-              className="w-8.5 h-8.5 rounded-lg object-contain transition-transform group-hover:scale-105"
+              className="w-8.5 h-8.5 rounded-lg object-contain transition-transform group-hover:scale-105 flex-shrink-0"
             />
-            <div className="flex flex-col">
-              <span className="font-bold text-lg md:text-xl tracking-tight text-text leading-tight">
+            <div className="flex flex-col min-w-0">
+              <span className="font-bold text-lg md:text-xl tracking-tight text-text leading-tight truncate">
                 {SITE.name}
               </span>
               <span className="text-xs text-text-tertiary font-medium hidden sm:inline leading-none">
@@ -200,7 +200,7 @@ export function Header() {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center space-x-1.5 sm:space-x-2 flex-shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
             {/* Search Button */}
             <button
               type="button"

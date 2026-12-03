@@ -84,13 +84,15 @@ export function PlanRow({
   }
 
   return (
-    <Link
-      href={`/product/${slug}/`}
-      className="group flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl border border-separator bg-bg-card hover:border-accent hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-all gap-3"
-    >
+    <div className="group relative flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl border border-separator bg-bg-card hover:border-accent hover:shadow-card focus-within:ring-2 focus-within:ring-accent transition-all gap-3">
       <div className="min-w-0 flex-1">
-        <h3 className="font-semibold text-text text-sm md:text-base group-hover:text-accent transition-colors truncate">
-          {name}
+        <h3 className="font-semibold text-text text-sm md:text-base group-hover:text-accent transition-colors line-clamp-2">
+          <Link
+            href={`/product/${slug}/`}
+            className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+          >
+            {name}
+          </Link>
         </h3>
         <div className="flex flex-wrap items-center gap-2 mt-1 text-xs text-text-secondary">
           <span className="px-2 py-0.5 rounded bg-bg-subtle border border-separator font-medium">
@@ -116,7 +118,7 @@ export function PlanRow({
           </span>
         </div>
       </div>
-    </Link>
+    </div>
   );
 }
 

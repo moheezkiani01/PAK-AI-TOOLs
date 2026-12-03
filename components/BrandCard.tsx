@@ -123,7 +123,7 @@ export function BrandCard({ brand, minPrice, priority = false }: BrandCardProps)
         {logoSrc ? (
           <Image
             src={logoSrc}
-            alt={logoAlt}
+            alt=""
             width={44}
             height={44}
             loading={priority ? undefined : 'lazy'}

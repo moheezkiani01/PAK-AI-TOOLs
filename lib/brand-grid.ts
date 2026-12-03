@@ -225,3 +225,76 @@ export function getBrandGridJsonLd(groups: CategoryGroup[]) {
     };
   });
 }
+
+// Most searched brands, shown as quick links under the homepage hero.
+export const FEATURED_BRAND_SLUGS: string[] = [
+  'chatgpt',
+  'claude',
+  'gemini',
+  'canva',
+  'capcut',
+  'netflix',
+  'spotify',
+  'expressvpn',
+  'nordvpn',
+  'adobe-creative-cloud',
+  'elevenlabs',
+  'kling-ai',
+];
+
+/**
+ * Picks featured brand cards (in the given order) out of the grid data.
+ * Missing slugs are skipped silently so a renamed brand never breaks the build.
+ */
+export function getFeaturedBrands(
+  groups: CategoryGroup[],
+  slugs: string[] = FEATURED_BRAND_SLUGS
+): BrandCardData[] {
+  const all = groups.flatMap((g) => g.brands);
+  return slugs
+    .map((slug) => all.find((b) => b.slug === slug))
+    .filter((b): b is BrandCardData => Boolean(b));
+}
+
+/**
+ * One ItemList for the 15 category hubs (replaces 15 separate brand ItemLists on the homepage).
+ */
+export function getCategoryListJsonLd(groups: CategoryGroup[]) {
+  return {
+    '@type': 'ItemList',
+    '@id': `${SITE_URL}/#itemlist-categories`,
+    name: 'Digital subscription categories in Pakistan',
+    numberOfItems: groups.length,
+    itemListElement: groups.map((g, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: g.title,
+      url: `${SITE_URL}${g.href}`,
+    })),
+  };
+}
+
+/** How many brands the homepage marquee shows (one loop = this many x ~4.5 s). */
+export const MARQUEE_MAX_BRANDS = 20;
+
+/**
+ * Brands for the homepage marquee: the most searched brands first
+ * (FEATURED_BRAND_SLUGS order), then the biggest remaining brands by plan count,
+ * up to `max`. Pass a bigger `max` to show more brands in the line.
+ */
+export function getMarqueeBrands(
+  groups: CategoryGroup[],
+  max: number = MARQUEE_MAX_BRANDS
+): BrandCardData[] {
+  const featured = getFeaturedBrands(groups);
+  const seen = new Set(featured.map((b) => b.slug));
+  const rest = groups
+    .flatMap((g) => g.brands)
+    .filter((b) => {
+      if (seen.has(b.slug)) return false;
+      seen.add(b.slug);
+      return true;
+    })
+    .sort((a, b) => (b.planCount || 0) - (a.planCount || 0) || a.name.localeCompare(b.name));
+  return [...featured, ...rest].slice(0, max);
+}
