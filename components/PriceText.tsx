@@ -15,7 +15,12 @@ export function PriceText({ pkr, className = '', showApprox = true }: PriceTextP
   const { currency } = useCurrency();
 
   if (pkr === null) {
-    return <span className={`font-semibold ${className}`}>Live quote</span>;
+    return (
+      <span className={`inline-flex flex-col ${className}`}>
+        <span className="font-bold text-text">Live quote</span>
+        {showApprox && <span className="text-xs text-text-tertiary">PKR quote on WhatsApp</span>}
+      </span>
+    );
   }
 
   const pkrFormatted = formatPkr(pkr);

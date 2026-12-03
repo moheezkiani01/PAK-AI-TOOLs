@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { MessageCircle, ArrowRight } from 'lucide-react';
+import { MessageCircle, ArrowRight, ShieldCheck } from 'lucide-react';
 import { PriceText } from './PriceText';
 import { buildWhatsAppLink, getProductWhatsAppMessage } from '@/lib/whatsapp';
 import { useCurrency } from './CurrencyContext';
@@ -17,13 +17,26 @@ interface PlanRowProps {
   isMerged?: boolean;
   redirectTo?: string;
   parentHubUrl?: string;
+  layout?: 'row' | 'card';
+}
+
+function conciseDuration(raw: string): string {
+  return (raw || '')
+    .replace(/\s*\([^)]*warranty[^)]*\)/gi, '')
+    .replace(/\s*\(cycle-based monthly slot\)/gi, '')
+    .trim();
+}
+
+function conciseWarranty(raw: string): string {
+  const beforeColon = (raw || '').split(':')[0].trim();
+  return beforeColon.replace(/\s*\([^)]*\)/g, '').trim() || beforeColon;
 }
 
 /**
- * PlanRow component for plan listings.
- * - Single anchor around card for indexable products (no duplicate links).
- * - Semantic <h3> to maintain strict heading hierarchy under <h2> sections.
- * - Merged unlisted plans link directly to WhatsApp order checkout.
+ * PlanRow component for plan listings and homepage cards.
+ * - `layout="row"` (default): full-width horizontal row for brand/price-list pages.
+ * - `layout="card"`: equal-height grid card with full-width title and pinned bottom price/CTA bar.
+ * - Stretched <Link> covers the card while keeping anchor text strictly to the plan name.
  */
 export function PlanRow({
   id,
@@ -35,6 +48,7 @@ export function PlanRow({
   isMerged = false,
   redirectTo,
   parentHubUrl,
+  layout = 'row',
 }: PlanRowProps) {
   const { currency } = useCurrency();
   const targetUrl = redirectTo || parentHubUrl || '/';
@@ -53,12 +67,14 @@ export function PlanRow({
           <h3 className="font-semibold text-text text-sm md:text-base truncate">
             {name}
           </h3>
-          <div className="flex flex-wrap items-center gap-2 mt-1 text-xs text-text-secondary">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1.5 text-xs text-text-secondary">
             <span className="px-2 py-0.5 rounded bg-bg-subtle border border-separator font-medium">
               {duration}
             </span>
-            <span className="text-text-tertiary">·</span>
-            <span>{warranty}</span>
+            <span className="inline-flex items-center gap-1 text-text-tertiary">
+              <ShieldCheck className="w-3.5 h-3.5 text-accent flex-shrink-0" aria-hidden="true" />
+              <span>{warranty}</span>
+            </span>
           </div>
         </div>
 
@@ -83,6 +99,52 @@ export function PlanRow({
     );
   }
 
+  if (layout === 'card') {
+    const shortDur = conciseDuration(duration);
+    const shortWar = conciseWarranty(warranty);
+
+    return (
+      <div className="group relative h-full flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-separator bg-bg-card hover:border-accent hover:shadow-card focus-within:ring-2 focus-within:ring-accent transition-all gap-3">
+        <div className="min-w-0 space-y-2.5">
+          <h3 className="font-bold text-text text-sm md:text-base group-hover:text-accent transition-colors leading-snug line-clamp-2 min-h-[2.75rem]">
+            <Link
+              href={`/product/${slug}/`}
+              className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+            >
+              {name}
+            </Link>
+          </h3>
+
+          <div className="space-y-1.5 text-xs">
+            <div>
+              <span className="inline-block px-2.5 py-0.5 rounded-md bg-bg-subtle border border-separator font-medium text-text-secondary max-w-full truncate">
+                {shortDur}
+              </span>
+            </div>
+            <p
+              className="flex items-center gap-1.5 text-text-tertiary min-w-0"
+              title={warranty}
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-accent flex-shrink-0" aria-hidden="true" />
+              <span className="truncate">{shortWar}</span>
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-auto pt-3 border-t border-separator/60 flex items-center justify-between gap-3">
+          <PriceText pkr={price} className="text-sm md:text-base leading-tight" />
+          <span
+            className="inline-flex items-center bg-bg-subtle text-text group-hover:bg-accent group-hover:text-accent-on border border-separator px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors min-h-[36px] flex-shrink-0"
+            aria-hidden="true"
+          >
+            View plan
+            <ArrowRight className="w-3.5 h-3.5 ml-1" />
+          </span>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="group relative flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl border border-separator bg-bg-card hover:border-accent hover:shadow-card focus-within:ring-2 focus-within:ring-accent transition-all gap-3">
       <div className="min-w-0 flex-1">
@@ -94,12 +156,14 @@ export function PlanRow({
             {name}
           </Link>
         </h3>
-        <div className="flex flex-wrap items-center gap-2 mt-1 text-xs text-text-secondary">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1.5 text-xs text-text-secondary">
           <span className="px-2 py-0.5 rounded bg-bg-subtle border border-separator font-medium">
             {duration}
           </span>
-          <span className="text-text-tertiary">·</span>
-          <span>{warranty}</span>
+          <span className="inline-flex items-center gap-1 text-text-tertiary">
+            <ShieldCheck className="w-3.5 h-3.5 text-accent flex-shrink-0" aria-hidden="true" />
+            <span>{warranty}</span>
+          </span>
         </div>
       </div>
 

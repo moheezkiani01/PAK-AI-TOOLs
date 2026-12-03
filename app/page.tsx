@@ -257,10 +257,10 @@ export default function HomePage() {
             href="/price-list/"
             hrefLabel="Full price list"
           />
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {popularPlans.map((p, i) => (
-              // Plans 5-6 only show on large screens (3 rows x 2); phones see the top 4.
-              <div key={p.slug} className={i >= 4 ? 'hidden lg:block' : undefined}>
+              // Plans 5-6 only show on large screens (2 rows x 3); phones/tablets see 4 balanced cards.
+              <div key={p.slug} className={i >= 4 ? 'hidden lg:block h-full' : 'h-full'}>
                 <PlanRow
                   id={p.id}
                   name={p.name}
@@ -268,6 +268,7 @@ export default function HomePage() {
                   price={p.price}
                   duration={p.duration}
                   warranty={p.warranty}
+                  layout="card"
                 />
               </div>
             ))}
