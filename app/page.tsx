@@ -96,9 +96,13 @@ function SectionHeader({
       {href && hrefLabel && (
         <Link
           href={href}
-          className="text-xs md:text-sm font-semibold text-accent hover:underline inline-flex items-center flex-shrink-0"
+          className="group inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-accent/25 bg-accent-soft/70 hover:bg-accent text-accent hover:text-accent-on text-xs md:text-sm font-semibold shadow-subtle transition-all min-h-[40px] flex-shrink-0"
         >
-          {hrefLabel} <ArrowRight className="w-3.5 h-3.5 ml-1" />
+          <span>{hrefLabel}</span>
+          <ArrowRight
+            className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
         </Link>
       )}
     </div>

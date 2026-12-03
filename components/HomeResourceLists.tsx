@@ -24,11 +24,19 @@ function Column({
   if (items.length === 0) return null;
   return (
     <div className="rounded-2xl border border-separator bg-bg-card p-4 sm:p-5 flex flex-col">
-      <h3 className="flex items-center gap-2 font-bold text-sm md:text-base text-text mb-3">
-        <span className="text-accent" aria-hidden="true">
-          {icon}
-        </span>
-        {heading}
+      <h3 className="mb-3 pb-3 border-b border-separator/60">
+        <Link
+          href={viewAllHref}
+          className="group inline-flex items-center gap-2.5 font-bold text-sm md:text-base text-text hover:text-accent transition-colors focus-visible:outline-none focus-visible:underline"
+        >
+          <span
+            className="w-8 h-8 rounded-xl bg-accent-soft text-accent group-hover:bg-accent group-hover:text-accent-on flex items-center justify-center flex-shrink-0 transition-colors"
+            aria-hidden="true"
+          >
+            {icon}
+          </span>
+          <span>{heading}</span>
+        </Link>
       </h3>
       <ul className="space-y-3 list-none p-0 m-0 flex-1">
         {items.map((item) => (
@@ -43,12 +51,18 @@ function Column({
           </li>
         ))}
       </ul>
-      <Link
-        href={viewAllHref}
-        className="mt-4 pt-3 border-t border-separator/60 text-xs md:text-sm font-semibold text-accent hover:underline inline-flex items-center"
-      >
-        {viewAllLabel} <ArrowRight className="w-3.5 h-3.5 ml-1" />
-      </Link>
+      <div className="mt-4 pt-3 border-t border-separator/60">
+        <Link
+          href={viewAllHref}
+          className="group inline-flex items-center justify-between w-full px-3.5 py-2 rounded-xl border border-accent/25 bg-accent-soft/70 hover:bg-accent text-accent hover:text-accent-on text-xs md:text-sm font-semibold shadow-subtle transition-all min-h-[40px]"
+        >
+          <span>{viewAllLabel}</span>
+          <ArrowRight
+            className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
+        </Link>
+      </div>
     </div>
   );
 }
