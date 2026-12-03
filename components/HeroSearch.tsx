@@ -104,7 +104,7 @@ export function HeroSearch() {
   };
 
   return (
-    <div ref={containerRef} className="w-full max-w-lg mx-auto relative mt-3 z-40 text-left">
+    <div ref={containerRef} className="w-full max-w-lg mx-auto relative mt-3 z-20 text-left">
       <form
         action="/price-list/"
         method="GET"
