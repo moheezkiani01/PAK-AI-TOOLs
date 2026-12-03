@@ -181,3 +181,53 @@ article li,
 p.text-center {
   margin-inline: auto;
 }
+
+/* ---------- Homepage brand marquee (pure CSS) ---------- */
+.brand-marquee {
+  overflow: hidden;
+  padding: 4px 0;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%);
+}
+.brand-marquee__track {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  animation: brand-marquee var(--marquee-duration, 120s) linear infinite;
+  will-change: transform;
+}
+.brand-marquee:hover .brand-marquee__track,
+.brand-marquee:focus-within .brand-marquee__track {
+  animation-play-state: paused;
+}
+/* Shift by exactly one set of cards (half the track) plus half a gap, so the loop is seamless. */
+@keyframes brand-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 6px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .brand-marquee__track { animation: none; }
+  .brand-marquee__item[aria-hidden='true'] { display: none; }
+}
+
+@layer components {
+  .bm-card {
+    @apply relative flex items-center gap-3 w-[236px] sm:w-[264px] p-3 rounded-2xl border border-separator bg-bg-card transition-all;
+  }
+  .bm-card:hover { @apply border-accent shadow-card; }
+  .bm-card:focus-within { @apply ring-2 ring-accent; }
+  .bm-logo {
+    @apply w-[52px] h-[52px] sm:w-14 sm:h-14 rounded-2xl border border-separator bg-white flex items-center justify-center p-2 flex-shrink-0 overflow-hidden;
+  }
+  .bm-logo img { @apply object-contain max-w-[36px] max-h-[36px] sm:max-w-[40px] sm:max-h-[40px] w-auto h-auto; }
+  .bm-name { @apply font-bold text-sm text-text truncate leading-tight transition-colors; }
+  .bm-card:hover .bm-name { @apply text-accent; }
+  .bm-name a { @apply focus-visible:outline-none; }
+  .bm-name a::after { content: ''; position: absolute; inset: 0; }
+  .bm-sub { @apply text-xs text-text-tertiary truncate mt-1; }
+}

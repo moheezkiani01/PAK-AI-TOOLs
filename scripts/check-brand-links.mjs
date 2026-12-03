@@ -50,15 +50,17 @@ for (const smFile of sitemapFiles) {
 }
 ok(`Loaded ${sitemapUrls.size} unique canonical URLs across ${sitemapFiles.length} sitemaps`);
 
-// 2. Extract brand cards and category sections from homepage HTML
-// Matches sections with id="cat-*"
-const sectionRegex = /<section aria-labelledby="cat-([^"]+)"[^>]*>([\s\S]*?)<\/section>/g;
+// 2. Extract the link sections of the slim homepage:
+//    home-brands (quick brand links), home-popular (best-seller plans), home-categories (15 category tiles)
+const sectionRegex = /<section aria-labelledby="(home-brands|home-popular|home-categories)"[^>]*>([\s\S]*?)<\/section>/g;
 const sections = [...homeHtml.matchAll(sectionRegex)];
 
 if (sections.length === 0) {
-  error('No category brand sections (<section aria-labelledby="cat-*">) found in out/index.html');
+  error('No homepage link sections (home-brands / home-popular / home-categories) found in out/index.html');
+} else if (sections.length < 3) {
+  error(`Expected 3 homepage link sections, found ${sections.length}`);
 } else {
-  ok(`Found ${sections.length} category brand sections in homepage HTML`);
+  ok(`Found ${sections.length} homepage link sections (brands, popular plans, categories)`);
 }
 
 let checkedCards = 0;
@@ -87,7 +89,10 @@ for (const section of sections) {
     }
 
     // Identify if it's a "View all" link or a BrandCard link
-    const isViewAll = href === `/${catSlug}/` || linkInner.includes('View all');
+    const isViewAll =
+      href === '/price-list/' ||
+      href === '/categories/' ||
+      /View all|All categories|Full price list/.test(linkInner);
     if (isViewAll) {
       checkedViewAlls++;
     } else {
@@ -136,8 +141,8 @@ for (const section of sections) {
   }
 }
 
-ok(`Verified ${checkedCards} brand cards across all categories`);
-ok(`Verified ${checkedViewAlls} "View all" category links`);
+ok(`Verified ${checkedCards} homepage brand / plan / category links`);
+ok(`Verified ${checkedViewAlls} "view all" links`);
 
 // 3. Verify ItemList JSON-LD on homepage
 const jsonLdScripts = [...homeHtml.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
