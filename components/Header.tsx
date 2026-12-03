@@ -71,11 +71,15 @@ export function Header() {
   }, []);
 
   const headerWaUrl = buildWhatsAppLink(getGeneralWhatsAppMessage());
+  const navLinkClass = (active: boolean) =>
+    `inline-flex items-center gap-1.5 xl:gap-2 px-1.5 xl:px-2.5 2xl:px-3 py-1.5 rounded-xl transition-colors whitespace-nowrap flex-shrink-0 hover:bg-bg-subtle hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+      active ? 'bg-accent-soft/60 text-accent font-semibold' : ''
+    }`;
 
   return (
     <>
       <header className="sticky top-0 z-40 bg-bg/95 backdrop-blur-md border-b border-separator shadow-xs transition-colors">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-5 xl:px-8 h-16 flex items-center justify-between gap-2 xl:gap-4">
           {/* Brand Logo & Name */}
           <Link href="/" className="flex items-center space-x-2 sm:space-x-2.5 min-w-0 min-h-[44px] group">
             <img
@@ -96,9 +100,12 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation (Focused, spacious, clean) */}
-          <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-2 xl:gap-3.5 2xl:gap-5 text-xs xl:text-xs 2xl:text-sm font-medium text-text-secondary whitespace-nowrap flex-shrink-0">
+          <nav
+            aria-label="Main Navigation"
+            className="hidden lg:flex flex-1 min-w-0 items-center justify-center lg:gap-0.5 xl:gap-1.5 2xl:gap-2.5 text-xs 2xl:text-sm font-medium text-text-secondary whitespace-nowrap"
+          >
             {/* Home Link (First item) */}
-            <HomeLink className="whitespace-nowrap flex-shrink-0" />
+            <HomeLink />
 
             {/* Categories Mega Dropdown */}
             <div
@@ -109,9 +116,7 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => setCategoriesDropdownOpen(!categoriesDropdownOpen)}
-                className={`flex items-center space-x-1.5 py-2 hover:text-accent transition-colors focus:outline-none whitespace-nowrap ${
-                  categoriesDropdownOpen ? 'text-accent' : ''
-                }`}
+                className={navLinkClass(categoriesDropdownOpen)}
                 aria-expanded={categoriesDropdownOpen}
               >
                 <span>Categories</span>
@@ -150,9 +155,7 @@ export function Header() {
 
             <Link
               href="/price-list/"
-              className={`hover:text-accent transition-colors py-2 flex items-center space-x-1 whitespace-nowrap flex-shrink-0 ${
-                pathname === '/price-list/' ? 'text-accent font-semibold' : ''
-              }`}
+              className={navLinkClass(pathname === '/price-list/')}
             >
               <Tag className="w-3.5 h-3.5 text-accent flex-shrink-0 shrink-0" />
               <span className="whitespace-nowrap">Price&nbsp;List</span>
@@ -160,9 +163,7 @@ export function Header() {
 
             <Link
               href="/compare/"
-              className={`hover:text-accent transition-colors py-2 flex items-center space-x-1 whitespace-nowrap flex-shrink-0 ${
-                pathname.startsWith('/compare') ? 'text-accent font-semibold' : ''
-              }`}
+              className={navLinkClass(pathname.startsWith('/compare'))}
             >
               <Scale className="w-3.5 h-3.5 flex-shrink-0 shrink-0" />
               <span>Compare</span>
@@ -170,19 +171,17 @@ export function Header() {
 
             <Link
               href="/blog/"
-              className={`hover:text-accent transition-colors py-2 flex items-center space-x-1 whitespace-nowrap flex-shrink-0 ${
-                pathname.startsWith('/blog') ? 'text-accent font-semibold' : ''
-              }`}
+              className={navLinkClass(pathname.startsWith('/blog'))}
             >
               <BookOpen className="w-3.5 h-3.5 flex-shrink-0 shrink-0" />
-              <span className="whitespace-nowrap">Blog&nbsp;&amp;&nbsp;Guides</span>
+              <span className="whitespace-nowrap">
+                Blog<span className="hidden xl:inline">&nbsp;&amp;&nbsp;Guides</span>
+              </span>
             </Link>
 
             <Link
               href="/payment-methods/"
-              className={`hover:text-accent transition-colors py-2 flex items-center space-x-1 whitespace-nowrap flex-shrink-0 ${
-                pathname === '/payment-methods/' ? 'text-accent font-semibold' : ''
-              }`}
+              className={navLinkClass(pathname === '/payment-methods/')}
             >
               <CreditCard className="w-3.5 h-3.5 flex-shrink-0 shrink-0" />
               <span className="whitespace-nowrap">Payment</span>
@@ -190,9 +189,7 @@ export function Header() {
 
             <Link
               href="/faqs/"
-              className={`hover:text-accent transition-colors py-2 flex items-center space-x-1 whitespace-nowrap flex-shrink-0 ${
-                pathname === '/faqs/' ? 'text-accent font-semibold' : ''
-              }`}
+              className={navLinkClass(pathname === '/faqs/')}
             >
               <HelpCircle className="w-3.5 h-3.5 flex-shrink-0 shrink-0" />
               <span className="whitespace-nowrap">FAQs</span>
@@ -205,12 +202,12 @@ export function Header() {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex items-center space-x-2 p-2 sm:px-3 sm:py-2 rounded-xl border border-separator text-text-secondary hover:text-text bg-bg-card hover:bg-bg-subtle transition-colors min-h-[40px] min-w-[40px] justify-center text-xs font-medium"
+              className="flex items-center space-x-2 p-2 xl:px-3 sm:py-2 rounded-xl border border-separator text-text-secondary hover:text-text bg-bg-card hover:bg-bg-subtle transition-colors min-h-[40px] min-w-[40px] justify-center text-xs font-medium"
               aria-label="Search plans (Ctrl+K)"
             >
               <Search className="w-4 h-4 text-text-tertiary" />
-              <span className="hidden xl:inline">Search plans...</span>
-              <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-bg-subtle text-xs text-text-tertiary border border-separator/80">
+              <span className="hidden 2xl:inline">Search plans...</span>
+              <kbd className="hidden xl:inline-block px-1.5 py-0.5 rounded bg-bg-subtle text-xs text-text-tertiary border border-separator/80">
                 ⌘K
               </kbd>
             </button>
