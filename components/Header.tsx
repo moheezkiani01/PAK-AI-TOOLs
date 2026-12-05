@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Search, Tag, Home, ChevronDown } from 'lucide-react';
+import { Menu, X, Search, Tag, Home, ChevronDown, LayoutList, Workflow, Briefcase, Sparkles, GraduationCap } from 'lucide-react';
 import { SITE } from '@/lib/site.config';
 import { CurrencyToggle } from './CurrencyToggle';
 import { ThemeToggle } from './ThemeToggle';
@@ -93,12 +93,9 @@ export function Header() {
               height={34}
               className="w-8.5 h-8.5 rounded-lg object-contain transition-transform group-hover:scale-105 flex-shrink-0"
             />
-            <div className="flex flex-col min-w-0">
+            <div className="flex min-w-0">
               <span className="font-bold text-lg md:text-xl tracking-tight text-text leading-tight truncate">
                 {SITE.name}
-              </span>
-              <span className="text-xs text-text-tertiary font-medium hidden sm:inline leading-none">
-                Fixed PKR Pricing
               </span>
             </div>
           </Link>
@@ -106,7 +103,7 @@ export function Header() {
           {/* Desktop Navigation: Futurepedia pattern — AI Directory dropdown, Workflows, For Business, What's New, Learn */}
           <nav
             aria-label="Main Navigation"
-            className="hidden lg:flex flex-1 min-w-0 items-center justify-evenly max-w-[780px] mx-auto gap-0.5 xl:gap-2 text-base font-medium text-text-secondary whitespace-nowrap"
+            className="hidden lg:flex flex-1 min-w-0 items-center justify-evenly max-w-[780px] mx-auto gap-0.5 xl:gap-2 text-base font-medium text-text whitespace-nowrap"
           >
             <div
               className="relative"
@@ -120,6 +117,7 @@ export function Header() {
                 aria-haspopup="true"
                 className={navLinkClass(pathname === '/discover/' || pathname === '/ai-tools/' || pathname === '/compare/')}
               >
+                <LayoutList className="w-4 h-4" aria-hidden="true" />
                 <span>AI Directory</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform ${directoryOpen ? 'rotate-180' : ''}`}
@@ -144,15 +142,19 @@ export function Header() {
               )}
             </div>
             <Link href="/workflows/" className={navLinkClass(pathname === '/workflows/')}>
+              <Workflow className="w-4 h-4" aria-hidden="true" />
               <span>Workflows</span>
             </Link>
             <Link href="/business/" className={navLinkClass(pathname === '/business/')}>
+              <Briefcase className="w-4 h-4" aria-hidden="true" />
               <span>For Business</span>
             </Link>
             <Link href="/whats-new/" className={navLinkClass(pathname === '/whats-new/')}>
+              <Sparkles className="w-4 h-4" aria-hidden="true" />
               <span>What&apos;s New</span>
             </Link>
             <Link href="/learn/" className={navLinkClass(pathname === '/learn/')}>
+              <GraduationCap className="w-4 h-4" aria-hidden="true" />
               <span>Learn</span>
             </Link>
           </nav>
@@ -185,10 +187,10 @@ export function Header() {
               href={headerWaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:inline-flex items-center bg-accent text-accent-on px-3.5 rounded-lg text-xs font-bold shadow-xs hover:opacity-95 transition-all h-[33px] whitespace-nowrap"
+              className="hidden lg:inline-flex items-center justify-center bg-accent text-accent-on w-[127px] h-[33px] px-0 rounded-lg text-xs font-bold tracking-tight shadow-xs hover:opacity-95 transition-all whitespace-nowrap"
               aria-label="Chat on WhatsApp"
             >
-              <WhatsAppIcon className="w-4 h-4 mr-1.5" />
+              <WhatsAppIcon className="w-3.5 h-3.5 mr-1" />
               <span>Chat on WhatsApp</span>
             </a>
 

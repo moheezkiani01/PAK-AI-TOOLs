@@ -189,9 +189,11 @@ h1, h2, h3 {
   background: linear-gradient(180deg, #fdfdfc 0%, #f6f5f3 100%);
 }
 
-/* Hero bottom fade: page background -> 60% -> transparent. */
+/* Hero bottom fade — Futurepedia stops: solid at the very bottom,
+   60% at 30% up, clear above — so the trust strip sits on blue,
+   not on washed-out white. */
 .hero-fade {
-  background: linear-gradient(to top, var(--c-bg) 0%, color-mix(in srgb, var(--c-bg) 60%, transparent) 55%, transparent 100%);
+  background: linear-gradient(to top, var(--c-bg) 0%, color-mix(in srgb, var(--c-bg) 60%, transparent) 30%, transparent 100%);
 }
 :root[data-theme="dark"] .section-surface {
   background: linear-gradient(180deg, #111a2c 0%, #0d1526 100%);

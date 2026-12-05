@@ -6,7 +6,6 @@ import {
   ShieldCheck,
   Clock,
   CreditCard,
-  MessageCircle,
   Layers,
   Workflow,
   TrendingUp,
@@ -88,9 +87,9 @@ export default function HomePage() {
         <BlueHero
           pill="Your AI toolkit for work in Pakistan"
           title="Find the right AI tools for your work, with guidance in plain words"
-          subtitle="88 brands and 241 plans at fixed PKR prices — ChatGPT, Claude, Canva, CapCut, Netflix and VPNs. Pay locally, get help choosing, and order on WhatsApp. No account, no form."
+          subtitle="88 brands and 241 plans at fixed PKR prices. Order on WhatsApp — no account, no form."
         >
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-4 md:gap-[59px]">
             <a
               href={waUrl}
               target="_blank"
@@ -102,60 +101,63 @@ export default function HomePage() {
             </a>
             <Link
               href="/discover/"
-              className="border border-white/40 text-white w-[250px] max-w-full h-[50px] rounded-[10px] font-semibold text-base hover:bg-white/10 transition-all hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center"
+              className="border border-white/40 text-white w-[178px] max-w-full h-[50px] rounded-[10px] font-semibold text-base hover:bg-white/10 transition-all hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center"
             >
               <span>Explore AI Tools</span>
               <ArrowRight className="w-4 h-4 ml-2" />
             </Link>
           </div>
 
-          {/* Trust strip — replaces a "Trusted By" logo row: no borrowed logos. */}
-          <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-6 md:gap-8 pt-2 text-xs font-semibold text-[var(--c-trusted)] list-none p-0 m-0">
-            <li className="flex items-center space-x-1.5">
-              <CreditCard className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
-              <span>Pay in PKR locally</span>
-            </li>
-            <li className="flex items-center space-x-1.5">
-              <Clock className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
-              <span>Usually delivered in 15 minutes</span>
-            </li>
-            <li className="flex items-center space-x-1.5">
-              <ShieldCheck className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
-              <span>Warranty shown upfront</span>
-            </li>
-            <li className="flex items-center space-x-1.5">
-              <MessageCircle className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
-              <span>No signup — order on WhatsApp</span>
-            </li>
-          </ul>
+          {/* Trust strip — sits on the blue part of the hero, where
+              Futurepedia puts "Trusted by teams at": same place, same
+              space, our own label. No borrowed logos. */}
+          <div className="pt-14 md:pt-[70px] space-y-4">
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[var(--c-trusted)]">
+              Order with confidence
+            </p>
+            <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-2 md:gap-x-16 text-sm font-semibold text-white list-none p-0 m-0">
+              <li className="flex items-center space-x-1.5">
+                <CreditCard className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                <span>Pay in PKR locally</span>
+              </li>
+              <li className="flex items-center space-x-1.5">
+                <Clock className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                <span>Usually delivered in 15 minutes</span>
+              </li>
+              <li className="flex items-center space-x-1.5">
+                <ShieldCheck className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                <span>Warranty shown upfront</span>
+              </li>
+            </ul>
+          </div>
         </BlueHero>
 
         {/* 2. Features — "Everything You Need to Excel with AI" */}
         <section aria-labelledby="home-everything" className="section-surface -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-12 md:py-20 border-t border-separator space-y-6">
-          <div className="text-center max-w-measure mx-auto space-y-2">
+          <div className="text-center mx-auto space-y-2">
             <h2 id="home-everything" className="font-display text-h2-sm md:text-h2 font-bold tracking-tight text-text">
               Everything You Need to Excel with AI
             </h2>
             <p className="text-lg text-text-secondary leading-relaxed">
-              One place to find the tool, compare its plans, and order it in PKR.
+              Find the tool, compare plans, and order in PKR.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {[
               {
                 icon: Layers,
                 t: 'Smart Tool Stacks',
-                d: 'Ready-made combinations for one job — ChatGPT with Canva for posts, Kling AI with CapCut for videos — priced in PKR.',
+                d: 'Tool combinations that fit one job, priced in PKR.',
               },
               {
                 icon: Workflow,
                 t: 'Workflow Library',
-                d: 'Short playbooks that turn one job — a video, a design, a study plan — into repeatable steps, using only tools we sell.',
+                d: 'Short playbooks that turn a job into repeatable steps.',
               },
               {
                 icon: TrendingUp,
                 t: 'Progress Tracking',
-                d: 'Your toolkit grows one tool at a time — start small, add what you need, and keep the PKR price in front of you.',
+                d: 'Add tools one at a time, as your work grows.',
               },
             ].map((c) => (
               <div
@@ -168,7 +170,7 @@ export default function HomePage() {
                 >
                   <c.icon className="w-6 h-6" />
                 </span>
-                <h3 className="font-semibold text-base text-text-secondary">{c.t}</h3>
+                <h3 className="font-bold text-base text-text">{c.t}</h3>
                 <p className="text-sm leading-7 text-text-secondary">{c.d}</p>
               </div>
             ))}
@@ -183,15 +185,15 @@ export default function HomePage() {
                 Get Your Personal AI Plan in <span className="text-[var(--c-accent-word)]">3 Minutes</span>
               </h2>
               <p className="text-lg text-text-secondary leading-relaxed">
-                Tell us what you do and what you need. We point you to the right tools from the
-                88 brands we actually sell — with the PKR price and warranty in front of you.
+                Tell us what you do and what you need. We point you to the right tools, with the
+                price and warranty up front.
               </p>
               <ul className="text-base text-text list-none p-0 m-0">
                 {[
-                  'A plan made for your role in under 3 minutes',
-                  'Tool picks from the 88 brands we actually sell',
-                  'PKR prices with warranty, before you pay',
-                  'No account, no form — just WhatsApp',
+                  'A plan for your role, in under 3 minutes',
+                  'Picks from the 88 brands we sell',
+                  'PKR price and warranty, before you pay',
+                  'No account, no form. Just WhatsApp.',
                 ].map((b) => (
                   <li key={b} className="flex items-start gap-2 py-2">
                     <CheckCircle2 className="w-5 h-5 text-[var(--c-accent-check)] flex-shrink-0 mt-0.5" aria-hidden="true" />
@@ -211,12 +213,12 @@ export default function HomePage() {
                 </a>
               </div>
             </div>
-            <ol className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 list-none p-0 m-0">
+            <ol className="grid grid-cols-1 gap-[17px] list-none p-0 m-0">
               {[
-                { t: 'Tell us what you do', d: 'Founder, student, freelancer, creator — pick your role.' },
-                { t: 'Tell us your goal', d: 'Content, design, video, study, automation — what do you need?' },
-                { t: 'Set your budget', d: 'PKR, comfort level, team size — what works for you?' },
-                { t: 'Get your plan', d: 'The tools, the PKR price, and the first steps on WhatsApp.' },
+                { t: 'Tell us what you do', d: 'Founder, student, freelancer, creator.' },
+                { t: 'Tell us your goal', d: 'Content, design, video, study.' },
+                { t: 'Set your budget', d: 'PKR budget, comfort level, team size.' },
+                { t: 'Get your plan', d: 'Tools, PKR price, first steps.' },
               ].map((s, i) => (
                 <li
                   key={s.t}
@@ -248,8 +250,7 @@ export default function HomePage() {
               Ready to Transform How You Work with AI?
             </h2>
             <p className="text-lg leading-7 text-white">
-              Tell us the tool and the plan. We confirm the PKR price and warranty first — you only
-              pay after that.
+              Pick a tool and a plan. We confirm the price and warranty before you pay.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4 md:gap-[59px] pt-1">
               <a
@@ -263,7 +264,7 @@ export default function HomePage() {
               </a>
               <Link
                 href="/discover/"
-                className="border border-[#89a3f1] text-white w-[250px] max-w-full h-14 rounded-[10px] font-semibold text-base hover:bg-white/10 transition-all inline-flex items-center justify-center"
+                className="border border-[#89a3f1] text-white w-[156px] max-w-full h-14 rounded-[10px] font-semibold text-base hover:bg-white/10 transition-all inline-flex items-center justify-center"
               >
                 <span>Browse Tools</span>
                 <ArrowRight className="w-4 h-4 ml-2" />
