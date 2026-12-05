@@ -16,7 +16,7 @@ export function CategoryCard({ category }: { category: Category }) {
     violet: { bg: 'bg-purple-50/50 dark:bg-purple-950/20', iconBg: 'bg-purple-100 dark:bg-purple-900/40', text: 'text-purple-700 dark:text-purple-300' },
     pink: { bg: 'bg-pink-50/50 dark:bg-pink-950/20', iconBg: 'bg-pink-100 dark:bg-pink-900/40', text: 'text-pink-700 dark:text-pink-300' },
     sky: { bg: 'bg-sky-50/50 dark:bg-sky-950/20', iconBg: 'bg-sky-100 dark:bg-sky-900/40', text: 'text-sky-700 dark:text-sky-300' },
-    teal: { bg: 'bg-teal-50/50 dark:bg-teal-950/20', iconBg: 'bg-teal-100 dark:bg-teal-900/40', text: 'text-teal-700 dark:text-teal-300' },
+    teal: { bg: 'bg-[#ecf0fa]/50 dark:bg-[#1c2a4a]/20', iconBg: 'bg-[#ecf0fa] dark:bg-[#1c2a4a]', text: 'text-[#547de9] dark:text-[#7a9bf0]' },
     emerald: { bg: 'bg-emerald-50/50 dark:bg-emerald-950/20', iconBg: 'bg-emerald-100 dark:bg-emerald-900/40', text: 'text-emerald-700 dark:text-emerald-300' },
     cyan: { bg: 'bg-cyan-50/50 dark:bg-cyan-950/20', iconBg: 'bg-cyan-100 dark:bg-cyan-900/40', text: 'text-cyan-700 dark:text-cyan-300' },
     orange: { bg: 'bg-orange-50/50 dark:bg-orange-950/20', iconBg: 'bg-orange-100 dark:bg-orange-900/40', text: 'text-orange-700 dark:text-orange-300' },

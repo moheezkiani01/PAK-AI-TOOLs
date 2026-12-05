@@ -17,7 +17,7 @@
   --s16: 4.2361rem; /* 67.78px  n=12  */
 
   --r1: 0.4861rem;  /*  7.77px */
-  --r2: 0.7862rem;  /* 12.58px */
+  --r2: 0.75rem;     /* 12.00px — Futurepedia radius */
   --r3: 1rem;       /* 16.00px */
   --r4: 1.4346rem;  /* 22.95px */
 
@@ -25,22 +25,38 @@
   --article: 49.44rem;
   --measure: 36.9324rem;
 
-  --c-bg: #ffffff;
-  --c-bg2: #f1f5f9;
-  --c-bg3: #e2e8f0;
-  --c-text: #0f172a;
-  --c-text2: #475569;
+  --c-bg: #fcfcfb;
+  --c-bg2: #fdfdfc;
+  --c-bg3: #f5f6fb;
+  --c-text: #0f1729;
+  --c-text2: #4c5567;
   --c-text3: #64748b;
-  --c-sep: #e2e8f0;
+  --c-sep: #dad4c8;
 
-  /* Futurepedia-pattern blue accent (was teal). Applies site-wide so the
-     store, hubs and product pages match the new blue homepage. */
-  --c-accent: #2563eb;
+  /* Futurepedia exact brand blue family. Applies site-wide so the
+     store, hubs and product pages match the homepage. */
+  --c-accent: #567beb;
   --c-on-accent: #ffffff;
-  --c-accent-soft: #dbeafe;
+  --c-accent-soft: #ecf0fa;
+  --c-accent-deep: #315fe7;
+  --c-accent-word: #3965e8;
+  --c-accent-icon: #547de9;
+  --c-accent-check: #577ceb;
+  --c-hero-1: #5b7fec;
+  --c-hero-2: #567beb;
+  --c-hero-3: #4871ea;
+  --c-header: #f5f6fb;
+  --c-header-border: #e2dfd7;
+  --c-footer-bg: #fbfaf9;
+  --c-cta-soft: #eef2fd;
+  --c-cta-ink: #153eb7;
+  --c-cta-border: #89a3f1;
+  --c-trusted: #c1cef7;
+  --c-legal-link: #0066ff;
+  --c-copyright: #7b7c8c;
   --c-ok: #17794a;
   --c-warn: #8f5300;
-  --c-glass: rgba(255, 255, 255, 0.85);
+  --c-glass: rgba(252, 252, 251, 0.85);
 
   --sh1: 0 1px 2px rgba(16, 22, 20, 0.06), 0 2px 10px rgba(16, 22, 20, 0.07);
   --sh2: 0 8px 30px rgba(16, 22, 20, 0.16);
@@ -50,56 +66,104 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --c-bg: #0f172a;
-    --c-bg2: #1e293b;
-    --c-bg3: #334155;
+    --c-bg: #0b111e;
+    --c-bg2: #111a2c;
+    --c-bg3: #1a2438;
     --c-text: #f1f5f9;
     --c-text2: #cbd5e1;
     --c-text3: #94a3b8;
     --c-sep: #1e293b;
-    --c-accent: #60a5fa;
-    --c-on-accent: #0f172a;
-    --c-accent-soft: #172554;
+    --c-accent: #567beb;
+    --c-on-accent: #ffffff;
+    --c-accent-soft: #1c2a4a;
+    --c-accent-deep: #315fe7;
+    --c-accent-word: #7a9bf0;
+    --c-accent-icon: #7a9bf0;
+    --c-accent-check: #7a9bf0;
+    --c-hero-1: #3d5bd8;
+    --c-hero-2: #315fe7;
+    --c-hero-3: #2a4bc0;
+    --c-header: #0b111e;
+    --c-header-border: #1e293b;
+    --c-footer-bg: #0d1526;
+    --c-cta-soft: #eef2fd;
+    --c-cta-ink: #153eb7;
+    --c-cta-border: #89a3f1;
+    --c-trusted: #c1cef7;
+    --c-legal-link: #7a9bf0;
+    --c-copyright: #7b7c8c;
     --c-ok: #4fd08a;
     --c-warn: #f0b24a;
-    --c-glass: rgba(11, 15, 14, 0.85);
+    --c-glass: rgba(11, 17, 30, 0.85);
     --sh1: 0 0 0 1px rgba(255, 255, 255, 0.05);
     --sh2: 0 8px 30px rgba(0, 0, 0, 0.6);
   }
 }
 
 :root[data-theme="dark"] {
-  --c-bg: #0f172a;
-  --c-bg2: #1e293b;
-  --c-bg3: #334155;
+  --c-bg: #0b111e;
+  --c-bg2: #111a2c;
+  --c-bg3: #1a2438;
   --c-text: #f1f5f9;
   --c-text2: #cbd5e1;
   --c-text3: #94a3b8;
   --c-sep: #1e293b;
-  --c-accent: #60a5fa;
-  --c-on-accent: #0f172a;
-  --c-accent-soft: #172554;
+  --c-accent: #567beb;
+  --c-on-accent: #ffffff;
+  --c-accent-soft: #1c2a4a;
+  --c-accent-deep: #315fe7;
+  --c-accent-word: #7a9bf0;
+  --c-accent-icon: #7a9bf0;
+  --c-accent-check: #7a9bf0;
+  --c-hero-1: #3d5bd8;
+  --c-hero-2: #315fe7;
+  --c-hero-3: #2a4bc0;
+  --c-header: #0b111e;
+  --c-header-border: #1e293b;
+  --c-footer-bg: #0d1526;
+  --c-cta-soft: #eef2fd;
+  --c-cta-ink: #153eb7;
+  --c-cta-border: #89a3f1;
+  --c-trusted: #c1cef7;
+  --c-legal-link: #7a9bf0;
+  --c-copyright: #7b7c8c;
   --c-ok: #4fd08a;
   --c-warn: #f0b24a;
-  --c-glass: rgba(11, 15, 14, 0.85);
+  --c-glass: rgba(11, 17, 30, 0.85);
   --sh1: 0 0 0 1px rgba(255, 255, 255, 0.05);
   --sh2: 0 8px 30px rgba(0, 0, 0, 0.6);
 }
 
 :root[data-theme="light"] {
-  --c-bg: #ffffff;
-  --c-bg2: #f1f5f9;
-  --c-bg3: #e2e8f0;
-  --c-text: #0f172a;
-  --c-text2: #475569;
+  --c-bg: #fcfcfb;
+  --c-bg2: #fdfdfc;
+  --c-bg3: #f5f6fb;
+  --c-text: #0f1729;
+  --c-text2: #4c5567;
   --c-text3: #64748b;
-  --c-sep: #e2e8f0;
-  --c-accent: #2563eb;
+  --c-sep: #dad4c8;
+  --c-accent: #567beb;
   --c-on-accent: #ffffff;
-  --c-accent-soft: #dbeafe;
+  --c-accent-soft: #ecf0fa;
+  --c-accent-deep: #315fe7;
+  --c-accent-word: #3965e8;
+  --c-accent-icon: #547de9;
+  --c-accent-check: #577ceb;
+  --c-hero-1: #5b7fec;
+  --c-hero-2: #567beb;
+  --c-hero-3: #4871ea;
+  --c-header: #f5f6fb;
+  --c-header-border: #e2dfd7;
+  --c-footer-bg: #fbfaf9;
+  --c-cta-soft: #eef2fd;
+  --c-cta-ink: #153eb7;
+  --c-cta-border: #89a3f1;
+  --c-trusted: #c1cef7;
+  --c-legal-link: #0066ff;
+  --c-copyright: #7b7c8c;
   --c-ok: #17794a;
   --c-warn: #8f5300;
-  --c-glass: rgba(255, 255, 255, 0.85);
+  --c-glass: rgba(252, 252, 251, 0.85);
   --sh1: 0 1px 2px rgba(16, 22, 20, 0.06), 0 2px 10px rgba(16, 22, 20, 0.07);
   --sh2: 0 8px 30px rgba(16, 22, 20, 0.16);
 }
@@ -107,12 +171,35 @@
 body {
   background-color: var(--c-bg);
   color: var(--c-text);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans), Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
   min-height: 100dvh;
   padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+
+/* Headings use Plus Jakarta Sans (Futurepedia display font). */
+h1, h2, h3 {
+  font-family: var(--font-display), "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+}
+
+/* Section surface: warm gradient used between homepage sections. */
+.section-surface {
+  background: linear-gradient(180deg, #fdfdfc 0%, #f6f5f3 100%);
+}
+
+/* Hero bottom fade: page background -> 60% -> transparent. */
+.hero-fade {
+  background: linear-gradient(to top, var(--c-bg) 0%, color-mix(in srgb, var(--c-bg) 60%, transparent) 55%, transparent 100%);
+}
+:root[data-theme="dark"] .section-surface {
+  background: linear-gradient(180deg, #111a2c 0%, #0d1526 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .section-surface {
+    background: linear-gradient(180deg, #111a2c 0%, #0d1526 100%);
+  }
 }
 
 @media (min-width: 768px) {

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -9,11 +10,25 @@ import { JsonLd } from '@/components/JsonLd';
 import { getSiteSchema } from '@/lib/schema';
 import { SITE } from '@/lib/site.config';
 
+/* Futurepedia exact fonts: Inter for body, Plus Jakarta Sans for headings. */
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#2563eb',
+  themeColor: '#567beb',
   colorScheme: 'light dark',
 };
 
@@ -57,7 +72,7 @@ export default function RootLayout({
   const siteSchema = getSiteSchema();
 
   return (
-    <html lang="en-PK" suppressHydrationWarning>
+    <html lang="en-PK" suppressHydrationWarning className={`${inter.variable} ${plusJakarta.variable}`}>
       <head>
         <JsonLd schema={siteSchema} />
         {/* Theme before paint: saved choice wins, otherwise the visitor's system setting (light/dark). */}
@@ -73,7 +88,7 @@ export default function RootLayout({
         </a>
         <CurrencyProvider>
           <Header />
-          <main id="main" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-3 md:pt-4 pb-4 md:pb-6">
+          <main id="main" className="flex-1 max-w-[1376px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-3 md:pt-4 pb-4 md:pb-6">
             {children}
           </main>
           <Footer />
