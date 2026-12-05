@@ -3,9 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Search, ChevronDown, Tag, Scale, BookOpen, CreditCard, Sparkles, Home, HelpCircle } from 'lucide-react';
+import { Menu, X, Search, Tag, Home } from 'lucide-react';
 import { SITE } from '@/lib/site.config';
-import { HomeLink } from './HomeLink';
 import { CurrencyToggle } from './CurrencyToggle';
 import { ThemeToggle } from './ThemeToggle';
 import { SearchModal } from './SearchModal';
@@ -33,13 +32,11 @@ const ALL_15_CATEGORIES = [
 export function Header() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [categoriesDropdownOpen, setCategoriesDropdownOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
   // Close menus on route change
   useEffect(() => {
     setMobileMenuOpen(false);
-    setCategoriesDropdownOpen(false);
   }, [pathname]);
 
   // Lock body scroll when mobile menu is open
@@ -63,8 +60,7 @@ export function Header() {
       }
       if (e.key === 'Escape') {
         setMobileMenuOpen(false);
-        setCategoriesDropdownOpen(false);
-      }
+          }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -99,100 +95,25 @@ export function Header() {
             </div>
           </Link>
 
-          {/* Desktop Navigation (Focused, spacious, clean) */}
+          {/* Desktop Navigation: Futurepedia pattern — AI Directory, Workflow, For Business, What's New, Learn */}
           <nav
             aria-label="Main Navigation"
             className="hidden lg:flex flex-1 min-w-0 items-center justify-evenly max-w-[780px] mx-auto gap-0.5 xl:gap-2 text-xs xl:text-[13px] font-medium text-text-secondary whitespace-nowrap"
           >
-            {/* Home Link (First item) */}
-            <HomeLink />
-
-            {/* Categories Mega Dropdown */}
-            <div
-              className="relative flex-shrink-0"
-              onMouseEnter={() => setCategoriesDropdownOpen(true)}
-              onMouseLeave={() => setCategoriesDropdownOpen(false)}
-            >
-              <button
-                type="button"
-                onClick={() => setCategoriesDropdownOpen(!categoriesDropdownOpen)}
-                className={navLinkClass(categoriesDropdownOpen)}
-                aria-expanded={categoriesDropdownOpen}
-              >
-                <span>Categories</span>
-                <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 ${
-                    categoriesDropdownOpen ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              {categoriesDropdownOpen && (
-                <div className="absolute left-0 top-full pt-2 w-[420px] z-50">
-                  <div className="rounded-2xl border border-separator bg-bg-card shadow-card p-4 grid grid-cols-2 gap-1.5">
-                    <div className="col-span-2 pb-2 mb-1 border-b border-separator/80 flex items-center justify-between text-xs font-bold text-text-tertiary uppercase tracking-wider px-1">
-                      <span>Explore 15 Categories</span>
-                      <Link
-                        href="/categories/"
-                        className="text-accent hover:underline lowercase font-semibold"
-                      >
-                        view all hubs →
-                      </Link>
-                    </div>
-                    {ALL_15_CATEGORIES.map((cat) => (
-                      <Link
-                        key={cat.url}
-                        href={cat.url}
-                        className="px-2.5 py-1.5 rounded-lg text-xs font-medium text-text hover:bg-bg-subtle hover:text-accent transition-colors truncate"
-                      >
-                        {cat.name}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <Link
-              href="/price-list/"
-              className={navLinkClass(pathname === '/price-list/')}
-            >
-              <Tag className="w-3.5 h-3.5 text-accent flex-shrink-0 shrink-0" />
-              <span className="whitespace-nowrap">Price&nbsp;List</span>
+            <Link href="/#ai-directory" className={navLinkClass(false)}>
+              <span>AI Directory</span>
             </Link>
-
-            <Link
-              href="/compare/"
-              className={navLinkClass(pathname.startsWith('/compare'))}
-            >
-              <Scale className="w-3.5 h-3.5 flex-shrink-0 shrink-0" />
-              <span>Compare</span>
+            <Link href="/#workflow" className={navLinkClass(false)}>
+              <span>Workflow</span>
             </Link>
-
-            <Link
-              href="/blog/"
-              className={navLinkClass(pathname.startsWith('/blog'))}
-            >
-              <BookOpen className="w-3.5 h-3.5 flex-shrink-0 shrink-0" />
-              <span className="whitespace-nowrap">
-                Blog<span className="hidden xl:inline">&nbsp;&amp;&nbsp;Guides</span>
-              </span>
+            <Link href="/#for-business" className={navLinkClass(false)}>
+              <span>For Business</span>
             </Link>
-
-            <Link
-              href="/payment-methods/"
-              className={navLinkClass(pathname === '/payment-methods/')}
-            >
-              <CreditCard className="w-3.5 h-3.5 flex-shrink-0 shrink-0" />
-              <span className="whitespace-nowrap">Payment</span>
+            <Link href="/#whats-new" className={navLinkClass(false)}>
+              <span>What&apos;s New</span>
             </Link>
-
-            <Link
-              href="/faqs/"
-              className={navLinkClass(pathname === '/faqs/')}
-            >
-              <HelpCircle className="w-3.5 h-3.5 flex-shrink-0 shrink-0" />
-              <span className="whitespace-nowrap">FAQs</span>
+            <Link href="/#learn" className={navLinkClass(false)}>
+              <span>Learn</span>
             </Link>
           </nav>
 
@@ -228,7 +149,7 @@ export function Header() {
               aria-label="Chat on WhatsApp"
             >
               <WhatsAppIcon className="w-4 h-4 mr-1.5" />
-              <span>WhatsApp</span>
+              <span>Chat on WhatsApp</span>
             </a>
 
             {/* Mobile Home Icon */}
@@ -330,6 +251,22 @@ export function Header() {
                   <Home className="w-4 h-4 text-accent" aria-hidden="true" />
                   <span>Home</span>
                 </Link>
+                {[
+                  { href: '/#ai-directory', label: 'AI Directory' },
+                  { href: '/#workflow', label: 'Workflow' },
+                  { href: '/#for-business', label: 'For Business' },
+                  { href: '/#whats-new', label: "What's New" },
+                  { href: '/#learn', label: 'Learn' },
+                ].map((l) => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-3 rounded-xl border border-separator bg-bg-subtle text-xs font-bold text-text hover:text-accent hover:border-accent transition-colors flex items-center space-x-2 min-h-[44px]"
+                  >
+                    <span>{l.label}</span>
+                  </Link>
+                ))}
                 <Link
                   href="/price-list/"
                   onClick={() => setMobileMenuOpen(false)}
@@ -337,30 +274,6 @@ export function Header() {
                 >
                   <Tag className="w-4 h-4 text-accent" />
                   <span>Price List</span>
-                </Link>
-                <Link
-                  href="/compare/"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="p-3 rounded-xl border border-separator bg-bg-subtle text-xs font-bold text-text hover:text-accent hover:border-accent transition-colors flex items-center space-x-2 min-h-[44px]"
-                >
-                  <Scale className="w-4 h-4 text-accent" />
-                  <span>Compare</span>
-                </Link>
-                <Link
-                  href="/blog/"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="p-3 rounded-xl border border-separator bg-bg-subtle text-xs font-bold text-text hover:text-accent hover:border-accent transition-colors flex items-center space-x-2 min-h-[44px]"
-                >
-                  <BookOpen className="w-4 h-4 text-accent" />
-                  <span>Blog &amp; Guides</span>
-                </Link>
-                <Link
-                  href="/payment-methods/"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="p-3 rounded-xl border border-separator bg-bg-subtle text-xs font-bold text-text hover:text-accent hover:border-accent transition-colors flex items-center space-x-2 min-h-[44px]"
-                >
-                  <CreditCard className="w-4 h-4 text-accent" />
-                  <span>How to Pay</span>
                 </Link>
               </div>
 

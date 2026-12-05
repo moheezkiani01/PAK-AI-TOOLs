@@ -60,6 +60,12 @@ export default function RootLayout({
     <html lang="en-PK" suppressHydrationWarning>
       <head>
         <JsonLd schema={siteSchema} />
+        {/* Theme before paint: saved choice wins, otherwise the visitor's system setting (light/dark). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('pat_theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`,
+          }}
+        />
       </head>
       <body className="antialiased flex flex-col min-h-screen">
         <a href="#main" className="skip-link">
