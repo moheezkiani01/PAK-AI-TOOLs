@@ -80,12 +80,12 @@ export default function HomePage() {
     <>
       <JsonLd data={homeGraph} />
 
-      <div className="space-y-10 md:space-y-14">
+      <div>
         {/* 1. Hero — blue gradient, WhatsApp CTA (no signup, no Get Started Free) */}
         <BlueHero
           pill="Your AI toolkit for work in Pakistan"
-          title="Find the right AI tools for your work, with guidance in plain words"
-          subtitle="88 brands and 241 plans at fixed PKR prices. Order on WhatsApp — no account, no form."
+          title="Find the right AI tools for your work in Pakistan, with guidance in plain words"
+          subtitle="88 brands and 241 plans at fixed PKR prices. Order on WhatsApp — no account, no form, with help choosing your plan."
         >
           {/* Hero buttons — Futurepedia's exact authored classes:
               row "z-10 flex flex-col items-center justify-center gap-3
@@ -115,23 +115,26 @@ export default function HomePage() {
               container "mt-10 md:mt-16"; label "mb-6 text-xs font-medium
               tracking-[0.2em] text-white/50 uppercase"; row "flex flex-wrap
               items-center justify-center gap-10 md:gap-14"; each item
-              "h-8 md:h-10". Our own label, no borrowed logos. */}
+              "h-8 md:h-10". Our own label, no borrowed logos.
+              Mobile: gap-3 + text-sm + 16px icons so the row wraps 2+1
+              instead of stacking one per line; items ordered short,
+              medium, long so the two short ones share the first row. */}
           <div className="mt-10 md:mt-16">
             <p className="mb-6 text-xs font-medium tracking-[0.2em] text-white/50 uppercase">
               Order with confidence
             </p>
-            <ul className="flex flex-wrap items-center justify-center gap-10 md:gap-14 list-none p-0 m-0">
+            <ul className="flex flex-wrap items-center justify-center gap-3 sm:gap-10 md:gap-14 list-none p-0 m-0">
               <li className="h-8 md:h-10 flex items-center gap-2">
-                <CreditCard className="w-5 h-5 flex-shrink-0 text-white" aria-hidden="true" />
-                <span className="text-base sm:text-lg font-semibold text-white">Pay in PKR locally</span>
+                <CreditCard className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0 text-white" aria-hidden="true" />
+                <span className="text-sm sm:text-lg font-semibold text-white">Pay in PKR locally</span>
               </li>
               <li className="h-8 md:h-10 flex items-center gap-2">
-                <Clock className="w-5 h-5 flex-shrink-0 text-white" aria-hidden="true" />
-                <span className="text-base sm:text-lg font-semibold text-white">Usually delivered in 15 minutes</span>
+                <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0 text-white" aria-hidden="true" />
+                <span className="text-sm sm:text-lg font-semibold text-white">Warranty shown upfront</span>
               </li>
               <li className="h-8 md:h-10 flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 flex-shrink-0 text-white" aria-hidden="true" />
-                <span className="text-base sm:text-lg font-semibold text-white">Warranty shown upfront</span>
+                <Clock className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0 text-white" aria-hidden="true" />
+                <span className="text-sm sm:text-lg font-semibold text-white">Usually delivered in 15 minutes</span>
               </li>
             </ul>
           </div>
@@ -145,13 +148,13 @@ export default function HomePage() {
             card "rounded-xl border bg-card p-6 shadow-card",
             chip "mb-4 flex h-12 w-12 rounded-lg bg-primary/10",
             h3 "mb-2 font-display text-xl font-semibold tracking-tight". */}
-        <section aria-labelledby="home-everything" className="section-surface -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-12 md:py-20 border-t border-separator">
+        <section aria-labelledby="home-everything" className="section-surface -mx-3 px-3 py-12 md:py-20 border-t border-separator">
           <div className="mb-16 text-center mx-auto">
             <h2 id="home-everything" className="mb-4 font-display text-h2-sm md:text-h2 font-bold tracking-tight text-text">
               Everything You Need to Excel with AI
             </h2>
             <p className="mx-auto max-w-2xl text-lg text-text-secondary leading-relaxed">
-              Find the tool, compare plans, and order in PKR.
+              Find the tool, compare plans, and order in PKR, with help on WhatsApp when you need it.
             </p>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -159,17 +162,17 @@ export default function HomePage() {
               {
                 icon: Layers,
                 t: 'Smart Tool Stacks',
-                d: 'Tool combinations that fit one job, priced in PKR.',
+                d: 'Tool combinations that fit one job, priced in PKR and ready to order on WhatsApp, no signup needed.',
               },
               {
                 icon: Workflow,
                 t: 'Workflow Library',
-                d: 'Short playbooks that turn a job into repeatable steps.',
+                d: 'Short playbooks that turn a job into repeatable steps, with the right tools picked for your role.',
               },
               {
                 icon: TrendingUp,
                 t: 'Progress Tracking',
-                d: 'Add tools one at a time, as your work grows.',
+                d: 'Add tools one at a time as your work grows, and keep every PKR price and warranty in front of you.',
               },
             ].map((c) => (
               <div
@@ -200,7 +203,7 @@ export default function HomePage() {
             border bg-card p-5 shadow-card", number "h-11 w-11
             rounded-full", title "mb-1 font-display font-semibold",
             subtext "text-sm". */}
-        <section aria-labelledby="home-plan-3min" className="section-surface -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-12 md:py-20 border-t border-separator">
+        <section aria-labelledby="home-plan-3min" className="section-surface -mx-3 px-3 py-12 md:py-20 border-t border-separator">
           <div className="grid items-center gap-16 lg:grid-cols-2">
             <div>
               <h2 id="home-plan-3min" className="mb-6 font-display text-h2-sm md:text-h2 font-bold tracking-tight text-text text-center lg:text-left">
@@ -208,7 +211,7 @@ export default function HomePage() {
               </h2>
               <p className="mb-8 text-center text-lg text-text-secondary leading-relaxed lg:text-left">
                 Tell us what you do and what you need. We point you to the right tools, with the
-                price and warranty up front.
+                PKR price and warranty up front — before you pay anything.
               </p>
               <ul className="mb-8 space-y-4 text-base text-text list-none p-0 m-0">
                 {[
@@ -216,6 +219,7 @@ export default function HomePage() {
                   'Picks from the 88 brands we sell',
                   'PKR price and warranty, before you pay',
                   'No account, no form. Just WhatsApp.',
+                  'Save hours searching for the right tool',
                 ].map((b) => (
                   <li key={b} className="flex items-center gap-3">
                     <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#567beb]/10" aria-hidden="true">
@@ -274,14 +278,15 @@ export default function HomePage() {
             buttons TEXT ONLY — no icons (owner order). */}
         <section
           aria-labelledby="home-cta"
-          className="-mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-12 md:py-20 text-center bg-[linear-gradient(180deg,#5b7fec_0%,#4871ea_100%)] dark:bg-[linear-gradient(180deg,#3d5bd8_0%,#2a4bc0_100%)] min-h-[436px] flex flex-col items-center justify-center"
+          className="-mx-3 px-3 py-12 md:py-20 text-center bg-[linear-gradient(180deg,#5b7fec_0%,#4871ea_100%)] dark:bg-[linear-gradient(180deg,#3d5bd8_0%,#2a4bc0_100%)] min-h-[436px] flex flex-col items-center justify-center"
         >
           <div className="mx-auto max-w-[768px] text-center">
             <h2 id="home-cta" className="mb-6 font-display text-3xl md:text-5xl font-bold tracking-tight text-white">
               Ready to Transform How You Work with AI?
             </h2>
             <p className="mb-10 text-xl text-white/80">
-              Pick a tool and a plan. We confirm the price and warranty before you pay.
+              Pick a tool and a plan. We confirm the PKR price and warranty first — you only pay
+              after that.
             </p>
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
               <a

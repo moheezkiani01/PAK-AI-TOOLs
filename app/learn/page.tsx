@@ -152,7 +152,7 @@ export default function LearnPage() {
 
       <section
         aria-labelledby="learn-cta"
-        className="-mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-12 md:py-20 text-center bg-[linear-gradient(180deg,#5b7fec_0%,#4871ea_100%)] dark:bg-[linear-gradient(180deg,#3d5bd8_0%,#2a4bc0_100%)] min-h-[436px] flex flex-col items-center justify-center"
+        className="-mx-3 px-3 py-12 md:py-20 text-center bg-[linear-gradient(180deg,#5b7fec_0%,#4871ea_100%)] dark:bg-[linear-gradient(180deg,#3d5bd8_0%,#2a4bc0_100%)] min-h-[436px] flex flex-col items-center justify-center"
       >
         <div className="mx-auto max-w-[768px] text-center">
           <h2 id="learn-cta" className="mb-6 font-display text-3xl md:text-5xl font-bold tracking-tight text-white">

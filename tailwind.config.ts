@@ -51,7 +51,7 @@ const config: Config = {
         sm:   [rem(-1), { lineHeight: String(LH.normal) }],   // 14.19px  UI text
         base: [rem(0),  { lineHeight: String(LH.normal) }],   // 16.00px  body
         lg:   [rem(1),  { lineHeight: String(LH.normal) }],   // 18.05px
-        xl:   [rem(2),  { lineHeight: String(LH.snug) }],     // 20.35px
+        xl:   ['1.25rem', { lineHeight: '1.75rem' }],       // 20px  Tailwind default = Futurepedia authored card H3 (was golden 20.35px; owner decision 2026-12-05: display sizes exact)
         '2xl': [rem(3), { lineHeight: String(LH.snug) }],     // 22.95px
         '3xl': ['1.875rem', { lineHeight: '2.25rem' }],       // 30px  mobile H1 / mobile H2 / CTA H2
         '4xl': ['2.25rem', { lineHeight: '2.5rem' }],         // 36px  desktop H2

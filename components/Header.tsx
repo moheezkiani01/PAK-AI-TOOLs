@@ -83,9 +83,9 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 bg-[var(--c-header)] backdrop-blur-md border-b border-[var(--c-header-border)] shadow-xs transition-colors">
-        <div className="max-w-[1376px] mx-auto px-3 sm:px-6 lg:px-4 xl:px-6 h-[98px] flex items-center justify-between gap-1.5 xl:gap-4">
+        <div className="max-w-[1400px] mx-auto px-3 h-16 sm:h-20 lg:h-[98px] flex items-center justify-between gap-1.5 xl:gap-4">
           {/* Brand Logo & Name */}
-          <Link href="/" className="flex items-center space-x-2 sm:space-x-2.5 min-w-0 min-h-[44px] group">
+          <Link href="/" className="flex items-center space-x-2 sm:space-x-2.5 shrink-0 min-h-[44px] group">
             <img
               src="/logo-96.webp"
               alt="PakAITools Logo"
@@ -94,7 +94,7 @@ export function Header() {
               className="w-8.5 h-8.5 rounded-lg object-contain transition-transform group-hover:scale-105 flex-shrink-0"
             />
             <div className="flex min-w-0">
-              <span className="font-bold text-lg md:text-xl tracking-tight text-text leading-tight truncate">
+              <span className="font-bold text-lg md:text-xl tracking-tight text-text leading-tight whitespace-nowrap">
                 {SITE.name}
               </span>
             </div>
@@ -161,11 +161,12 @@ export function Header() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
-            {/* Search Button */}
+            {/* Search Button — desktop only (below lg only the logo +
+                hamburger show, so the logo never truncates) */}
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex items-center space-x-2 p-2 xl:px-2.5 sm:py-2 rounded-xl border border-separator text-text-secondary hover:text-text bg-bg-card hover:bg-bg-subtle transition-colors min-h-[40px] min-w-[40px] justify-center text-xs font-medium"
+              className="hidden lg:flex items-center space-x-2 p-2 xl:px-2.5 sm:py-2 rounded-xl border border-separator text-text-secondary hover:text-text bg-bg-card hover:bg-bg-subtle transition-colors min-h-[40px] min-w-[40px] justify-center text-xs font-medium"
               aria-label="Search plans (Ctrl+K)"
             >
               <Search className="w-4 h-4 text-text-tertiary" />
@@ -174,11 +175,14 @@ export function Header() {
               </kbd>
             </button>
 
-            {/* Currency toggle */}
-            <CurrencyToggle />
+            {/* Currency toggle — desktop only; mobile users switch
+                currency from the desktop site, the toggle stays on lg+ */}
+            <div className="hidden lg:block">
+              <CurrencyToggle />
+            </div>
 
             {/* Theme toggle (Desktop) */}
-            <div className="hidden sm:block">
+            <div className="hidden lg:block">
               <ThemeToggle />
             </div>
 
@@ -194,19 +198,8 @@ export function Header() {
               <span>Chat on WhatsApp</span>
             </a>
 
-            {/* Mobile Home Icon */}
-            <Link
-              href="/"
-              aria-label="Home"
-              aria-current={pathname === '/' ? 'page' : undefined}
-              className={`lg:hidden p-2 rounded-xl border border-separator text-text min-h-[40px] min-w-[40px] flex items-center justify-center bg-bg-card hover:bg-bg-subtle transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                pathname === '/' ? 'text-accent border-accent/40 bg-accent/5' : ''
-              }`}
-            >
-              <Home className="w-4 h-4" aria-hidden="true" />
-            </Link>
-
-            {/* Mobile hamburger button */}
+            {/* Mobile hamburger button — the only right-side control
+                below lg, next to the logo */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
