@@ -3,10 +3,10 @@ name: Scheduled Rebuild & Deploy
 on:
  push:
   branches: [main]
-   schedule:
+ schedule:
     # Runs at 00:00 UTC on the 1st and 15th of every month (every ~15 days, well under the 30-day requirement)
     - cron: '0 0 1,15 * *'
-  workflow_dispatch:
+ workflow_dispatch:
 
 jobs:
   build-and-deploy:
