@@ -2,6 +2,9 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getComparisons, getComparisonHub } from '@/lib/data';
+import { getBrandGridData } from '@/lib/brand-grid';
+import { BlueHero } from '@/components/BlueHero';
+import { ComparePicker } from '@/components/ComparePicker';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
 import { ArrowRight, Scale, CheckCircle2, ShieldCheck } from 'lucide-react';
@@ -10,7 +13,7 @@ import { buildWhatsAppLink, getGeneralWhatsAppMessage } from '@/lib/whatsapp';
 import { baseOg } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Compare Software Plans in Pakistan',
+  title: 'Compare AI Tools in Pakistan',
   description:
     'Compare ChatGPT, Claude, Kling AI, ElevenLabs, Adobe, CapCut, VPNs, Netflix, Spotify & Pakistan eSIM plans side by side in PKR. Local payment & warranty.',
   alternates: {
@@ -32,6 +35,8 @@ export const metadata: Metadata = {
 export default function CompareHubPage() {
   const hub = getComparisonHub();
   const comparisons = getComparisons();
+  const groups = getBrandGridData();
+  const brands = groups.flatMap((g) => g.brands);
 
   const breadcrumbs = [
     { name: 'Home', url: '/' },
@@ -68,31 +73,34 @@ export default function CompareHubPage() {
     categoriesMap.set(item.category, list);
   }
 
+  const popularComparisons = comparisons.slice(0, 6);
+
   return (
-    <div className="space-y-6 md:space-y-8 py-2 max-w-5xl mx-auto">
+    <div className="space-y-6 md:space-y-8">
       <JsonLd schema={schema} />
       <Breadcrumbs items={breadcrumbs} />
+      <BlueHero
+        pill={`${comparisons.length} in-depth comparisons`}
+        title="Compare AI Tools"
+        subtitle="Same job, different tools — pick two and see the PKR prices, durations and warranties side by side, before you pay."
+      />
 
-      {/* Hero / Header */}
-      <section className="space-y-3">
-        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-accent-soft text-accent text-xs font-bold uppercase tracking-wider">
-          <Scale className="w-3.5 h-3.5" />
-          <span>Commercial Investigation Guides</span>
-        </div>
-        <h1 className="text-h1-sm md:text-h1 font-black text-text tracking-tight">
-          {hub?.h1 || 'Compare AI Tools, Software & Subscriptions in Pakistan (PKR Price & Plan Guide)'}
-        </h1>
-        <p className="text-base md:text-lg text-text-secondary leading-relaxed max-w-measure">
-          {(hub?.intro ||
-            'Not sure which AI subscription, creative suite, VPN, or streaming plan fits your budget in Pakistan? Use PakAITools\' side-by-side comparison guides to compare exact PKR prices, durations, warranty terms, device limits, and own-account upgrade vs. ready-account options.').replace(/\*\*/g, '')}
-        </p>
+      {/* Tool selectors */}
+      <section aria-labelledby="compare-picker" className="space-y-3">
+        <h2 id="compare-picker" className="text-h2-sm md:text-h2 font-bold text-text">
+          Pick two tools to compare
+        </h2>
+        <ComparePicker
+          brands={brands}
+          comparisons={comparisons.map((c) => ({ slug: c.slug, title: c.h1 || c.seoTitle || c.slug }))}
+        />
       </section>
 
       {/* Trust Highlights */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl border border-separator bg-bg-card text-xs md:text-sm font-semibold text-text-secondary">
         <div className="flex items-center space-x-2">
           <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0" />
-          <span>20 In-Depth Comparisons</span>
+          <span>{comparisons.length} In-Depth Comparisons</span>
         </div>
         <div className="flex items-center space-x-2">
           <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0" />
@@ -104,12 +112,51 @@ export default function CompareHubPage() {
         </div>
       </div>
 
-      {/* Comparisons Grouped by Category */}
+      {/* Popular Comparisons */}
+      <section aria-labelledby="compare-popular" className="space-y-3">
+        <h2 id="compare-popular" className="text-h2-sm md:text-h2 font-bold text-text">
+          Popular Comparisons
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          {popularComparisons.map((comp) => (
+            <article
+              key={comp.slug}
+              className="p-4 sm:p-5 rounded-2xl border border-separator bg-bg-card hover:border-accent hover:shadow-card transition-all flex flex-col justify-between"
+            >
+              <div>
+                <span className="text-xs font-bold text-accent uppercase tracking-wider block mb-1">
+                  {comp.category}
+                </span>
+                <h3 className="text-base md:text-lg font-bold text-text leading-snug mb-2">
+                  <Link href={`/compare/${comp.slug}/`} className="hover:text-accent hover:underline">
+                    {comp.h1 || comp.seoTitle}
+                  </Link>
+                </h3>
+                <p className="text-xs md:text-sm text-text-secondary line-clamp-3 leading-relaxed mb-4">
+                  {(comp.verdict || comp.metaDesc)?.replace(/\*\*/g, '')}
+                </p>
+              </div>
+              <div className="pt-3 border-t border-separator/60 flex items-center justify-between">
+                <span className="text-xs text-text-tertiary">{comp.faqs.length} FAQs included</span>
+                <Link
+                  href={`/compare/${comp.slug}/`}
+                  className="inline-flex items-center text-xs font-bold text-accent hover:underline"
+                >
+                  Compare plans <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* All Comparisons Grouped by Category */}
       <div className="space-y-6">
         {Array.from(categoriesMap.entries()).map(([catName, items]) => (
           <section key={catName} className="space-y-3">
             <div className="flex items-center justify-between border-b border-separator pb-2">
               <h2 className="text-h2-sm md:text-h2 font-bold text-text flex items-center space-x-2">
+                <Scale className="w-5 h-5 text-accent" aria-hidden="true" />
                 <span>{catName}</span>
               </h2>
               <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-bg-subtle text-text-tertiary">
