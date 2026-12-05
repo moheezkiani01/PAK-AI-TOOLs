@@ -84,6 +84,13 @@ const hubUrls = [
   urlXml(`${DOMAIN}/categories/`, lastmodFor('/categories/', categories, staticPagesDateMap['/categories/'] || '2026-11-22')),
   // Price list
   urlXml(`${DOMAIN}/price-list/`, lastmodFor('/price-list/', products, staticPagesDateMap['/price-list/'] || '2026-11-22')),
+  // Futurepedia-pattern directory pages (Phase 1 v2)
+  urlXml(`${DOMAIN}/discover/`, lastmodFor('/discover/', { count: products.length }, '2026-12-05')),
+  urlXml(`${DOMAIN}/ai-tools/`, lastmodFor('/ai-tools/', categories, '2026-12-05')),
+  urlXml(`${DOMAIN}/workflows/`, lastmodFor('/workflows/', { count: 3 }, '2026-12-05')),
+  urlXml(`${DOMAIN}/business/`, lastmodFor('/business/', sitePages.pages?.about, '2026-12-05')),
+  urlXml(`${DOMAIN}/whats-new/`, lastmodFor('/whats-new/', aiNews, '2026-12-05')),
+  urlXml(`${DOMAIN}/learn/`, lastmodFor('/learn/', { count: 10 }, '2026-12-05')),
   // Static pages
   urlXml(`${DOMAIN}/faqs/`, lastmodFor('/faqs/', faqPack, staticPagesDateMap['/faqs/'] || '2026-11-26')),
   urlXml(`${DOMAIN}/payment-methods/`, lastmodFor('/payment-methods/', sitePages.pages?.payment, staticPagesDateMap['/payment-methods/'] || '2026-11-24')),

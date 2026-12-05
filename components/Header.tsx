@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Search, Tag, Home } from 'lucide-react';
+import { Menu, X, Search, Tag, Home, ChevronDown } from 'lucide-react';
 import { SITE } from '@/lib/site.config';
 import { CurrencyToggle } from './CurrencyToggle';
 import { ThemeToggle } from './ThemeToggle';
@@ -67,6 +67,14 @@ export function Header() {
   }, []);
 
   const headerWaUrl = buildWhatsAppLink(getGeneralWhatsAppMessage());
+  const [directoryOpen, setDirectoryOpen] = useState(false);
+
+  // AI Directory dropdown items — Futurepedia pattern, our own pages.
+  const directoryLinks = [
+    { href: '/discover/', label: 'Browse Tools' },
+    { href: '/ai-tools/', label: 'Browse by Category' },
+    { href: '/compare/', label: 'Tool Comparisons' },
+  ];
   const navLinkClass = (active: boolean) =>
     `inline-flex items-center gap-1 xl:gap-2 px-1 xl:px-2.5 py-1.5 rounded-xl transition-colors whitespace-nowrap flex-shrink-0 hover:bg-bg-subtle hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
       active ? 'bg-accent-soft/60 text-accent font-semibold' : ''
@@ -95,24 +103,56 @@ export function Header() {
             </div>
           </Link>
 
-          {/* Desktop Navigation: Futurepedia pattern — AI Directory, Workflow, For Business, What's New, Learn */}
+          {/* Desktop Navigation: Futurepedia pattern — AI Directory dropdown, Workflows, For Business, What's New, Learn */}
           <nav
             aria-label="Main Navigation"
             className="hidden lg:flex flex-1 min-w-0 items-center justify-evenly max-w-[780px] mx-auto gap-0.5 xl:gap-2 text-xs xl:text-[13px] font-medium text-text-secondary whitespace-nowrap"
           >
-            <Link href="/#ai-directory" className={navLinkClass(false)}>
-              <span>AI Directory</span>
+            <div
+              className="relative"
+              onMouseEnter={() => setDirectoryOpen(true)}
+              onMouseLeave={() => setDirectoryOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setDirectoryOpen((v) => !v)}
+                aria-expanded={directoryOpen}
+                aria-haspopup="true"
+                className={navLinkClass(pathname === '/discover/' || pathname === '/ai-tools/' || pathname === '/compare/')}
+              >
+                <span>AI Directory</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform ${directoryOpen ? 'rotate-180' : ''}`}
+                  aria-hidden="true"
+                />
+              </button>
+              {directoryOpen && (
+                <div className="absolute left-0 top-full pt-1 z-50">
+                  <div className="w-56 rounded-2xl border border-separator bg-bg-card shadow-card p-2 space-y-0.5">
+                    {directoryLinks.map((l) => (
+                      <Link
+                        key={l.href}
+                        href={l.href}
+                        onClick={() => setDirectoryOpen(false)}
+                        className="block px-3 py-2.5 rounded-xl text-xs font-semibold text-text hover:bg-bg-subtle hover:text-accent transition-colors"
+                      >
+                        {l.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+            <Link href="/workflows/" className={navLinkClass(pathname === '/workflows/')}>
+              <span>Workflows</span>
             </Link>
-            <Link href="/#workflow" className={navLinkClass(false)}>
-              <span>Workflow</span>
-            </Link>
-            <Link href="/#for-business" className={navLinkClass(false)}>
+            <Link href="/business/" className={navLinkClass(pathname === '/business/')}>
               <span>For Business</span>
             </Link>
-            <Link href="/#whats-new" className={navLinkClass(false)}>
+            <Link href="/whats-new/" className={navLinkClass(pathname === '/whats-new/')}>
               <span>What&apos;s New</span>
             </Link>
-            <Link href="/#learn" className={navLinkClass(false)}>
+            <Link href="/learn/" className={navLinkClass(pathname === '/learn/')}>
               <span>Learn</span>
             </Link>
           </nav>
@@ -252,11 +292,13 @@ export function Header() {
                   <span>Home</span>
                 </Link>
                 {[
-                  { href: '/#ai-directory', label: 'AI Directory' },
-                  { href: '/#workflow', label: 'Workflow' },
-                  { href: '/#for-business', label: 'For Business' },
-                  { href: '/#whats-new', label: "What's New" },
-                  { href: '/#learn', label: 'Learn' },
+                  { href: '/discover/', label: 'Browse Tools' },
+                  { href: '/ai-tools/', label: 'Browse by Category' },
+                  { href: '/compare/', label: 'Tool Comparisons' },
+                  { href: '/workflows/', label: 'Workflows' },
+                  { href: '/business/', label: 'For Business' },
+                  { href: '/whats-new/', label: "What's New" },
+                  { href: '/learn/', label: 'Learn' },
                 ].map((l) => (
                   <Link
                     key={l.href}

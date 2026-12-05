@@ -34,6 +34,19 @@ if (!fs.existsSync(homeHtmlPath)) {
 
 const homeHtml = fs.readFileSync(homeHtmlPath, 'utf8');
 
+// Phase 1 v2: the brand/popular/category link sections moved off the slim
+// homepage onto their own Futurepedia-pattern pages.
+const discoverHtmlPath = path.join(OUT_DIR, 'discover', 'index.html');
+const aiToolsHtmlPath = path.join(OUT_DIR, 'ai-tools', 'index.html');
+for (const p of [discoverHtmlPath, aiToolsHtmlPath]) {
+  if (!fs.existsSync(p)) {
+    error(`Directory page HTML not found at ${p}. Run build first.`);
+    process.exit(1);
+  }
+}
+const discoverHtml = fs.readFileSync(discoverHtmlPath, 'utf8');
+const aiToolsHtml = fs.readFileSync(aiToolsHtmlPath, 'utf8');
+
 // 1. Collect all sitemap URLs
 const sitemapUrls = new Set();
 const sitemapDir = fs.existsSync(path.join(OUT_DIR, 'sitemap.xml')) ? OUT_DIR : PUBLIC_DIR;
@@ -50,17 +63,21 @@ for (const smFile of sitemapFiles) {
 }
 ok(`Loaded ${sitemapUrls.size} unique canonical URLs across ${sitemapFiles.length} sitemaps`);
 
-// 2. Extract the link sections of the slim homepage:
-//    home-brands (quick brand links), home-popular (best-seller plans), home-categories (15 category tiles)
+// 2. Extract the link sections from the directory pages:
+//    home-brands (trending brands) + home-popular (best-seller plans) live on /discover/
+//    home-categories (15 category tiles) lives on /ai-tools/
 const sectionRegex = /<section aria-labelledby="(home-brands|home-popular|home-categories)"[^>]*>([\s\S]*?)<\/section>/g;
-const sections = [...homeHtml.matchAll(sectionRegex)];
+const sections = [
+  ...discoverHtml.matchAll(sectionRegex),
+  ...aiToolsHtml.matchAll(sectionRegex),
+];
 
 if (sections.length === 0) {
-  error('No homepage link sections (home-brands / home-popular / home-categories) found in out/index.html');
+  error('No directory link sections (home-brands / home-popular / home-categories) found in out/discover/ or out/ai-tools/');
 } else if (sections.length < 3) {
-  error(`Expected 3 homepage link sections, found ${sections.length}`);
+  error(`Expected 3 directory link sections, found ${sections.length}`);
 } else {
-  ok(`Found ${sections.length} homepage link sections (brands, popular plans, categories)`);
+  ok(`Found ${sections.length} directory link sections (brands, popular plans, categories)`);
 }
 
 let checkedCards = 0;
@@ -76,6 +93,10 @@ for (const section of sections) {
   for (const linkMatch of linkMatches) {
     const href = linkMatch[1];
     const linkInner = linkMatch[2];
+
+    // Discover tab links (?tab=popular / ?tab=new) are real links to the
+    // same page — skip them here; the link crawler audit verifies them.
+    if (href.includes('?tab=')) continue;
 
     // Check for query parameters or anchors
     if (href.includes('?') || href.includes('#')) {
@@ -103,7 +124,7 @@ for (const section of sections) {
     const relPath = href.replace(/^\//, '').replace(/\/$/, '');
     const targetFile = path.join(OUT_DIR, relPath, 'index.html');
     if (!fs.existsSync(targetFile)) {
-      error(`Broken link on homepage: ${href} -> File does not exist: ${targetFile}`);
+      error(`Broken link on directory page: ${href} -> File does not exist: ${targetFile}`);
       continue;
     }
 
@@ -141,7 +162,7 @@ for (const section of sections) {
   }
 }
 
-ok(`Verified ${checkedCards} homepage brand / plan / category links`);
+ok(`Verified ${checkedCards} directory brand / plan / category links`);
 ok(`Verified ${checkedViewAlls} "view all" links`);
 
 // 3. Verify ItemList JSON-LD on homepage

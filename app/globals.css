@@ -26,16 +26,18 @@
   --measure: 36.9324rem;
 
   --c-bg: #ffffff;
-  --c-bg2: #f3f6f5;
-  --c-bg3: #e6ecea;
-  --c-text: #101614;
-  --c-text2: #44514d;
-  --c-text3: #5a6763;
-  --c-sep: #d3dcd9;
+  --c-bg2: #f1f5f9;
+  --c-bg3: #e2e8f0;
+  --c-text: #0f172a;
+  --c-text2: #475569;
+  --c-text3: #64748b;
+  --c-sep: #e2e8f0;
 
-  --c-accent: #0a6b5b;
+  /* Futurepedia-pattern blue accent (was teal). Applies site-wide so the
+     store, hubs and product pages match the new blue homepage. */
+  --c-accent: #2563eb;
   --c-on-accent: #ffffff;
-  --c-accent-soft: #dff2ee;
+  --c-accent-soft: #dbeafe;
   --c-ok: #17794a;
   --c-warn: #8f5300;
   --c-glass: rgba(255, 255, 255, 0.85);
@@ -48,16 +50,16 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --c-bg: #0b0f0e;
-    --c-bg2: #141a18;
-    --c-bg3: #1d2522;
-    --c-text: #eef3f1;
-    --c-text2: #b6c3be;
-    --c-text3: #97a7a1;
-    --c-sep: #2a3531;
-    --c-accent: #4cc9b0;
-    --c-on-accent: #04201b;
-    --c-accent-soft: #11302a;
+    --c-bg: #0f172a;
+    --c-bg2: #1e293b;
+    --c-bg3: #334155;
+    --c-text: #f1f5f9;
+    --c-text2: #cbd5e1;
+    --c-text3: #94a3b8;
+    --c-sep: #1e293b;
+    --c-accent: #60a5fa;
+    --c-on-accent: #0f172a;
+    --c-accent-soft: #172554;
     --c-ok: #4fd08a;
     --c-warn: #f0b24a;
     --c-glass: rgba(11, 15, 14, 0.85);
@@ -67,16 +69,16 @@
 }
 
 :root[data-theme="dark"] {
-  --c-bg: #0b0f0e;
-  --c-bg2: #141a18;
-  --c-bg3: #1d2522;
-  --c-text: #eef3f1;
-  --c-text2: #b6c3be;
-  --c-text3: #97a7a1;
-  --c-sep: #2a3531;
-  --c-accent: #4cc9b0;
-  --c-on-accent: #04201b;
-  --c-accent-soft: #11302a;
+  --c-bg: #0f172a;
+  --c-bg2: #1e293b;
+  --c-bg3: #334155;
+  --c-text: #f1f5f9;
+  --c-text2: #cbd5e1;
+  --c-text3: #94a3b8;
+  --c-sep: #1e293b;
+  --c-accent: #60a5fa;
+  --c-on-accent: #0f172a;
+  --c-accent-soft: #172554;
   --c-ok: #4fd08a;
   --c-warn: #f0b24a;
   --c-glass: rgba(11, 15, 14, 0.85);
@@ -86,15 +88,15 @@
 
 :root[data-theme="light"] {
   --c-bg: #ffffff;
-  --c-bg2: #f3f6f5;
-  --c-bg3: #e6ecea;
-  --c-text: #101614;
-  --c-text2: #44514d;
-  --c-text3: #5a6763;
-  --c-sep: #d3dcd9;
-  --c-accent: #0a6b5b;
+  --c-bg2: #f1f5f9;
+  --c-bg3: #e2e8f0;
+  --c-text: #0f172a;
+  --c-text2: #475569;
+  --c-text3: #64748b;
+  --c-sep: #e2e8f0;
+  --c-accent: #2563eb;
   --c-on-accent: #ffffff;
-  --c-accent-soft: #dff2ee;
+  --c-accent-soft: #dbeafe;
   --c-ok: #17794a;
   --c-warn: #8f5300;
   --c-glass: rgba(255, 255, 255, 0.85);

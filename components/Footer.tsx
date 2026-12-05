@@ -35,18 +35,43 @@ export function Footer() {
             </h3>
             <ul className="space-y-2 text-xs md:text-sm">
               <li>
-                <Link href="/price-list/" className="hover:text-accent transition-colors">
-                  Full Price List
+                <Link href="/discover/" className="hover:text-accent transition-colors">
+                  Discover AI Tools
+                </Link>
+              </li>
+              <li>
+                <Link href="/ai-tools/" className="hover:text-accent transition-colors">
+                  All AI Tool Categories
                 </Link>
               </li>
               <li>
                 <Link href="/compare/" className="hover:text-accent transition-colors">
-                  Product Comparisons
+                  Tool Comparisons
                 </Link>
               </li>
               <li>
-                <Link href="/categories/" className="hover:text-accent transition-colors">
-                  All Categories
+                <Link href="/workflows/" className="hover:text-accent transition-colors">
+                  AI Workflows
+                </Link>
+              </li>
+              <li>
+                <Link href="/business/" className="hover:text-accent transition-colors">
+                  For Business
+                </Link>
+              </li>
+              <li>
+                <Link href="/whats-new/" className="hover:text-accent transition-colors">
+                  What&apos;s New
+                </Link>
+              </li>
+              <li>
+                <Link href="/learn/" className="hover:text-accent transition-colors">
+                  Learn
+                </Link>
+              </li>
+              <li>
+                <Link href="/price-list/" className="hover:text-accent transition-colors">
+                  Full Price List
                 </Link>
               </li>
               <li>
@@ -103,6 +128,12 @@ export function Footer() {
 
           {/* Col 5: Brand Note */}
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
+            <h3 className="font-bold text-text text-sm uppercase tracking-wider mb-4">
+              PakAITools
+            </h3>
+            <p className="text-xs text-text-tertiary leading-relaxed mb-3">
+              AI tools and digital subscriptions in Pakistan, priced in PKR. No signup — order on WhatsApp.
+            </p>
             <h3 className="font-bold text-text text-sm uppercase tracking-wider mb-4">
               About Store
             </h3>
