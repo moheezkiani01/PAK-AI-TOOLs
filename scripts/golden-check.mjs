@@ -3,6 +3,13 @@
  * Verifies the BUILT site (out/) follows the golden ratio. Run after `next build`:
  *   node scripts/golden-check.mjs
  * Exit code 1 if any hard check fails. Tolerance: 0.5%.
+ *
+ * DISPLAY HEADINGS (owner decision 2026-12-05): H1/H2 do NOT follow the golden
+ * ratio — they use Futurepedia's authored sizes exactly (H1 72px / H2 36px /
+ * CTA H2 48px desktop, 30px mobile), so the type-scale section below validates
+ * those exact sizes instead of PHI ratios. Everything else (paragraph
+ * line-height, article column, reading measure, product split, micro-text,
+ * legacy widths) is still checked against the golden ratio.
  */
 import fs from 'fs';
 import path from 'path';
@@ -26,12 +33,25 @@ const rule = (cls) => {
 const rem = (cls, prop = 'font-size') => { const m = rule(cls).match(new RegExp(prop + ':([\\d.]+)rem')); return m ? parseFloat(m[1]) : NaN; };
 const num = (cls, prop) => { const m = rule(cls).match(new RegExp(prop + ':([\\d.]+)(?![\\d.]*rem|[\\d.]*px)')); return m ? parseFloat(m[1]) : NaN; };
 
-console.log('--- Type scale ---');
+console.log('--- Type scale (Futurepedia authored display sizes, owner decision 2026-12-05) ---');
+// Display headings use exact authored sizes, not PHI ratios (see header comment).
+const exact = (cls, expectedRem, label) => {
+  const got = rem(cls);
+  line(Math.abs(got - expectedRem) <= 0.01, `${label} = ${(got * 16).toFixed(2)}px (expected ${(expectedRem * 16).toFixed(0)}px)`);
+};
 const h1 = rem('md:text-h1'), h2 = rem('md:text-h2'), base = rem('text-base'), h1s = rem('text-h1-sm'), h2s = rem('text-h2-sm');
-line(near(h1 / h2, PHI), `H1/H2 desktop = ${(h1 / h2).toFixed(3)} (${(h1 * 16).toFixed(2)}px / ${(h2 * 16).toFixed(2)}px)`);
-line(near(h2 / base, PHI), `H2/body desktop = ${(h2 / base).toFixed(3)} (${(h2 * 16).toFixed(2)}px / ${(base * 16).toFixed(2)}px)`);
-line(near(h1s / h2s, PHI), `H1/H2 mobile = ${(h1s / h2s).toFixed(3)} (${(h1s * 16).toFixed(2)}px / ${(h2s * 16).toFixed(2)}px)`);
-line(near(rem('text-xs') * PHI * PHI, h1s) || near(rem('text-xs') * PHI, rem('text-h2-sm')), `Caption x PHI = mobile H2 (${(rem('text-xs') * 16).toFixed(2)}px -> ${(rem('text-h2-sm') * 16).toFixed(2)}px)`);
+exact('md:text-h1', 4.5, 'H1 desktop (md:text-h1)');
+exact('text-h1-sm', 1.875, 'H1 mobile (text-h1-sm)');
+exact('md:text-h2', 2.25, 'H2 desktop (md:text-h2)');
+exact('text-h2-sm', 1.875, 'H2 mobile (text-h2-sm)');
+exact('lg:text-7xl', 4.5, 'H1 desktop via lg:text-7xl (hero)');
+exact('md:text-6xl', 3.75, 'H1 at md breakpoint (md:text-6xl)');
+exact('md:text-5xl', 3, 'Bottom-CTA H2 desktop (md:text-5xl)');
+// (md:text-4xl is not emitted — no element uses it directly. H2s render at the
+// same 36px via the md:text-h2 token, checked above.)
+exact('text-base', 1, 'Body text (text-base)');
+line(h1 === h2 * 2 && h1s === 1.875 && h2s === 1.875, `H1/H2 desktop = ${(h1 / h2).toFixed(3)} (${(h1 * 16).toFixed(2)}px / ${(h2 * 16).toFixed(2)}px), mobile H1/H2 = ${(h1s * 16).toFixed(0)}px / ${(h2s * 16).toFixed(0)}px`);
+line(Math.abs(base - 1) <= 0.01, `Body text = ${(base * 16).toFixed(2)}px`);
 
 console.log('--- Line height ---');
 const rel = num('leading-relaxed', 'line-height');
@@ -49,11 +69,17 @@ const walk = (d, o = []) => { for (const f of fs.readdirSync(d)) { const p = pat
 let badH1 = 0, micro = 0, pages = 0, legacyWidth = 0;
 for (const f of walk(OUT)) {
   const h = fs.readFileSync(f, 'utf8'); pages++;
-  for (const m of h.matchAll(/<h1[^>]*class="([^"]*)"/g)) if (!/\btext-h1-sm\b/.test(m[1]) || !/\bmd:text-h1\b/.test(m[1])) badH1++;
+  // H1s use either the semantic heading tokens (text-h1-sm / md:text-h1 = 30/72px)
+  // or Futurepedia's authored responsive steps (text-3xl ... lg:text-7xl = 30/72px).
+  for (const m of h.matchAll(/<h1[^>]*class="([^"]*)"/g)) {
+    const ok = (/\btext-h1-sm\b/.test(m[1]) && /\bmd:text-h1\b/.test(m[1]))
+      || (/\btext-3xl\b/.test(m[1]) && /\blg:text-7xl\b/.test(m[1]));
+    if (!ok) badH1++;
+  }
   micro += (h.match(/text-\[(?:10|11)px\]/g) || []).length;
   legacyWidth += (h.match(/\bmax-w-(?:3xl|4xl)\b/g) || []).length;
 }
-line(badH1 === 0, `All H1s use the golden heading tokens (${badH1} violations across ${pages} pages)`);
+line(badH1 === 0, `All H1s use the exact display sizes (30px mobile / 72px desktop, ${badH1} violations across ${pages} pages)`);
 line(micro === 0, `No text below 12.58px (${micro} micro-text usages)`);
 line(legacyWidth === 0, `No legacy max-w-3xl/4xl containers (${legacyWidth})`);
 

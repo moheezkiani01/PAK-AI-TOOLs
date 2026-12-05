@@ -1,9 +1,12 @@
 import React from 'react';
 
 /**
- * Futurepedia-pattern blue hero: full-width royal-blue gradient, white bold
- * headline, translucent pill, white / outline buttons. The H1 must keep the
- * golden heading tokens (text-h1-sm / md:text-h1) — golden-check enforces them.
+ * Futurepedia exact hero: 135deg gradient #5b7fec -> #567beb -> #4871ea,
+ * glow orbs, bottom fade to page background, translucent pill, white bold
+ * Plus Jakarta Sans headline.
+ * H1 uses Futurepedia's authored responsive sizes exactly
+ * (text-3xl sm:text-4xl md:text-6xl lg:text-7xl = 30/36/60/72px);
+ * golden-check.mjs validates these exact sizes (owner decision 2026-12-05).
  */
 export function BlueHero({
   pill,
@@ -17,15 +20,29 @@ export function BlueHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="-mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-10 md:py-14 text-center bg-[linear-gradient(135deg,#4F6DF5,#2563EB_55%,#1D4ED8)]">
-      <div className="max-w-article mx-auto space-y-4">
-        <p className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/15 text-white text-xs font-bold tracking-wide border border-white/25">
+    <section className="relative overflow-hidden -mx-4 sm:-mx-6 lg:-mx-8 -mt-24 px-4 sm:px-6 lg:px-8 pt-28 pb-16 md:pt-32 md:pb-48 lg:pt-40 text-center bg-[linear-gradient(135deg,#5b7fec_0%,#567beb_50%,#4871ea_100%)] dark:bg-[linear-gradient(135deg,#3d5bd8_0%,#315fe7_50%,#2a4bc0_100%)]">
+      {/* Glow orbs */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -left-24 h-[600px] w-[600px] rounded-full bg-white/5 blur-[120px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-32 -right-24 h-[500px] w-[500px] rounded-full bg-white/10 blur-[100px]"
+      />
+      {/* Bottom fade to page background */}
+      <div
+        aria-hidden="true"
+        className="hero-fade pointer-events-none absolute inset-x-0 bottom-0 h-96"
+      />
+      <div className="relative max-w-6xl mx-auto space-y-4">
+        <p className="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-white/20 bg-white/10 backdrop-blur text-white text-sm font-medium">
           {pill}
         </p>
-        <h1 className="text-h1-sm md:text-h1 font-black text-white tracking-tight leading-tight">
+        <h1 className="font-display text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[1.05]">
           {title}
         </h1>
-        <p className="text-base md:text-lg text-blue-100 leading-relaxed max-w-measure mx-auto">
+        <p className="text-base leading-relaxed text-white max-w-2xl mx-auto">
           {subtitle}
         </p>
         {children && <div className="pt-1">{children}</div>}

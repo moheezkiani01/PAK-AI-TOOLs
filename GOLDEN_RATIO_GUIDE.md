@@ -6,6 +6,8 @@
 
 > **Honest note.** The golden ratio is a design guideline, not a Google ranking factor. The real benefits here are a consistent visual rhythm, more readable text (no more 10 to 11px text, shorter line length) and one design system instead of ~1,850 ad-hoc classes. The system keeps legibility rules above mathematical purity (section 7).
 
+> **Amendment 2026-12-05 (owner decision).** Display headings no longer follow the golden scale: H1 = 72px desktop / 30px mobile, H2 = 36px desktop / 30px mobile, bottom-CTA H2 = 48px desktop — Futurepedia's authored sizes, exactly. `tailwind.config.ts` (fontSize `3xl/4xl/5xl/6xl/7xl` + semantic `h1/h1-sm/h2/h2-sm` tokens) and `scripts/golden-check.mjs` (type-scale section now validates these exact sizes) were updated to match. Everything else in this guide — paragraph line-height 1.618, article column 791px, reading measure, product split, micro-text and legacy-width rules — still applies unchanged.
+
 ---
 
 ## 1. The idea: one scale for everything
@@ -21,13 +23,13 @@ M(n) = 16px x phi^(n/4)        every 4 steps = exactly x 1.618
 | -2 | 12.58 | captions, badges, labels (smallest allowed text) |
 | -1 | 14.19 | UI text (buttons, chips, card descriptions) |
 | 0 | 16.00 | body text |
-| 2 | 20.35 | mobile H2, lead text |
-| 4 | **25.89** | desktop H2 = body x phi |
-| 6 | 32.93 | mobile H1 = mobile H2 x phi |
-| 8 | **41.89** | desktop H1 = H2 x phi |
+| 2 | 20.35 | lead text |
+| 4 | **36** | desktop H2 (Futurepedia authored size, see amendment above) |
+| 6 | 30 | mobile H1 / mobile H2 (Futurepedia authored size) |
+| 8 | **72** | desktop H1 (Futurepedia authored size) |
 | 12 | 67.78 | header height, display sizes (= body x phi^3) |
 
-Everything on the site snaps to this scale: **H1 : H2 : body = phi^2 : phi : 1** on desktop, and **H1 : H2 = phi** on mobile.
+Everything on the site snaps to this scale, **except display headings**: H1 : H2 : body = **72 : 36 : 16** on desktop (2 : 1), and H1 = H2 = 30px on mobile (Futurepedia authored sizes, amendment 2026-12-05).
 
 **Why this approach works with little risk.** Your existing Tailwind values (12, 14, 16, 18, 20, 24, 30, 36, 48 px) already sit within about 7% of this scale, so the site looks almost the same but every value is now a golden step. The scales are **overridden in `tailwind.config.ts`**, so about 1,850 existing class usages (`p-4`, `text-sm`, `rounded-xl`, `gap-3`...) change automatically with no per-file edits. Only about 85 structural edits (headings, widths, one grid) are done by a codemod.
 
@@ -39,9 +41,10 @@ Everything on the site snaps to this scale: **H1 : H2 : body = phi^2 : phi : 1**
 |---|---|---|
 | Body text | 16px, line height **1.618** (`leading-relaxed`) | paragraphs |
 | UI text | 14.19px (`text-sm`), 12.58px (`text-xs`) | line height 1.435 (= phi^3/4) |
-| H1 | 41.89px desktop / 32.93px mobile | new classes `text-h1`, `text-h1-sm` |
-| H2 | 25.89px desktop / 20.35px mobile | new classes `text-h2`, `text-h2-sm` |
-| Heading line height | 1.128 (H1), 1.272 (H2) | phi^(1/4), phi^(2/4) |
+| H1 | 72px desktop / 30px mobile | Futurepedia authored sizes: classes `text-3xl sm:text-4xl md:text-6xl lg:text-7xl`, or tokens `text-h1-sm` / `md:text-h1` |
+| H2 | 36px desktop / 30px mobile | Futurepedia authored sizes: classes `text-3xl md:text-4xl`, or tokens `text-h2-sm` / `md:text-h2` |
+| Bottom-CTA H2 | 48px desktop / 30px mobile | classes `text-3xl md:text-5xl` |
+| Heading line height | 1.05 (H1), 1.272 (H2) | Futurepedia H1 leading 1.05; H2 phi^(2/4) |
 | Spacing | every Tailwind step snaps to M(n) | e.g. `p-4` = 16px, `p-3` = 12.58px, `p-6` = 22.95px, `p-8` = 32.93px |
 | Radii | M(n): 7.77, 12.58, 16, 22.95 | `rounded-lg/xl/2xl/3xl` |
 | Header height | `h-16` = 67.78px | = 16 x phi^3 |
@@ -121,15 +124,18 @@ Expected output ends with `Golden ratio checks passed` after `ALL VALIDATIONS PA
 
 | Check | Target | Result |
 |---|---|---|
-| H1 / H2 desktop | 1.618 | 41.89 / 25.89 = 1.618 |
-| H2 / body desktop | 1.618 | 25.89 / 16 = 1.618 |
-| H1 / H2 mobile | 1.618 | 32.93 / 20.35 = 1.618 |
-| Caption to mobile H2 | 12.58 to 20.35 | 1.618 |
+| H1 desktop | 72px | exact Futurepedia size (was 41.89px golden) |
+| H2 desktop | 36px | exact Futurepedia size (was 25.89px golden) |
+| H1 mobile | 30px | exact Futurepedia size (was 32.93px golden) |
+| H2 mobile | 30px | exact Futurepedia size (was 20.35px golden) |
+| Bottom-CTA H2 desktop | 48px | exact Futurepedia size |
+| H1 / H2 desktop | 2.0 | 72 / 36 = 2.0 (golden PHI ratio no longer applies to display headings) |
+| Caption to mobile H2 | 12.58 to 30 | caption size unchanged; mobile H2 is now the authored 30px |
 | Paragraph line height | 1.618 | 1.618 |
 | Article column | 1280 / phi = 791.1px | 791.1px |
 | Reading measure | about 72 characters | 590.9px |
 | Product page split | 1.618fr : 1fr | present |
-| H1s on token classes | 309 pages, 0 violations | 0 |
+| H1s on exact display sizes | all pages, 0 violations | 0 |
 | Text below 12.58px | 0 | 0 |
 | Legacy `max-w-3xl/4xl` | 0 | 0 |
 | Original site on the same checks | n/a | fails 10 of 11 |

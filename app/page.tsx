@@ -95,14 +95,14 @@ export default function HomePage() {
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white text-slate-900 px-6 py-3.5 rounded-xl font-bold text-sm shadow-card hover:opacity-95 transition-all hover:-translate-y-0.5 active:translate-y-0 min-h-[48px] flex items-center"
+              className="bg-white text-[#5a76ca] w-[250px] max-w-full h-[50px] rounded-[10px] font-semibold text-base shadow-card hover:opacity-95 transition-all hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center"
             >
               <WhatsAppIcon className="w-4 h-4 mr-2 text-[#25D366]" />
               Chat on WhatsApp
             </a>
             <Link
               href="/discover/"
-              className="border-2 border-white/70 text-white px-6 py-3.5 rounded-xl font-bold text-sm hover:bg-white/10 transition-all hover:-translate-y-0.5 active:translate-y-0 min-h-[48px] flex items-center"
+              className="border border-white/40 text-white w-[250px] max-w-full h-[50px] rounded-[10px] font-semibold text-base hover:bg-white/10 transition-all hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center"
             >
               <span>Explore AI Tools</span>
               <ArrowRight className="w-4 h-4 ml-2" />
@@ -110,7 +110,7 @@ export default function HomePage() {
           </div>
 
           {/* Trust strip — replaces a "Trusted By" logo row: no borrowed logos. */}
-          <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-6 md:gap-8 pt-2 text-xs font-semibold text-blue-100 list-none p-0 m-0">
+          <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-6 md:gap-8 pt-2 text-xs font-semibold text-[var(--c-trusted)] list-none p-0 m-0">
             <li className="flex items-center space-x-1.5">
               <CreditCard className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
               <span>Pay in PKR locally</span>
@@ -131,12 +131,12 @@ export default function HomePage() {
         </BlueHero>
 
         {/* 2. Features — "Everything You Need to Excel with AI" */}
-        <section aria-labelledby="home-everything" className="space-y-4">
+        <section aria-labelledby="home-everything" className="section-surface -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-12 md:py-20 border-t border-separator space-y-6">
           <div className="text-center max-w-measure mx-auto space-y-2">
-            <h2 id="home-everything" className="text-h2-sm md:text-h2 font-bold text-text">
+            <h2 id="home-everything" className="font-display text-h2-sm md:text-h2 font-bold tracking-tight text-text">
               Everything You Need to Excel with AI
             </h2>
-            <p className="text-sm md:text-base text-text-secondary leading-relaxed">
+            <p className="text-lg text-text-secondary leading-relaxed">
               One place to find the tool, compare its plans, and order it in PKR.
             </p>
           </div>
@@ -160,41 +160,41 @@ export default function HomePage() {
             ].map((c) => (
               <div
                 key={c.t}
-                className="p-4 sm:p-5 rounded-2xl border border-separator bg-bg-card space-y-2"
+                className="p-6 rounded-2xl border border-separator bg-[var(--c-bg2)] space-y-6 min-h-[198px] shadow-none"
               >
                 <span
-                  className="w-10 h-10 rounded-xl bg-accent-soft text-accent flex items-center justify-center"
+                  className="w-12 h-12 rounded-xl bg-[#ecf0fa] dark:bg-[#1c2a4a] text-[#547de9] dark:text-[#7a9bf0] flex items-center justify-center"
                   aria-hidden="true"
                 >
-                  <c.icon className="w-5 h-5" />
+                  <c.icon className="w-6 h-6" />
                 </span>
-                <h3 className="font-bold text-sm md:text-base text-text">{c.t}</h3>
-                <p className="text-xs md:text-sm text-text-secondary leading-relaxed">{c.d}</p>
+                <h3 className="font-semibold text-base text-text-secondary">{c.t}</h3>
+                <p className="text-sm leading-7 text-text-secondary">{c.d}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* 3. Onboarding — "Get Your Personal AI Plan in 3 Minutes" */}
-        <section aria-labelledby="home-plan-3min" className="space-y-4">
+        <section aria-labelledby="home-plan-3min" className="section-surface -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-12 md:py-20 border-t border-separator space-y-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 items-start">
             <div className="space-y-3">
-              <h2 id="home-plan-3min" className="text-h2-sm md:text-h2 font-bold text-text">
-                Get Your Personal AI Plan in 3 Minutes
+              <h2 id="home-plan-3min" className="font-display text-h2-sm md:text-h2 font-bold tracking-tight text-text">
+                Get Your Personal AI Plan in <span className="text-[var(--c-accent-word)]">3 Minutes</span>
               </h2>
-              <p className="text-sm md:text-base text-text-secondary leading-relaxed">
+              <p className="text-lg text-text-secondary leading-relaxed">
                 Tell us what you do and what you need. We point you to the right tools from the
                 88 brands we actually sell — with the PKR price and warranty in front of you.
               </p>
-              <ul className="space-y-1.5 text-xs md:text-sm text-text-secondary list-none p-0 m-0">
+              <ul className="text-base text-text list-none p-0 m-0">
                 {[
                   'A plan made for your role in under 3 minutes',
                   'Tool picks from the 88 brands we actually sell',
                   'PKR prices with warranty, before you pay',
                   'No account, no form — just WhatsApp',
                 ].map((b) => (
-                  <li key={b} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" aria-hidden="true" />
+                  <li key={b} className="flex items-start gap-2 py-2">
+                    <CheckCircle2 className="w-5 h-5 text-[var(--c-accent-check)] flex-shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{b}</span>
                   </li>
                 ))}
@@ -204,7 +204,7 @@ export default function HomePage() {
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-[#25D366] text-white px-6 py-3.5 rounded-xl font-bold text-sm shadow-card hover:opacity-95 transition-all inline-flex items-center min-h-[48px]"
+                  className="bg-accent text-accent-on w-[263px] max-w-full h-12 rounded-lg font-bold text-sm shadow-card hover:opacity-95 transition-all inline-flex items-center justify-center"
                 >
                   <WhatsAppIcon className="w-4 h-4 mr-2" />
                   Chat on WhatsApp
@@ -220,17 +220,17 @@ export default function HomePage() {
               ].map((s, i) => (
                 <li
                   key={s.t}
-                  className="flex gap-3 p-3 sm:p-4 rounded-2xl border border-separator bg-bg-card m-0"
+                  className="flex gap-[17px] p-4 rounded-2xl border border-separator bg-[var(--c-bg2)] m-0 min-h-[76px]"
                 >
                   <span
-                    className="w-7 h-7 rounded-full bg-accent-soft text-accent text-xs font-bold flex items-center justify-center flex-shrink-0"
+                    className="w-9 h-9 md:w-11 md:h-11 rounded-full bg-[#315fe7] text-white text-sm font-bold flex items-center justify-center flex-shrink-0"
                     aria-hidden="true"
                   >
                     {i + 1}
                   </span>
                   <div>
-                    <h3 className="font-bold text-sm text-text">{s.t}</h3>
-                    <p className="text-xs text-text-secondary leading-relaxed mt-0.5">{s.d}</p>
+                    <h3 className="font-semibold text-sm text-text">{s.t}</h3>
+                    <p className="text-sm text-text-secondary leading-relaxed mt-0.5">{s.d}</p>
                   </div>
                 </li>
               ))}
@@ -241,29 +241,29 @@ export default function HomePage() {
         {/* 4. Bottom CTA — blue gradient */}
         <section
           aria-labelledby="home-cta"
-          className="-mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-10 md:py-12 text-center bg-[linear-gradient(135deg,#4F6DF5,#2563EB_55%,#1D4ED8)]"
+          className="-mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-12 md:py-20 text-center bg-[linear-gradient(180deg,#5b7fec_0%,#4871ea_100%)] dark:bg-[linear-gradient(180deg,#3d5bd8_0%,#2a4bc0_100%)] min-h-[436px] flex flex-col items-center justify-center"
         >
-          <div className="max-w-measure mx-auto space-y-3">
-            <h2 id="home-cta" className="text-h2-sm md:text-h2 font-bold text-white">
+          <div className="max-w-2xl mx-auto space-y-3">
+            <h2 id="home-cta" className="font-display text-3xl md:text-5xl font-bold tracking-tight text-white">
               Ready to Transform How You Work with AI?
             </h2>
-            <p className="text-sm md:text-base text-blue-100 leading-relaxed">
+            <p className="text-lg leading-7 text-white">
               Tell us the tool and the plan. We confirm the PKR price and warranty first — you only
               pay after that.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center justify-center gap-4 md:gap-[59px] pt-1">
               <a
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-white text-slate-900 px-6 py-3.5 rounded-xl font-bold text-sm shadow-card hover:opacity-95 transition-all inline-flex items-center min-h-[48px]"
+                className="bg-[#eef2fd] text-[#153eb7] w-[250px] max-w-full h-14 rounded-[10px] font-semibold text-base shadow-card hover:opacity-95 transition-all inline-flex items-center justify-center"
               >
                 <WhatsAppIcon className="w-4 h-4 mr-2 text-[#25D366]" />
                 Chat on WhatsApp
               </a>
               <Link
                 href="/discover/"
-                className="border-2 border-white/70 text-white px-6 py-3.5 rounded-xl font-bold text-sm hover:bg-white/10 transition-all inline-flex items-center min-h-[48px]"
+                className="border border-[#89a3f1] text-white w-[250px] max-w-full h-14 rounded-[10px] font-semibold text-base hover:bg-white/10 transition-all inline-flex items-center justify-center"
               >
                 <span>Browse Tools</span>
                 <ArrowRight className="w-4 h-4 ml-2" />

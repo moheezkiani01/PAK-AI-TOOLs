@@ -152,13 +152,13 @@ export default function LearnPage() {
 
       <section
         aria-labelledby="learn-cta"
-        className="-mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-10 md:py-12 text-center bg-[linear-gradient(135deg,#4F6DF5,#2563EB_55%,#1D4ED8)]"
+        className="-mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-12 md:py-20 text-center bg-[linear-gradient(180deg,#5b7fec_0%,#4871ea_100%)] dark:bg-[linear-gradient(180deg,#3d5bd8_0%,#2a4bc0_100%)] min-h-[436px] flex flex-col items-center justify-center"
       >
-        <div className="max-w-measure mx-auto space-y-3">
-          <h2 id="learn-cta" className="text-h2-sm md:text-h2 font-bold text-white">
+        <div className="max-w-2xl mx-auto space-y-3">
+          <h2 id="learn-cta" className="font-display text-3xl md:text-5xl font-bold tracking-tight text-white">
             Not sure which topic to start with?
           </h2>
-          <p className="text-sm md:text-base text-blue-100 leading-relaxed">
+          <p className="text-lg leading-7 text-white">
             Tell us what you do and what you want to build. We will point you to the right topic
             and the right tool — and confirm the price on WhatsApp.
           </p>
@@ -166,7 +166,7 @@ export default function LearnPage() {
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-white text-slate-900 px-6 py-3.5 rounded-xl font-bold text-sm shadow-card hover:opacity-95 transition-all inline-flex items-center min-h-[48px]"
+            className="bg-[#eef2fd] text-[#153eb7] w-[250px] max-w-full h-14 rounded-[10px] font-semibold text-base shadow-card hover:opacity-95 transition-all inline-flex items-center justify-center"
           >
             <WhatsAppIcon className="w-4 h-4 mr-2 text-[#25D366]" />
             Chat on WhatsApp

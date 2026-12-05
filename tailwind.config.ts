@@ -6,6 +6,9 @@ import type { Config } from 'tailwindcss';
  *     M(n) = 16px * PHI^(n/4)        (every 4 steps = exactly x1.618)
  * Existing Tailwind class names are kept; their VALUES snap to the nearest M(n),
  * so the redesign needs almost no class edits (see GOLDEN_RATIO_GUIDE.md).
+ * EXCEPTION (owner decision 2026-12-05): display headings use Futurepedia's
+ * authored sizes exactly (H1 72px / H2 36px desktop) instead of the golden
+ * scale — see the fontSize block below and scripts/golden-check.mjs.
  */
 const PHI = (1 + Math.sqrt(5)) / 2;
 const rem = (n: number) => `${+Math.pow(PHI, n / 4).toFixed(4)}rem`; // 1rem = 16px
@@ -32,11 +35,17 @@ const config: Config = {
         warning: 'var(--c-warn)',
       },
       fontFamily: {
-        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"SF Pro Display"', 'system-ui', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        sans: ['var(--font-sans)', 'Inter', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        display: ['var(--font-display)', '"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: { subtle: 'var(--sh1)', card: 'var(--sh2)' },
 
       // ---- TYPE: default Tailwind names snap to the golden scale ----------------
+      // Display headings are the exception (owner decision 2026-12-05): they use
+      // Futurepedia's authored sizes exactly (H1 72px / H2 36px / CTA H2 48px
+      // desktop), so 3xl/4xl/5xl/6xl/7xl below are the exact Tailwind-default px
+      // values, not golden steps. Everything else (body, UI text, line-height,
+      // spacing, radii, layout) still snaps to the golden scale.
       fontSize: {
         xs:   [rem(-2), { lineHeight: String(LH.normal) }],   // 12.58px  captions / labels
         sm:   [rem(-1), { lineHeight: String(LH.normal) }],   // 14.19px  UI text
@@ -44,18 +53,18 @@ const config: Config = {
         lg:   [rem(1),  { lineHeight: String(LH.normal) }],   // 18.05px
         xl:   [rem(2),  { lineHeight: String(LH.snug) }],     // 20.35px
         '2xl': [rem(3), { lineHeight: String(LH.snug) }],     // 22.95px
-        '3xl': [rem(5), { lineHeight: String(LH.tight) }],    // 29.20px
-        '4xl': [rem(7), { lineHeight: String(LH.tight) }],    // 37.14px
-        '5xl': [rem(9), { lineHeight: String(LH.tight) }],    // 47.24px
-        '6xl': [rem(11), { lineHeight: '1' }],                // 60.09px
-        '7xl': [rem(12), { lineHeight: '1' }],                // 67.78px
+        '3xl': ['1.875rem', { lineHeight: '2.25rem' }],       // 30px  mobile H1 / mobile H2 / CTA H2
+        '4xl': ['2.25rem', { lineHeight: '2.5rem' }],         // 36px  desktop H2
+        '5xl': ['3rem', { lineHeight: '1' }],                 // 48px  bottom-CTA H2
+        '6xl': ['3.75rem', { lineHeight: '1' }],              // 60px  H1 at md breakpoint
+        '7xl': ['4.5rem', { lineHeight: '1.05' }],            // 72px  desktop H1
         '8xl': [rem(15), { lineHeight: '1' }],
         '9xl': [rem(17), { lineHeight: '1' }],
-        // semantic heading tokens: H1 : H2 : body = PHI^2 : PHI : 1
-        'h1':    [rem(8), { lineHeight: String(LH.tight) }],  // 41.89px (desktop H1)
-        'h1-sm': [rem(6), { lineHeight: String(LH.tight) }],  // 32.93px (mobile  H1)
-        'h2':    [rem(4), { lineHeight: String(LH.snug) }],   // 25.89px (desktop H2)  = 16 x PHI
-        'h2-sm': [rem(2), { lineHeight: String(LH.snug) }],   // 20.35px (mobile  H2)  = H1-sm / PHI
+        // semantic heading tokens: Futurepedia authored sizes (see note above)
+        'h1':    ['4.5rem', { lineHeight: '1.05' }],          // 72px (desktop H1)
+        'h1-sm': ['1.875rem', { lineHeight: '1.05' }],        // 30px (mobile  H1)
+        'h2':    ['2.25rem', { lineHeight: String(LH.snug) }], // 36px (desktop H2)
+        'h2-sm': ['1.875rem', { lineHeight: String(LH.snug) }], // 30px (mobile  H2)
       },
       lineHeight: {
         none: '1',
@@ -78,7 +87,7 @@ const config: Config = {
 
       // ---- RADII ---------------------------------------------------------------
       borderRadius: {
-        sm: rem(-17), DEFAULT: rem(-12), md: rem(-8), lg: rem(-6),
+        sm: rem(-17), DEFAULT: '0.75rem', md: rem(-8), lg: rem(-6),
         xl: rem(-2), '2xl': rem(0), '3xl': rem(3),
       },
 
