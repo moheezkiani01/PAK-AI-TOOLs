@@ -151,7 +151,7 @@ export default function HomePage() {
               Everything You Need to Excel with AI
             </h2>
             <p className="mx-auto max-w-2xl text-lg text-text-secondary leading-relaxed">
-              Find the tool, compare plans, and order in PKR.
+              Find the tool, compare plans, and order in PKR, with help on WhatsApp when you need it.
             </p>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -159,17 +159,17 @@ export default function HomePage() {
               {
                 icon: Layers,
                 t: 'Smart Tool Stacks',
-                d: 'Tool combinations that fit one job, priced in PKR.',
+                d: 'Tool combinations that fit one job, priced in PKR and ready to order on WhatsApp, no signup needed.',
               },
               {
                 icon: Workflow,
                 t: 'Workflow Library',
-                d: 'Short playbooks that turn a job into repeatable steps.',
+                d: 'Short playbooks that turn a job into repeatable steps, with the right tools picked for your role.',
               },
               {
                 icon: TrendingUp,
                 t: 'Progress Tracking',
-                d: 'Add tools one at a time, as your work grows.',
+                d: 'Add tools one at a time as your work grows, and keep every PKR price and warranty in front of you.',
               },
             ].map((c) => (
               <div
