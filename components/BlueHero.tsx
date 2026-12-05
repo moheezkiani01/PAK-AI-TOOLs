@@ -35,17 +35,17 @@ export function BlueHero({
         aria-hidden="true"
         className="hero-fade pointer-events-none absolute inset-x-0 bottom-0 h-96"
       />
-      <div className="relative max-w-6xl mx-auto space-y-4">
-        <p className="inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-white/20 bg-white/10 backdrop-blur text-white text-sm font-medium">
+      <div className="relative max-w-6xl mx-auto">
+        <p className="mb-6 sm:mb-8 inline-flex items-center px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-white/20 bg-white/10 backdrop-blur text-white text-sm font-medium">
           {pill}
         </p>
-        <h1 className="font-display text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[1.05]">
+        <h1 className="mb-6 font-display text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[1.05]">
           {title}
         </h1>
-        <p className="text-base leading-relaxed text-white max-w-2xl mx-auto">
+        <p className="mb-8 sm:mb-10 text-base leading-relaxed text-white max-w-2xl mx-auto">
           {subtitle}
         </p>
-        {children && <div className="pt-1">{children}</div>}
+        {children && <div>{children}</div>}
       </div>
     </section>
   );

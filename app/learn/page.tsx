@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { GraduationCap, ArrowRight } from 'lucide-react';
+import { GraduationCap } from 'lucide-react';
 import { BlueHero } from '@/components/BlueHero';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
@@ -154,11 +154,11 @@ export default function LearnPage() {
         aria-labelledby="learn-cta"
         className="-mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-12 md:py-20 text-center bg-[linear-gradient(180deg,#5b7fec_0%,#4871ea_100%)] dark:bg-[linear-gradient(180deg,#3d5bd8_0%,#2a4bc0_100%)] min-h-[436px] flex flex-col items-center justify-center"
       >
-        <div className="max-w-2xl mx-auto space-y-3">
-          <h2 id="learn-cta" className="font-display text-3xl md:text-5xl font-bold tracking-tight text-white">
+        <div className="mx-auto max-w-[768px] text-center">
+          <h2 id="learn-cta" className="mb-6 font-display text-3xl md:text-5xl font-bold tracking-tight text-white">
             Not sure which topic to start with?
           </h2>
-          <p className="text-lg leading-7 text-white">
+          <p className="mb-10 text-xl text-white/80">
             Tell us what you do and what you want to build. We will point you to the right topic
             and the right tool — and confirm the price on WhatsApp.
           </p>
@@ -166,9 +166,8 @@ export default function LearnPage() {
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-[#eef2fd] text-[#153eb7] w-[250px] max-w-full h-14 rounded-[10px] font-semibold text-base shadow-card hover:opacity-95 transition-all inline-flex items-center justify-center"
+            className="inline-flex cursor-pointer items-center justify-center rounded-xl px-10 gap-2 h-12 w-full bg-[#eef2fd] text-base font-semibold text-[#153eb7] shadow-xl hover:bg-white/90 sm:h-14 sm:w-auto sm:text-lg"
           >
-            <WhatsAppIcon className="w-4 h-4 mr-2 text-[#25D366]" />
             Chat on WhatsApp
           </a>
         </div>
