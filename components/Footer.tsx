@@ -36,7 +36,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-separator bg-[var(--c-footer-bg)] text-text-secondary mt-16 transition-colors">
-      <div className="max-w-[1400px] mx-auto px-3 py-12">
+      <div className="max-w-[1400px] mx-auto px-4 py-12">
         {/* Top row: brand left, social icons right */}
         <div className="flex items-start justify-between gap-6">
           <Link href="/" className="flex items-center space-x-2.5 min-w-0">

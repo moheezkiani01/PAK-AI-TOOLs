@@ -80,7 +80,7 @@ export default function RootLayout({
         </a>
         <CurrencyProvider>
           <Header />
-          <main id="main" className="flex-1 max-w-[1400px] w-full mx-auto px-3 pt-2 sm:pt-3 md:pt-4 pb-4 md:pb-6">
+          <main id="main" className="flex-1 max-w-[1400px] w-full mx-auto px-4 pt-2 sm:pt-3 md:pt-4 pb-4 md:pb-6">
             {children}
           </main>
           <Footer />

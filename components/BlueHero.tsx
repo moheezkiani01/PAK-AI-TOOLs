@@ -20,7 +20,7 @@ export function BlueHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden -mx-3 -mt-24 px-3 pt-28 pb-16 md:pt-32 md:pb-48 lg:pt-40 text-center bg-[linear-gradient(135deg,#5b7fec_0%,#567beb_50%,#4871ea_100%)] dark:bg-[linear-gradient(135deg,#3d5bd8_0%,#315fe7_50%,#2a4bc0_100%)]">
+    <section className="relative overflow-hidden -mx-4 -mt-24 px-4 pt-28 pb-16 md:pt-32 md:pb-48 lg:pt-40 text-center bg-[linear-gradient(135deg,#5b7fec_0%,#567beb_50%,#4871ea_100%)] dark:bg-[linear-gradient(135deg,#3d5bd8_0%,#315fe7_50%,#2a4bc0_100%)]">
       {/* Glow orbs */}
       <div
         aria-hidden="true"

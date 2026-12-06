@@ -8,7 +8,7 @@ import {
   Layers,
   Workflow,
   TrendingUp,
-  Check,
+  CircleCheck,
   ArrowRight,
 } from 'lucide-react';
 import { BlueHero } from '@/components/BlueHero';
@@ -146,10 +146,15 @@ export default function HomePage() {
             H2 "font-display mb-4 text-3xl font-bold tracking-tight
             md:text-4xl", subcopy "mx-auto max-w-2xl text-lg",
             grid "grid gap-6 md:grid-cols-2 lg:grid-cols-3",
-            card "rounded-xl border bg-card p-6 shadow-card",
+            card "rounded-xl border bg-card p-6 shadow-card" + hover
+            "transition-all duration-300 hover:-translate-y-1
+            hover:border-primary/30 hover:shadow-card-hover" (border
+            written as hover:border-[#567beb]/30: Tailwind v3.4 drops
+            opacity modifiers on CSS-variable colours, so border-accent/30
+            would compile to nothing),
             chip "mb-4 flex h-12 w-12 rounded-lg bg-primary/10",
             h3 "mb-2 font-display text-xl font-semibold tracking-tight". */}
-        <section aria-labelledby="home-everything" className="section-surface -mx-3 px-3 py-12 md:py-20 border-t border-separator">
+        <section aria-labelledby="home-everything" className="section-surface -mx-4 px-4 py-12 md:py-20 border-t border-separator">
           <div className="mb-16 text-center mx-auto">
             <h2 id="home-everything" className="mb-4 font-display text-h2-sm md:text-h2 font-bold tracking-tight text-text">
               Everything You Need to Excel with AI
@@ -178,7 +183,7 @@ export default function HomePage() {
             ].map((c) => (
               <div
                 key={c.t}
-                className="rounded-xl border border-separator bg-[var(--c-bg2)] p-6 shadow-card"
+                className="rounded-xl border border-separator bg-[var(--c-bg2)] p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[#567beb]/30 hover:shadow-card-hover"
               >
                 <span
                   className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-[#ecf0fa] dark:bg-[#1c2a4a] text-[#547de9] dark:text-[#7a9bf0]"
@@ -194,18 +199,26 @@ export default function HomePage() {
         </section>
 
         {/* 3. Onboarding — "Get Your Personal AI Plan in 3 Minutes".
-            Futurepedia measured (rendered 1920x1000): flat #FBFAF9 bg;
-            H2 "3 Minutes" in blue gradient #4F76EA→#2E5DE6; checklist
-            24px filled #EAEDF7 circle + 14px check, 14px icon→text gap;
-            button h-12 px-10 with ArrowRight; steps space-y-4 (16px)
-            with cards "flex items-start gap-8 rounded-xl border
-            bg-card p-5 shadow-card", number 44px gradient circle
+            Futurepedia authored: flat #FBFAF9 bg; H2 "3 Minutes" in blue
+            gradient #4F76EA→#2E5DE6 (explicit {' '} before the span, v2.9
+            — do not remove it, the space collapses otherwise); checklist
+            "flex items-center gap-[12px]" (exact 12px — gap-3 compiles to
+            12.58px on this repo's golden scale) with 24px pale circle + 16px
+            lucide-circle-check (text-primary); button h-12 px-[32px] (exact
+            32px — px-8 compiles to 32.93px) with
+            ArrowRight; steps space-y-4 (16px) with cards "flex items-start
+            gap-4 rounded-xl border bg-card p-5 shadow-card
+            transition-all duration-300 hover:-translate-y-0.5
+            hover:shadow-card-hover", number 44px gradient circle
             #4E75EA→#436CE9, title "mb-1 font-display font-semibold",
             subtext "text-sm". NOTE: this repo's golden scale shifts
-            class values — gap-8 is 32.93px (≈ theirs 33px measured),
-            px-10 is 41.89px, h-11 would be 47.24px, so the 44px
-            circle uses an exact arbitrary size instead. */}
-        <section aria-labelledby="home-plan-3min" className="bg-[#fbfaf9] dark:bg-[#111a2c] -mx-3 px-3 py-12 md:py-20 border-t border-separator">
+            class values — gap-3 is 12.58px (theirs 12px), px-8 is
+            32.93px (theirs 32px), h-11 would be 47.24px, so the 44px
+            circle uses an exact arbitrary size instead. Their button is
+            263px wide on desktop; ours is ~235px because our label
+            "Chat on WhatsApp" is shorter than "Start Free Onboarding"
+            (label NOT changed, owner wording). */}
+        <section aria-labelledby="home-plan-3min" className="bg-[#fbfaf9] dark:bg-[#111a2c] -mx-4 px-4 py-12 md:py-20 border-t border-separator">
           <div className="grid items-center gap-16 lg:grid-cols-2">
             <div>
               <h2 id="home-plan-3min" className="mb-6 font-display text-h2-sm md:text-h2 font-bold tracking-tight text-text text-center lg:text-left">
@@ -223,9 +236,9 @@ export default function HomePage() {
                   'No account, no form. Just WhatsApp.',
                   'Save hours searching for the right tool',
                 ].map((b) => (
-                  <li key={b} className="flex items-center gap-3.5">
+                  <li key={b} className="flex items-center gap-[12px]">
                     <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#eaedf7] dark:bg-[#1c2a4a]" aria-hidden="true">
-                      <Check className="h-4 w-4 text-[#567beb] dark:text-[#7a9bf0]" aria-hidden="true" />
+                      <CircleCheck className="h-4 w-4 text-accent dark:text-[#7a9bf0]" aria-hidden="true" />
                     </span>
                     <span className="font-medium">{b}</span>
                   </li>
@@ -236,7 +249,7 @@ export default function HomePage() {
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex cursor-pointer items-center justify-center bg-accent text-accent-on font-semibold shadow-lg hover:opacity-95 h-12 w-full gap-2 rounded-lg px-10 text-base sm:w-auto"
+                  className="inline-flex cursor-pointer items-center justify-center bg-accent text-accent-on font-semibold shadow-lg hover:opacity-95 h-12 w-full gap-2 rounded-lg px-[32px] text-base sm:w-auto"
                 >
                   Chat on WhatsApp
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -252,7 +265,7 @@ export default function HomePage() {
               ].map((s, i) => (
                 <li
                   key={s.t}
-                  className="flex items-start gap-8 rounded-xl border border-separator bg-[var(--c-bg2)] p-5 shadow-card m-0"
+                  className="flex items-start gap-4 rounded-xl border border-separator bg-[var(--c-bg2)] p-5 shadow-card m-0 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover"
                 >
                   <span
                     className="h-[44px] w-[44px] rounded-full bg-[linear-gradient(135deg,#4e75ea,#436ce9)] text-white text-sm font-bold flex items-center justify-center flex-shrink-0 shadow-md"
@@ -281,7 +294,7 @@ export default function HomePage() {
             buttons TEXT ONLY — no icons (owner order). */}
         <section
           aria-labelledby="home-cta"
-          className="-mx-3 px-3 py-12 md:py-20 text-center bg-[linear-gradient(180deg,#5b7fec_0%,#4871ea_100%)] dark:bg-[linear-gradient(180deg,#3d5bd8_0%,#2a4bc0_100%)] min-h-[436px] flex flex-col items-center justify-center"
+          className="-mx-4 px-4 py-12 md:py-20 text-center bg-[linear-gradient(180deg,#5b7fec_0%,#4871ea_100%)] dark:bg-[linear-gradient(180deg,#3d5bd8_0%,#2a4bc0_100%)] min-h-[436px] flex flex-col items-center justify-center"
         >
           <div className="mx-auto max-w-[768px] text-center">
             <h2 id="home-cta" className="mb-6 font-display text-3xl md:text-5xl font-bold tracking-tight text-white">
