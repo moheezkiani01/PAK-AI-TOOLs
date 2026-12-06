@@ -1,5 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+/* Self-hosted variable fonts (npm packages) so the build never fetches
+   Google Fonts: run #9 failed in `next/font/google` when the runner could
+   not download the font CSS (loader regex returned null). Same Inter /
+   Plus Jakarta Sans latin variable fonts, weights 400-800 covered by the
+   wght axis (Inter 100-900, Plus Jakarta Sans 200-800). */
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
 import './globals.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -9,20 +15,6 @@ import { CurrencyProvider } from '@/components/CurrencyContext';
 import { JsonLd } from '@/components/JsonLd';
 import { getSiteSchema } from '@/lib/schema';
 import { SITE } from '@/lib/site.config';
-
-/* Futurepedia exact fonts: Inter for body, Plus Jakarta Sans for headings. */
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-sans',
-  display: 'swap',
-});
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-display',
-  display: 'swap',
-});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -72,7 +64,7 @@ export default function RootLayout({
   const siteSchema = getSiteSchema();
 
   return (
-    <html lang="en-PK" suppressHydrationWarning className={`${inter.variable} ${plusJakarta.variable}`}>
+    <html lang="en-PK" suppressHydrationWarning>
       <head>
         <JsonLd schema={siteSchema} />
         {/* Theme before paint: saved choice wins, otherwise the visitor's system setting (light/dark). */}
