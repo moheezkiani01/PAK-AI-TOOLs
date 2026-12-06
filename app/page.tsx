@@ -209,7 +209,7 @@ export default function HomePage() {
           <div className="grid items-center gap-16 lg:grid-cols-2">
             <div>
               <h2 id="home-plan-3min" className="mb-6 font-display text-h2-sm md:text-h2 font-bold tracking-tight text-text text-center lg:text-left">
-                Get Your Personal AI Plan in <span className="inline-block bg-[linear-gradient(90deg,#4f76ea,#2e5de6)] bg-clip-text text-transparent">3 Minutes</span>
+                Get Your Personal AI Plan in{' '}<span className="bg-[linear-gradient(90deg,#4f76ea,#2e5de6)] bg-clip-text text-transparent">3 Minutes</span>
               </h2>
               <p className="mb-8 text-center text-lg text-text-secondary leading-relaxed lg:text-left">
                 Tell us what you do and what you need. We point you to the right tools, with the
