@@ -3,6 +3,12 @@
 @tailwind utilities;
 
 :root {
+  /* Fonts: self-hosted variable fonts via @fontsource-variable (see
+     app/layout.tsx). Same Inter / Plus Jakarta Sans as before, weights
+     400-800 from the wght axis. */
+  --font-sans: 'Inter Variable';
+  --font-display: 'Plus Jakarta Sans Variable';
+
   /* Golden modular scale: M(n) = 16px * PHI^(n/4). Every 4th step is exactly x1.618. */
   --phi: 1.618034;
   --s1: 0.2361rem;  /*  3.78px  n=-12 */
