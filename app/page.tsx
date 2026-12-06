@@ -8,7 +8,8 @@ import {
   Layers,
   Workflow,
   TrendingUp,
-  CircleCheck,
+  Check,
+  ArrowRight,
 } from 'lucide-react';
 import { BlueHero } from '@/components/BlueHero';
 import { JsonLd } from '@/components/JsonLd';
@@ -193,21 +194,22 @@ export default function HomePage() {
         </section>
 
         {/* 3. Onboarding — "Get Your Personal AI Plan in 3 Minutes".
-            Futurepedia authored: grid "grid items-center gap-16
-            lg:grid-cols-2", H2 "mb-6 ... text-center md:text-4xl
-            lg:text-left", subcopy "mb-8 text-center text-lg
-            lg:text-left", checklist "mb-8 space-y-4" with 24px circle
-            + 16px check icon + font-medium text, button "h-12 w-full
-            gap-2 rounded-lg px-8 text-base sm:w-auto", steps
-            "space-y-4" with cards "flex items-start gap-4 rounded-xl
-            border bg-card p-5 shadow-card", number "h-11 w-11
-            rounded-full", title "mb-1 font-display font-semibold",
-            subtext "text-sm". */}
-        <section aria-labelledby="home-plan-3min" className="section-surface -mx-3 px-3 py-12 md:py-20 border-t border-separator">
+            Futurepedia measured (rendered 1920x1000): flat #FBFAF9 bg;
+            H2 "3 Minutes" in blue gradient #4F76EA→#2E5DE6; checklist
+            24px filled #EAEDF7 circle + 14px check, 14px icon→text gap;
+            button h-12 px-10 with ArrowRight; steps space-y-4 (16px)
+            with cards "flex items-start gap-8 rounded-xl border
+            bg-card p-5 shadow-card", number 44px gradient circle
+            #4E75EA→#436CE9, title "mb-1 font-display font-semibold",
+            subtext "text-sm". NOTE: this repo's golden scale shifts
+            class values — gap-8 is 32.93px (≈ theirs 33px measured),
+            px-10 is 41.89px, h-11 would be 47.24px, so the 44px
+            circle uses an exact arbitrary size instead. */}
+        <section aria-labelledby="home-plan-3min" className="bg-[#fbfaf9] dark:bg-[#111a2c] -mx-3 px-3 py-12 md:py-20 border-t border-separator">
           <div className="grid items-center gap-16 lg:grid-cols-2">
             <div>
               <h2 id="home-plan-3min" className="mb-6 font-display text-h2-sm md:text-h2 font-bold tracking-tight text-text text-center lg:text-left">
-                Get Your Personal AI Plan in <span className="text-[var(--c-accent-word)]">3 Minutes</span>
+                Get Your Personal AI Plan in <span className="inline-block bg-[linear-gradient(90deg,#4f76ea,#2e5de6)] bg-clip-text text-transparent">3 Minutes</span>
               </h2>
               <p className="mb-8 text-center text-lg text-text-secondary leading-relaxed lg:text-left">
                 Tell us what you do and what you need. We point you to the right tools, with the
@@ -221,9 +223,9 @@ export default function HomePage() {
                   'No account, no form. Just WhatsApp.',
                   'Save hours searching for the right tool',
                 ].map((b) => (
-                  <li key={b} className="flex items-center gap-3">
-                    <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#567beb]/10" aria-hidden="true">
-                      <CircleCheck className="h-4 w-4 text-accent" aria-hidden="true" />
+                  <li key={b} className="flex items-center gap-3.5">
+                    <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#eaedf7] dark:bg-[#1c2a4a]" aria-hidden="true">
+                      <Check className="h-4 w-4 text-[#567beb] dark:text-[#7a9bf0]" aria-hidden="true" />
                     </span>
                     <span className="font-medium">{b}</span>
                   </li>
@@ -234,9 +236,10 @@ export default function HomePage() {
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex cursor-pointer items-center justify-center bg-accent text-accent-on font-semibold shadow-lg hover:opacity-95 h-12 w-full gap-2 rounded-lg px-8 text-base sm:w-auto"
+                  className="inline-flex cursor-pointer items-center justify-center bg-accent text-accent-on font-semibold shadow-lg hover:opacity-95 h-12 w-full gap-2 rounded-lg px-10 text-base sm:w-auto"
                 >
                   Chat on WhatsApp
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -249,10 +252,10 @@ export default function HomePage() {
               ].map((s, i) => (
                 <li
                   key={s.t}
-                  className="flex items-start gap-4 rounded-xl border border-separator bg-[var(--c-bg2)] p-5 shadow-card m-0"
+                  className="flex items-start gap-8 rounded-xl border border-separator bg-[var(--c-bg2)] p-5 shadow-card m-0"
                 >
                   <span
-                    className="h-11 w-11 rounded-full bg-[#315fe7] text-white text-sm font-bold flex items-center justify-center flex-shrink-0 shadow-md"
+                    className="h-[44px] w-[44px] rounded-full bg-[linear-gradient(135deg,#4e75ea,#436ce9)] text-white text-sm font-bold flex items-center justify-center flex-shrink-0 shadow-md"
                     aria-hidden="true"
                   >
                     {i + 1}
