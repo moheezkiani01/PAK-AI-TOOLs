@@ -38,7 +38,7 @@ const config: Config = {
         sans: ['var(--font-sans)', 'Inter', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'sans-serif'],
         display: ['var(--font-display)', '"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
       },
-      boxShadow: { subtle: 'var(--sh1)', card: 'var(--sh2)' },
+      boxShadow: { subtle: 'var(--sh1)', card: 'var(--sh2)', 'card-hover': 'var(--sh2-hover)' },
 
       // ---- TYPE: default Tailwind names snap to the golden scale ----------------
       // Display headings are the exception (owner decision 2026-12-05): they use
@@ -63,8 +63,8 @@ const config: Config = {
         // semantic heading tokens: Futurepedia authored sizes (see note above)
         'h1':    ['4.5rem', { lineHeight: '1.05' }],          // 72px (desktop H1)
         'h1-sm': ['1.875rem', { lineHeight: '1.05' }],        // 30px (mobile  H1)
-        'h2':    ['2.25rem', { lineHeight: String(LH.snug) }], // 36px (desktop H2)
-        'h2-sm': ['1.875rem', { lineHeight: String(LH.snug) }], // 30px (mobile  H2)
+        'h2':    ['2.25rem', { lineHeight: '2.5rem' }], // 36px (desktop H2) — Futurepedia authored leading 40px
+        'h2-sm': ['1.875rem', { lineHeight: '2.25rem' }], // 30px (mobile  H2) — Futurepedia authored leading 36px
       },
       lineHeight: {
         none: '1',

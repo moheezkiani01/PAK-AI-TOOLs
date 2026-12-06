@@ -83,7 +83,7 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 bg-[var(--c-header)] backdrop-blur-md border-b border-[var(--c-header-border)] shadow-xs transition-colors">
-        <div className="max-w-[1400px] mx-auto px-3 h-16 sm:h-20 lg:h-[98px] flex items-center justify-between gap-1.5 xl:gap-4">
+        <div className="max-w-[1400px] mx-auto px-4 h-16 sm:h-20 lg:h-[98px] flex items-center justify-between gap-1.5 xl:gap-4">
           {/* Brand Logo & Name */}
           <Link href="/" className="flex items-center space-x-2 sm:space-x-2.5 shrink-0 min-h-[44px] group">
             <img
