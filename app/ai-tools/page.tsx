@@ -60,7 +60,7 @@ export default function AllCategoriesPage() {
         compact
         pill="15 categories · 88 brands"
         title="All AI Tool Categories"
-        subtitle="Pick a category and see every tool we sell in it — each brand is one listing, with all of its plans and PKR prices on that one page."
+        subtitle="Find the right tool by category, priced in PKR"
       />
       <div className="pt-[32px]">
         <section aria-labelledby="home-categories" className="space-y-4">

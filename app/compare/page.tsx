@@ -75,8 +75,9 @@ export default function CompareHubPage() {
       <BlueHero
         compact
         pill={`${comparisons.length} in-depth comparisons`}
-        title="Compare AI Tools"
-        subtitle="Same job, different tools — pick two and see the PKR prices, durations and warranties side by side, before you pay."
+        title="Compare"
+        titleAccent="AI Tools"
+        subtitle="Pick two tools and compare PKR prices, durations and warranties side by side."
       />
 
       <div className="space-y-6 md:space-y-8 pt-[32px]">
