@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { BlueHero } from '@/components/BlueHero';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
 import { CategoryIcon } from '@/components/IconHelper';
 import { getBrandGridData, getCategoryListJsonLd } from '@/lib/brand-grid';
@@ -32,11 +31,6 @@ export const metadata: Metadata = {
 export default function AllCategoriesPage() {
   const groups = getBrandGridData();
 
-  const breadcrumbs = [
-    { name: 'Home', url: '/' },
-    { name: 'All AI Tool Categories', url: '/ai-tools/' },
-  ];
-
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -60,15 +54,16 @@ export default function AllCategoriesPage() {
   };
 
   return (
-    <div className="space-y-6 md:space-y-8">
+    <>
       <JsonLd data={schema} />
-      <Breadcrumbs items={breadcrumbs} />
       <BlueHero
+        compact
         pill="15 categories · 88 brands"
         title="All AI Tool Categories"
         subtitle="Pick a category and see every tool we sell in it — each brand is one listing, with all of its plans and PKR prices on that one page."
       />
-      <section aria-labelledby="home-categories" className="space-y-4">
+      <div className="pt-[32px]">
+        <section aria-labelledby="home-categories" className="space-y-4">
         <h2 id="home-categories" className="text-h2-sm md:text-h2 font-bold text-text">
           Browse by category
         </h2>
@@ -123,7 +118,8 @@ export default function AllCategoriesPage() {
             </article>
           ))}
         </div>
-      </section>
-    </div>
+        </section>
+      </div>
+    </>
   );
 }

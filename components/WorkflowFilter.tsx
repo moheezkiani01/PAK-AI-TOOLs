@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Compass } from 'lucide-react';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 import type { WORKFLOWS } from '@/lib/directory';
 
@@ -11,8 +11,11 @@ type Workflow = (typeof WORKFLOWS)[number];
 const ROLES = ['All', 'Creator', 'Freelancer', 'Student'] as const;
 
 /**
- * Role filter chips for the workflows page. Every step links to a tool
- * the store actually sells (href resolved from the catalogue by the page).
+ * Workflows library + role filter — Futurepedia /workflows pattern
+ * (tabs row, "Filter by role" chips, gradient cards with blue left
+ * border), our content. Every step links to a tool the store actually
+ * sells (href resolved from the catalogue by the page). One tab only:
+ * we have no influencer playbooks, so none are invented.
  */
 export function WorkflowFilter({
   workflows,
@@ -27,54 +30,91 @@ export function WorkflowFilter({
   const visible = role === 'All' ? workflows : workflows.filter((w) => w.role === role);
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter workflows by role">
-        {ROLES.map((r) => (
+    <div className="space-y-[32px]">
+      {/* Tabs row — his Library tab (single tab, our count) */}
+      <div className="flex justify-center">
+        <div
+          role="tablist"
+          aria-label="Workflow library"
+          className="inline-flex max-w-full items-center gap-[4px] overflow-x-auto rounded-[8px] bg-[#f6f4ef] dark:bg-white/10 p-[4px]"
+        >
           <button
-            key={r}
             type="button"
             role="tab"
-            aria-selected={role === r}
-            onClick={() => setRole(r)}
-            className={`px-4 py-2 rounded-full text-sm font-bold border transition-all min-h-[40px] ${
-              role === r
-                ? 'bg-accent text-accent-on border-accent shadow-xs'
-                : 'border-separator bg-bg-card text-text-secondary hover:border-accent hover:text-accent'
-            }`}
+            aria-selected="true"
+            className="flex shrink-0 items-center gap-[8px] whitespace-nowrap rounded-[6px] px-[12px] sm:px-[16px] py-[8px] text-[14px] leading-[20px] font-medium bg-accent text-white shadow-sm"
           >
-            {r === 'All' ? 'All roles' : r}
+            <Compass className="w-[16px] h-[16px]" aria-hidden="true" />
+            Library
+            <span className="text-[12px] leading-[16px] tabular-nums text-white/80">
+              {workflows.length}
+            </span>
           </button>
-        ))}
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+      {/* Filter by role */}
+      <div className="space-y-[16px]">
+        <div className="space-y-[4px]">
+          <span className="block text-[12px] leading-[16px] font-medium text-text-secondary">
+            Filter by role
+          </span>
+          <div className="flex flex-wrap justify-center gap-[8px]" role="tablist" aria-label="Filter workflows by role">
+            {ROLES.map((r) => (
+              <button
+                key={r}
+                type="button"
+                role="tab"
+                aria-selected={role === r}
+                onClick={() => setRole(r)}
+                className={`inline-flex items-center justify-center h-[36px] shrink-0 rounded-full border px-[14px] text-[14px] leading-[20px] font-medium capitalize transition-all ${
+                  role === r
+                    ? 'bg-accent text-white border-transparent'
+                    : 'border-separator bg-transparent text-text hover:bg-[#f4f3f0] dark:hover:bg-white/10'
+                }`}
+              >
+                {r === 'All' ? 'All Roles' : r}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Workflow cards */}
+      <div className="grid grid-cols-1 gap-[24px] md:grid-cols-2 lg:grid-cols-3">
         {visible.map((w) => (
           <article
             key={w.title}
-            className="p-4 sm:p-5 rounded-2xl border border-separator bg-bg-card flex flex-col gap-3"
+            className="relative rounded-[16px] border border-separator border-l-[4px] border-l-accent bg-[linear-gradient(to_bottom_right,#fdfdfc,#f6f5f3)] dark:bg-none dark:bg-bg-card p-[24px] shadow-sm flex flex-col"
           >
-            <div>
-              <span className="inline-block px-2.5 py-1 rounded-full bg-accent-soft text-accent text-xs font-bold">
+            <div className="flex items-start justify-between">
+              <span className="inline-flex items-center h-[24px] px-[10px] rounded-full bg-accent-soft text-accent text-xs font-bold">
                 {w.role}
               </span>
-              <h3 className="font-bold text-sm md:text-base text-text mt-2">{w.title}</h3>
-              <p className="text-xs md:text-sm text-text-secondary leading-relaxed mt-1">{w.blurb}</p>
-              <p className="text-xs font-semibold text-text-tertiary mt-1.5">
-                {w.steps.length} steps · tools we sell
-              </p>
+              <span className="text-xs font-semibold text-text-tertiary">
+                {w.steps.length} steps
+              </span>
             </div>
-            <ol className="space-y-2 list-none p-0 m-0 mt-auto">
+            <h3 className="font-display text-[18px] leading-[24px] font-bold text-text mt-[16px]">
+              {w.title}
+            </h3>
+            <p className="text-[14px] leading-[20px] text-text-secondary mt-[8px] line-clamp-2">
+              {w.blurb}
+            </p>
+            <ol className="mt-[16px] space-y-[10px] list-none p-0 m-0">
               {w.steps.map((s, i) => {
                 const href = brandHrefBySlug[s.tool];
                 return (
-                  <li key={s.tool} className="flex items-start gap-2.5 text-xs md:text-sm m-0">
+                  <li key={s.tool} className="flex items-start gap-[12px] text-[14px] leading-[20px]">
+                    {/* His number circle is 16px; 20px here because the
+                        micro-text gate forbids the font size 16px needs. */}
                     <span
-                      className="w-6 h-6 rounded-full bg-accent-soft text-accent text-xs font-bold flex items-center justify-center flex-shrink-0"
+                      className="w-[20px] h-[20px] rounded-full bg-accent-soft text-accent text-xs font-bold flex items-center justify-center flex-shrink-0"
                       aria-hidden="true"
                     >
                       {i + 1}
                     </span>
-                    <span className="text-text-secondary leading-snug">
+                    <span className="text-text-secondary">
                       {href ? (
                         <Link href={href} className="font-semibold text-text hover:text-accent">
                           {brandNameBySlug[s.tool] || s.tool}
@@ -94,10 +134,10 @@ export function WorkflowFilter({
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-bold text-accent hover:underline mt-1"
+              className="mt-auto pt-[16px] inline-flex items-center gap-[4px] text-[14px] font-semibold text-accent hover:underline"
             >
               Order this workflow on WhatsApp
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowRight className="w-[16px] h-[16px]" aria-hidden="true" />
             </a>
           </article>
         ))}

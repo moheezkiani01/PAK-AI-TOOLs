@@ -69,17 +69,19 @@ const walk = (d, o = []) => { for (const f of fs.readdirSync(d)) { const p = pat
 let badH1 = 0, micro = 0, pages = 0, legacyWidth = 0;
 for (const f of walk(OUT)) {
   const h = fs.readFileSync(f, 'utf8'); pages++;
-  // H1s use either the semantic heading tokens (text-h1-sm / md:text-h1 = 30/72px)
-  // or Futurepedia's authored responsive steps (text-3xl ... lg:text-7xl = 30/72px).
+  // H1s use either the semantic heading tokens (text-h1-sm / md:text-h1 = 30/72px),
+  // Futurepedia's authored homepage steps (text-3xl ... lg:text-7xl = 30/72px),
+  // or his authored subpage steps (text-4xl / md:text-5xl = 36/48px).
   for (const m of h.matchAll(/<h1[^>]*class="([^"]*)"/g)) {
     const ok = (/\btext-h1-sm\b/.test(m[1]) && /\bmd:text-h1\b/.test(m[1]))
-      || (/\btext-3xl\b/.test(m[1]) && /\blg:text-7xl\b/.test(m[1]));
+      || (/\btext-3xl\b/.test(m[1]) && /\blg:text-7xl\b/.test(m[1]))
+      || (/\btext-4xl\b/.test(m[1]) && /\bmd:text-5xl\b/.test(m[1]));
     if (!ok) badH1++;
   }
   micro += (h.match(/text-\[(?:10|11)px\]/g) || []).length;
   legacyWidth += (h.match(/\bmax-w-(?:3xl|4xl)\b/g) || []).length;
 }
-line(badH1 === 0, `All H1s use the exact display sizes (30px mobile / 72px desktop, ${badH1} violations across ${pages} pages)`);
+line(badH1 === 0, `All H1s use the exact display sizes (homepage 30px mobile / 72px desktop, subpage 36px / 48px, ${badH1} violations across ${pages} pages)`);
 line(micro === 0, `No text below 12.58px (${micro} micro-text usages)`);
 line(legacyWidth === 0, `No legacy max-w-3xl/4xl containers (${legacyWidth})`);
 

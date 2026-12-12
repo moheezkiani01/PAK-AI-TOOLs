@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import { BlueHero } from '@/components/BlueHero';
 import { HeroSearch } from '@/components/HeroSearch';
 import { DiscoverClient } from '@/components/DiscoverClient';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
 import { getProducts } from '@/lib/data';
 import {
@@ -58,11 +57,6 @@ export default function DiscoverPage() {
   const trendingBrands = getFeaturedBrands(groups);
   const newBrands = getFeaturedBrands(groups, NEW_BRAND_SLUGS);
 
-  const breadcrumbs = [
-    { name: 'Home', url: '/' },
-    { name: 'Discover AI Tools', url: '/discover/' },
-  ];
-
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -87,10 +81,10 @@ export default function DiscoverPage() {
   };
 
   return (
-    <div className="space-y-6 md:space-y-8">
+    <>
       <JsonLd data={schema} />
-      <Breadcrumbs items={breadcrumbs} />
       <BlueHero
+        compact
         pill="88 brands · 241 plans"
         title="Discover AI Tools"
         subtitle="Every AI tool and subscription we sell in Pakistan, in one place — trending, popular and new. Every brand is one listing, priced in PKR."
@@ -99,12 +93,14 @@ export default function DiscoverPage() {
           <HeroSearch />
         </div>
       </BlueHero>
-      <DiscoverClient
-        groups={groups}
-        trendingBrands={trendingBrands}
-        newBrands={newBrands}
-        popularPlans={popularPlans}
-      />
-    </div>
+      <div className="pt-[32px]">
+        <DiscoverClient
+          groups={groups}
+          trendingBrands={trendingBrands}
+          newBrands={newBrands}
+          popularPlans={popularPlans}
+        />
+      </div>
+    </>
   );
 }

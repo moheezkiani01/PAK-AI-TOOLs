@@ -78,9 +78,14 @@ export function Header() {
   // His nav item, exact: h-9 px-3 gap-2 rounded-md text-sm font-medium.
   // Arbitrary values because this repo's golden scale shifts the named
   // classes (h-9=37.14px, px-3=12.58px, gap-2=7.77px, text-sm=14.19px).
-  // No active-state background — his header shows none.
-  const navLinkClass =
-    'inline-flex items-center justify-center h-[36px] px-[12px] gap-[8px] rounded-[6px] text-[14px] leading-[20px] font-medium text-text hover:bg-[#f7f6f3] dark:hover:bg-white/10 transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+  // Active item (seen on his /workflows): light warm-grey pill + blue
+  // text/icon.
+  const navLinkClass = (active: boolean) =>
+    `inline-flex items-center justify-center h-[36px] px-[12px] gap-[8px] rounded-[6px] text-[14px] leading-[20px] font-medium transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+      active
+        ? 'bg-[#f6f4ef] dark:bg-white/10 text-accent'
+        : 'text-text hover:bg-[#f7f6f3] dark:hover:bg-white/10'
+    }`;
 
   return (
     <>
@@ -124,11 +129,9 @@ export function Header() {
                 aria-expanded={directoryOpen}
                 aria-haspopup="true"
                 aria-current={
-                  pathname === '/discover/' || pathname === '/ai-tools/' || pathname === '/compare/'
-                    ? 'page'
-                    : undefined
+                  pathname === '/ai-tools/' || pathname === '/compare/' ? 'page' : undefined
                 }
-                className={navLinkClass}
+                className={navLinkClass(pathname === '/ai-tools/' || pathname === '/compare/')}
               >
                 <Library className="w-[16px] h-[16px]" aria-hidden="true" />
                 <span>AI Directory</span>
@@ -164,7 +167,7 @@ export function Header() {
             <Link
               href="/workflows/"
               aria-current={pathname === '/workflows/' ? 'page' : undefined}
-              className={navLinkClass}
+              className={navLinkClass(pathname === '/workflows/')}
             >
               <Workflow className="w-[16px] h-[16px]" aria-hidden="true" />
               <span>Workflows</span>
@@ -172,7 +175,7 @@ export function Header() {
             <Link
               href="/business/"
               aria-current={pathname === '/business/' ? 'page' : undefined}
-              className={navLinkClass}
+              className={navLinkClass(pathname === '/business/')}
             >
               <Briefcase className="w-[16px] h-[16px]" aria-hidden="true" />
               <span>For Business</span>
@@ -180,7 +183,7 @@ export function Header() {
             <Link
               href="/whats-new/"
               aria-current={pathname === '/whats-new/' ? 'page' : undefined}
-              className={navLinkClass}
+              className={navLinkClass(pathname === '/whats-new/')}
             >
               <Sparkles className="w-[16px] h-[16px]" aria-hidden="true" />
               <span>What&apos;s New</span>
@@ -188,7 +191,7 @@ export function Header() {
             <Link
               href="/learn/"
               aria-current={pathname === '/learn/' ? 'page' : undefined}
-              className={navLinkClass}
+              className={navLinkClass(pathname === '/learn/')}
             >
               <GraduationCap className="w-[16px] h-[16px]" aria-hidden="true" />
               <span>Learn</span>
@@ -196,7 +199,7 @@ export function Header() {
             <Link
               href="/about/"
               aria-current={pathname === '/about/' ? 'page' : undefined}
-              className={navLinkClass}
+              className={navLinkClass(pathname === '/about/')}
             >
               <Info className="w-[16px] h-[16px]" aria-hidden="true" />
               <span>About Us</span>
@@ -216,7 +219,11 @@ export function Header() {
             <Link
               href="/discover/"
               aria-current={pathname === '/discover/' ? 'page' : undefined}
-              className="hidden lg:inline-flex items-center h-[36px] px-[12px] rounded-[6px] text-[14px] leading-[20px] font-medium text-text hover:bg-[#f7f6f3] dark:hover:bg-white/10 transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className={`hidden lg:inline-flex items-center h-[36px] px-[12px] rounded-[6px] text-[14px] leading-[20px] font-medium transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                pathname === '/discover/'
+                  ? 'bg-[#f6f4ef] dark:bg-white/10 text-accent'
+                  : 'text-text hover:bg-[#f7f6f3] dark:hover:bg-white/10'
+              }`}
             >
               Explore
             </Link>
