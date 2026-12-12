@@ -2,7 +2,6 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { BlueHero } from '@/components/BlueHero';
 import { WorkflowFilter } from '@/components/WorkflowFilter';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
 import { getBrandGridData } from '@/lib/brand-grid';
 import { WORKFLOWS } from '@/lib/directory';
@@ -38,11 +37,6 @@ export default function WorkflowsPage() {
     brandNameBySlug[b.slug] = b.displayName || b.name;
   }
 
-  const breadcrumbs = [
-    { name: 'Home', url: '/' },
-    { name: 'AI Workflows', url: '/workflows/' },
-  ];
-
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -65,19 +59,22 @@ export default function WorkflowsPage() {
   };
 
   return (
-    <div className="space-y-6 md:space-y-8">
+    <>
       <JsonLd data={schema} />
-      <Breadcrumbs items={breadcrumbs} />
       <BlueHero
+        compact
         pill="Step-by-step playbooks"
-        title="AI Workflows"
+        title="AI"
+        titleAccent="Workflows"
         subtitle="Pick a job, follow the steps, and every tool in it is one we actually sell — priced in PKR, ordered on WhatsApp."
       />
-      <WorkflowFilter
-        workflows={WORKFLOWS}
-        brandHrefBySlug={brandHrefBySlug}
-        brandNameBySlug={brandNameBySlug}
-      />
-    </div>
+      <div className="pt-[32px] pb-[64px]">
+        <WorkflowFilter
+          workflows={WORKFLOWS}
+          brandHrefBySlug={brandHrefBySlug}
+          brandNameBySlug={brandNameBySlug}
+        />
+      </div>
+    </>
   );
 }

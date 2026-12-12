@@ -5,7 +5,6 @@ import { getComparisons, getComparisonHub } from '@/lib/data';
 import { getBrandGridData } from '@/lib/brand-grid';
 import { BlueHero } from '@/components/BlueHero';
 import { ComparePicker } from '@/components/ComparePicker';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { JsonLd } from '@/components/JsonLd';
 import { ArrowRight, Scale, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { SITE } from '@/lib/site.config';
@@ -37,11 +36,6 @@ export default function CompareHubPage() {
   const comparisons = getComparisons();
   const groups = getBrandGridData();
   const brands = groups.flatMap((g) => g.brands);
-
-  const breadcrumbs = [
-    { name: 'Home', url: '/' },
-    { name: 'Comparisons', url: '/compare/' },
-  ];
 
   const schema = {
     '@context': 'https://schema.org',
@@ -76,15 +70,16 @@ export default function CompareHubPage() {
   const popularComparisons = comparisons.slice(0, 6);
 
   return (
-    <div className="space-y-6 md:space-y-8">
+    <>
       <JsonLd schema={schema} />
-      <Breadcrumbs items={breadcrumbs} />
       <BlueHero
+        compact
         pill={`${comparisons.length} in-depth comparisons`}
         title="Compare AI Tools"
         subtitle="Same job, different tools — pick two and see the PKR prices, durations and warranties side by side, before you pay."
       />
 
+      <div className="space-y-6 md:space-y-8 pt-[32px]">
       {/* Tool selectors */}
       <section aria-labelledby="compare-picker" className="space-y-3">
         <h2 id="compare-picker" className="text-h2-sm md:text-h2 font-bold text-text">
@@ -217,6 +212,7 @@ export default function CompareHubPage() {
           </a>.
         </p>
       </div>
-    </div>
+      </div>
+    </>
   );
 }
