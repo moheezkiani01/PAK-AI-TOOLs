@@ -85,11 +85,12 @@ export function Header() {
   return (
     <>
       {/* His header is fixed glass-strong; sticky renders identically
-          without layout shift. Glass = rgba(253,253,252,0.95) + 20px
-          blur + 1px border rgba(218,212,200,0.7). Dark values are our
-          dark header tokens at the same alphas (his dark glass values
-          were not captured). */}
-      <header className="sticky top-0 z-40 bg-[rgba(253,253,252,0.95)] dark:bg-[rgba(11,17,30,0.95)] backdrop-blur-[20px] border-b border-[rgba(218,212,200,0.7)] dark:border-[rgba(30,41,59,0.7)]">
+          without layout shift. Rendered (measured 2026-12-12): flat
+          #F5F6FB bg, 1px top + bottom border #E2DFD7, total 98px
+          (1 + 96 nav + 1). Glass alpha kept for scroll; base colour
+          corrected from rgba(253,253,252) which rendered too white.
+          Dark values are our dark header tokens at the same alphas. */}
+      <header className="sticky top-0 z-40 bg-[rgba(245,246,251,0.95)] dark:bg-[rgba(11,17,30,0.95)] backdrop-blur-[20px] border-t border-b border-[rgba(218,212,200,0.7)] dark:border-[rgba(30,41,59,0.7)]">
         <div className="max-w-[1400px] mx-auto px-4 h-[64px] sm:h-[80px] lg:h-[96px] flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]">
           {/* Brand Logo & Name */}
           <Link href="/" className="flex items-center gap-[8px] shrink-0 justify-self-start">
@@ -98,7 +99,7 @@ export function Header() {
               alt="PakAITools Logo"
               width={48}
               height={48}
-              className="h-[40px] w-[40px] lg:h-[48px] lg:w-[48px] rounded-lg object-contain flex-shrink-0"
+              className="h-[40px] w-[40px] lg:h-[48px] lg:w-[48px] rounded-lg object-contain flex-shrink-0 mix-blend-multiply dark:mix-blend-normal"
             />
             <span className="font-bold text-xl lg:text-2xl tracking-tight text-text leading-tight whitespace-nowrap">
               {SITE.name}
@@ -225,7 +226,7 @@ export function Header() {
               href={headerWaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:inline-flex items-center justify-center h-[36px] px-[12px] rounded-[6px] bg-accent text-white text-[14px] leading-[20px] font-medium whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="hidden lg:inline-flex items-center justify-center h-[36px] px-[12px] rounded-[6px] bg-accent text-white text-[14px] leading-[20px] font-medium whitespace-nowrap shadow-[0_2px_10px_rgba(86,123,235,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               aria-label="Chat on WhatsApp"
             >
               Chat on WhatsApp
