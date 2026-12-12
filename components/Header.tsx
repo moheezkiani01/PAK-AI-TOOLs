@@ -3,9 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Search, Tag, Home, ChevronDown, LayoutList, Workflow, Briefcase, Sparkles, GraduationCap } from 'lucide-react';
+import { Menu, X, Search, Tag, Home, ChevronDown, Library, Workflow, Briefcase, Sparkles, GraduationCap, Info, Bot, LayoutGrid, Scale } from 'lucide-react';
 import { SITE } from '@/lib/site.config';
-import { CurrencyToggle } from './CurrencyToggle';
 import { ThemeToggle } from './ThemeToggle';
 import { SearchModal } from './SearchModal';
 import { WhatsAppIcon } from './WhatsAppFab';
@@ -69,41 +68,49 @@ export function Header() {
   const headerWaUrl = buildWhatsAppLink(getGeneralWhatsAppMessage());
   const [directoryOpen, setDirectoryOpen] = useState(false);
 
-  // AI Directory dropdown items — Futurepedia pattern, our own pages.
+  // AI Directory dropdown items — Futurepedia pattern, our own pages
+  // (his icons, our words).
   const directoryLinks = [
-    { href: '/discover/', label: 'Browse Tools' },
-    { href: '/ai-tools/', label: 'Browse by Category' },
-    { href: '/compare/', label: 'Tool Comparisons' },
+    { href: '/discover/', label: 'Browse Tools', description: 'Search plans from 88 brands', Icon: Bot },
+    { href: '/ai-tools/', label: 'Browse by Category', description: 'Explore tools by discipline', Icon: LayoutGrid },
+    { href: '/compare/', label: 'Tool Comparisons', description: 'Compare prices side by side', Icon: Scale },
   ];
-  const navLinkClass = (active: boolean) =>
-    `inline-flex items-center gap-1 xl:gap-2 px-1 xl:px-2.5 py-1.5 rounded-xl transition-colors whitespace-nowrap flex-shrink-0 hover:bg-bg-subtle hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-      active ? 'bg-accent-soft/60 text-accent font-semibold' : ''
-    }`;
+  // His nav item, exact: h-9 px-3 gap-2 rounded-md text-sm font-medium.
+  // Arbitrary values because this repo's golden scale shifts the named
+  // classes (h-9=37.14px, px-3=12.58px, gap-2=7.77px, text-sm=14.19px).
+  // No active-state background — his header shows none.
+  const navLinkClass =
+    'inline-flex items-center justify-center h-[36px] px-[12px] gap-[8px] rounded-[6px] text-[14px] leading-[20px] font-medium text-text hover:bg-[#f7f6f3] dark:hover:bg-white/10 transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[var(--c-header)] backdrop-blur-md border-b border-[var(--c-header-border)] shadow-xs transition-colors">
-        <div className="max-w-[1400px] mx-auto px-4 h-16 sm:h-20 lg:h-[98px] flex items-center justify-between gap-1.5 xl:gap-4">
+      {/* His header is fixed glass-strong; sticky renders identically
+          without layout shift. Glass = rgba(253,253,252,0.95) + 20px
+          blur + 1px border rgba(218,212,200,0.7). Dark values are our
+          dark header tokens at the same alphas (his dark glass values
+          were not captured). */}
+      <header className="sticky top-0 z-40 bg-[rgba(253,253,252,0.95)] dark:bg-[rgba(11,17,30,0.95)] backdrop-blur-[20px] border-b border-[rgba(218,212,200,0.7)] dark:border-[rgba(30,41,59,0.7)]">
+        <div className="max-w-[1400px] mx-auto px-4 h-[64px] sm:h-[80px] lg:h-[96px] flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]">
           {/* Brand Logo & Name */}
-          <Link href="/" className="flex items-center space-x-2 sm:space-x-2.5 shrink-0 min-h-[44px] group">
+          <Link href="/" className="flex items-center gap-[8px] shrink-0 justify-self-start">
             <img
               src="/logo-96.webp"
               alt="PakAITools Logo"
-              width={34}
-              height={34}
-              className="w-8.5 h-8.5 rounded-lg object-contain transition-transform group-hover:scale-105 flex-shrink-0"
+              width={48}
+              height={48}
+              className="h-[40px] w-[40px] lg:h-[48px] lg:w-[48px] rounded-lg object-contain flex-shrink-0"
             />
-            <div className="flex min-w-0">
-              <span className="font-bold text-lg md:text-xl tracking-tight text-text leading-tight whitespace-nowrap">
-                {SITE.name}
-              </span>
-            </div>
+            <span className="font-bold text-xl lg:text-2xl tracking-tight text-text leading-tight whitespace-nowrap">
+              {SITE.name}
+            </span>
           </Link>
 
-          {/* Desktop Navigation: Futurepedia pattern — AI Directory dropdown, Workflows, For Business, What's New, Learn */}
+          {/* Desktop Navigation: Futurepedia pattern — AI Directory
+              dropdown, Workflows, For Business, What's New, Learn,
+              About Us (his Newsletter position) */}
           <nav
             aria-label="Main Navigation"
-            className="hidden lg:flex flex-1 min-w-0 items-center justify-evenly max-w-[780px] mx-auto gap-0.5 xl:gap-2 text-base font-medium text-text whitespace-nowrap"
+            className="hidden lg:flex items-center justify-self-center gap-[4px]"
           >
             <div
               className="relative"
@@ -115,99 +122,124 @@ export function Header() {
                 onClick={() => setDirectoryOpen((v) => !v)}
                 aria-expanded={directoryOpen}
                 aria-haspopup="true"
-                className={navLinkClass(pathname === '/discover/' || pathname === '/ai-tools/' || pathname === '/compare/')}
+                aria-current={
+                  pathname === '/discover/' || pathname === '/ai-tools/' || pathname === '/compare/'
+                    ? 'page'
+                    : undefined
+                }
+                className={navLinkClass}
               >
-                <LayoutList className="w-4 h-4" aria-hidden="true" />
+                <Library className="w-[16px] h-[16px]" aria-hidden="true" />
                 <span>AI Directory</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform ${directoryOpen ? 'rotate-180' : ''}`}
+                  className={`w-[12px] h-[12px] transition-transform ${directoryOpen ? 'rotate-180' : ''}`}
                   aria-hidden="true"
                 />
               </button>
               {directoryOpen && (
-                <div className="absolute left-0 top-full pt-1 z-50">
-                  <div className="w-56 rounded-2xl border border-separator bg-bg-card shadow-card p-2 space-y-0.5">
+                /* pt-[8px] (not mt-[8px] on the panel) keeps the hover
+                   bridge between button and menu; rendered offset is
+                   the same 8px. */
+                <div className="absolute left-0 top-full pt-[8px] z-50">
+                  <div className="w-[288px] rounded-[6px] border border-separator bg-bg-card shadow-md p-[4px]">
                     {directoryLinks.map((l) => (
                       <Link
                         key={l.href}
                         href={l.href}
                         onClick={() => setDirectoryOpen(false)}
-                        className="block px-3 py-2.5 rounded-xl text-xs font-semibold text-text hover:bg-bg-subtle hover:text-accent transition-colors"
+                        className="flex items-start gap-[12px] px-[8px] py-[10px] rounded-[2px] hover:bg-[rgba(86,123,235,0.1)] transition-colors"
                       >
-                        {l.label}
+                        <l.Icon className="w-[16px] h-[16px] text-accent mt-[2px] flex-shrink-0" aria-hidden="true" />
+                        <span className="flex flex-col">
+                          <span className="text-[14px] leading-none font-medium text-text">{l.label}</span>
+                          <span className="text-[12px] leading-snug text-text-secondary">{l.description}</span>
+                        </span>
                       </Link>
                     ))}
                   </div>
                 </div>
               )}
             </div>
-            <Link href="/workflows/" className={navLinkClass(pathname === '/workflows/')}>
-              <Workflow className="w-4 h-4" aria-hidden="true" />
+            <Link
+              href="/workflows/"
+              aria-current={pathname === '/workflows/' ? 'page' : undefined}
+              className={navLinkClass}
+            >
+              <Workflow className="w-[16px] h-[16px]" aria-hidden="true" />
               <span>Workflows</span>
             </Link>
-            <Link href="/business/" className={navLinkClass(pathname === '/business/')}>
-              <Briefcase className="w-4 h-4" aria-hidden="true" />
+            <Link
+              href="/business/"
+              aria-current={pathname === '/business/' ? 'page' : undefined}
+              className={navLinkClass}
+            >
+              <Briefcase className="w-[16px] h-[16px]" aria-hidden="true" />
               <span>For Business</span>
             </Link>
-            <Link href="/whats-new/" className={navLinkClass(pathname === '/whats-new/')}>
-              <Sparkles className="w-4 h-4" aria-hidden="true" />
+            <Link
+              href="/whats-new/"
+              aria-current={pathname === '/whats-new/' ? 'page' : undefined}
+              className={navLinkClass}
+            >
+              <Sparkles className="w-[16px] h-[16px]" aria-hidden="true" />
               <span>What&apos;s New</span>
             </Link>
-            <Link href="/learn/" className={navLinkClass(pathname === '/learn/')}>
-              <GraduationCap className="w-4 h-4" aria-hidden="true" />
+            <Link
+              href="/learn/"
+              aria-current={pathname === '/learn/' ? 'page' : undefined}
+              className={navLinkClass}
+            >
+              <GraduationCap className="w-[16px] h-[16px]" aria-hidden="true" />
               <span>Learn</span>
+            </Link>
+            <Link
+              href="/about/"
+              aria-current={pathname === '/about/' ? 'page' : undefined}
+              className={navLinkClass}
+            >
+              <Info className="w-[16px] h-[16px]" aria-hidden="true" />
+              <span>About Us</span>
             </Link>
           </nav>
 
-          {/* Right Actions */}
-          <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
-            {/* Search Button — desktop only (below lg only the logo +
-                hamburger show, so the logo never truncates) */}
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="hidden lg:flex items-center space-x-2 p-2 xl:px-2.5 sm:py-2 rounded-xl border border-separator text-text-secondary hover:text-text bg-bg-card hover:bg-bg-subtle transition-colors min-h-[40px] min-w-[40px] justify-center text-xs font-medium"
-              aria-label="Search plans (Ctrl+K)"
+          {/* Right cluster — his exact order: theme, Explore, CTA on
+              desktop; theme + hamburger on mobile. The search button
+              and currency toggle were removed from the header by owner
+              decision 2026-12-12 (Ctrl+K search and the drawer's
+              search button still work). */}
+          <div className="flex items-center justify-self-end gap-[8px]">
+            {/* Theme toggle — visible on mobile too, like his */}
+            <ThemeToggle />
+
+            {/* Explore (his Sign In position) */}
+            <Link
+              href="/discover/"
+              aria-current={pathname === '/discover/' ? 'page' : undefined}
+              className="hidden lg:inline-flex items-center h-[36px] px-[12px] rounded-[6px] text-[14px] leading-[20px] font-medium text-text hover:bg-[#f7f6f3] dark:hover:bg-white/10 transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <Search className="w-4 h-4 text-text-tertiary" />
-              <kbd className="hidden xl:inline-block px-1.5 py-0.5 rounded bg-bg-subtle text-xs text-text-tertiary border border-separator/80">
-                ⌘K
-              </kbd>
-            </button>
+              Explore
+            </Link>
 
-            {/* Currency toggle — desktop only; mobile users switch
-                currency from the desktop site, the toggle stays on lg+ */}
-            <div className="hidden lg:block">
-              <CurrencyToggle />
-            </div>
-
-            {/* Theme toggle (Desktop) */}
-            <div className="hidden lg:block">
-              <ThemeToggle />
-            </div>
-
-            {/* Desktop WhatsApp CTA Button */}
+            {/* Chat on WhatsApp (his Get Started Free position, no icon) */}
             <a
               href={headerWaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:inline-flex items-center justify-center bg-accent text-accent-on w-[127px] h-[33px] px-0 rounded-lg text-xs font-bold tracking-tight shadow-xs hover:opacity-95 transition-all whitespace-nowrap"
+              className="hidden lg:inline-flex items-center justify-center h-[36px] px-[12px] rounded-[6px] bg-accent text-white text-[14px] leading-[20px] font-medium whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               aria-label="Chat on WhatsApp"
             >
-              <WhatsAppIcon className="w-3.5 h-3.5 mr-1" />
-              <span>Chat on WhatsApp</span>
+              Chat on WhatsApp
             </a>
 
-            {/* Mobile hamburger button — the only right-side control
-                below lg, next to the logo */}
+            {/* Mobile hamburger */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 rounded-xl border border-separator text-text min-h-[40px] min-w-[40px] flex items-center justify-center bg-bg-card hover:bg-bg-subtle transition-colors"
+              className="lg:hidden p-[8px] text-text flex items-center justify-center"
               aria-label="Open navigation menu"
               aria-expanded={mobileMenuOpen}
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-[24px] h-[24px]" />
             </button>
           </div>
         </div>
@@ -294,6 +326,7 @@ export function Header() {
                   { href: '/business/', label: 'For Business' },
                   { href: '/whats-new/', label: "What's New" },
                   { href: '/learn/', label: 'Learn' },
+                  { href: '/about/', label: 'About Us' },
                 ].map((l) => (
                   <Link
                     key={l.href}
