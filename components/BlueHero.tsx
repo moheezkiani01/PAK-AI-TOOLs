@@ -31,7 +31,15 @@ export function BlueHero({
 }) {
   if (compact) {
     return (
-      <section className="relative overflow-hidden -mx-4 -mt-2 sm:-mt-3 md:-mt-4 px-4 pt-[80px] pb-[48px] md:pb-[56px] text-center bg-[linear-gradient(135deg,#5b7fec_0%,#567beb_50%,#4871ea_100%)] dark:bg-[linear-gradient(135deg,#3d5bd8_0%,#315fe7_50%,#2a4bc0_100%)]">
+      <section className="relative overflow-hidden -mx-4 -mt-2 sm:-mt-3 md:-mt-4 px-4 pt-[78px] pb-[48px] md:pb-[56px] text-center bg-[linear-gradient(135deg,#5b7fec_0%,#567beb_50%,#4871ea_100%)] dark:bg-[linear-gradient(135deg,#3d5bd8_0%,#315fe7_50%,#2a4bc0_100%)]">
+        {/* Wave curves + centre glow — his subpage decor, exact values.
+            pt is 78px not his authored 80px: his fixed header overlaps
+            the hero by 2px, so rendered badge gap is 78px (measured). */}
+        <div aria-hidden="true" className="hero-waves">
+          <div className="hero-wave hero-wave-tr scale-75" />
+          <div className="hero-wave hero-wave-bl scale-75" />
+          <div className="hero-glow-center" />
+        </div>
         {/* Glow orbs */}
         <div
           aria-hidden="true"

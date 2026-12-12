@@ -63,10 +63,10 @@ export default function WorkflowsPage() {
       <JsonLd data={schema} />
       <BlueHero
         compact
-        pill="Step-by-step playbooks"
+        pill="Step-by-step guides"
         title="AI"
         titleAccent="Workflows"
-        subtitle="Pick a job, follow the steps, and every tool in it is one we actually sell — priced in PKR, ordered on WhatsApp."
+        subtitle="Pick a job, follow the steps, and every tool in it is one we actually sell in Pakistan — priced in PKR, with warranty shown upfront, and ordered on WhatsApp in minutes."
       />
       <div className="pt-[32px] pb-[64px]">
         <WorkflowFilter

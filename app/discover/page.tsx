@@ -86,8 +86,9 @@ export default function DiscoverPage() {
       <BlueHero
         compact
         pill="88 brands · 241 plans"
-        title="Discover AI Tools"
-        subtitle="Every AI tool and subscription we sell in Pakistan, in one place — trending, popular and new. Every brand is one listing, priced in PKR."
+        title="Discover"
+        titleAccent="AI Tools"
+        subtitle="Every AI tool and subscription we sell in Pakistan, in one place — all priced in PKR, no card needed."
       >
         <div className="max-w-measure mx-auto">
           <HeroSearch />
