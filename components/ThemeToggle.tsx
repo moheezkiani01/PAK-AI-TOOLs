@@ -28,13 +28,14 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="p-2 rounded-lg border border-separator text-text-secondary hover:text-text bg-bg-card transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
+      className="h-[36px] w-[36px] rounded-[6px] text-text hover:bg-[#f7f6f3] dark:hover:bg-white/10 transition-colors flex items-center justify-center"
       aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
     >
+      {/* His icon shows the current mode: sun in light, moon in dark. */}
       {theme === 'light' ? (
-        <Moon className="w-4 h-4" aria-hidden="true" />
+        <Sun className="w-[16px] h-[16px]" aria-hidden="true" />
       ) : (
-        <Sun className="w-4 h-4" aria-hidden="true" />
+        <Moon className="w-[16px] h-[16px]" aria-hidden="true" />
       )}
     </button>
   );
